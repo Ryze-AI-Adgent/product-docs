@@ -1,0 +1,135 @@
+---
+title: "How to fix Meta ads that stopped converting with Ryze"
+sidebarTitle: "Fix Meta ads not converting"
+description: "Facebook or Instagram ads stopped selling or stopped spending? Ryze checks your Meta account, ads, tracking and ad sets against your real orders, names the cause and fixes it after you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads, Agency or Shopify CRO plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+When Meta ads stop converting — or stop spending — the cause is usually one of a few things: the account or payment, rejected ads, purchases that no longer reach Meta, an ad set that can't deliver, or tired creatives. Connect Meta Ads and your store, ask Ryze to find the cause, and it checks each of these against your real orders, then proposes the fix for you to approve.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Meta Ads and your store.
+  </Card>
+  <Card title="2. Diagnose" icon="stethoscope">
+    One question, every cause checked.
+  </Card>
+  <Card title="3. Fix" icon="circle-check">
+    Approve the fix, keep it watched.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Meta Ads](/integrations/meta-ads) | Account status, spending cap, ad review, ad sets, ads, frequency and CPM | Yes |
+| [Shopify](/integrations/shopify) or [Google Analytics](/integrations/google-analytics) | Real orders to compare with what Meta reports — tells a sales drop from a tracking break | Strongly recommended |
+| [Ryze Pixel](/paid-ads/ryze-pixel) | Sends purchases to Meta server-side if the browser pixel loses them | If purchases don't reach Meta |
+
+## Steps
+
+<Steps>
+  <Step title="Connect Meta Ads and your store">
+    Open **Integrations** in the sidebar, connect **Meta Ads** under **Advertising** and your store or analytics. If you run several ad accounts, pick the default one for this workspace — see [Multiple accounts](/integrations/multiple-accounts). Admin access on the ad account lets Ryze apply fixes, not just read.
+  </Step>
+  <Step title="Ask Ryze to find the cause">
+    On **Home**, describe what changed in your own words — when it started and whether spend dropped too. The agent reads your Meta account and your orders, then goes through the causes in order: account, payment and spending cap; ads in review or rejected; purchases reaching Meta; ad set delivery; tired ads; cost per 1,000 views (CPM). You get a verdict per check and what to fix first.
+
+    <Frame caption="The agent checks every cause and compares Meta purchases with Shopify orders">
+      <img src="/images/how-to/metafix-chat-diag.png" alt="Chat answer with a table of checks for Meta ads: account, rejected ads, purchase tracking, delivery, tired ads and CPM" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="My Meta ads stopped bringing sales and spend is down too. Compare Meta purchases with my store's orders for the last 14 days, check the account, rejected ads, delivery and tired ads, and tell me what to fix first." />
+  </Step>
+  <Step title="If purchases stopped reaching Meta, fix tracking first">
+    When your store still has orders but Meta reports far fewer purchases, the ads may be fine — Meta just can't see the sales, so it optimizes blind and often spends less. Follow [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking): the agent finds the event that stopped firing or fires twice and gives the exact fix. Fix this before you change any ads — every other number depends on it.
+  </Step>
+  <Step title="Look inside the ad set that dropped">
+    Open **Automations** in the sidebar and click **Templates**, pick the **Ads** chip and type `ad set` in the search. On **Look inside one Meta ad set**, click the arrow on the main button and choose **Run once**. Name the ad set in the chat — or let the agent take the one with the most spend in the last 30 days.
+
+    <Frame caption="Templates → Ads, search “ad set”: Run once is in the button's menu">
+      <img src="/images/how-to/metafix-tpl-adset.png" alt="Templates page with the Ads chip, Look inside one Meta ad set with the Run once menu open" />
+    </Frame>
+
+    It breaks the ad set down by audience, placements, each ad, frequency and results over time, says what holds it back and what to change first.
+
+    <Frame caption="The ad set breakdown: spend, frequency and ROAS per ad, with what to do">
+      <img src="/images/how-to/metafix-panel-adset.png" alt="Agent panel with a breakdown of one Meta ad set and a refresh, keep or pause verdict per ad" />
+    </Frame>
+
+    If several ad sets target similar people, run **Stop my ad sets bidding against each other** the same way: the pairs that overlap most and how to merge them or add exclusions.
+  </Step>
+  <Step title="Approve the fix">
+    Set the approvals button in the message box to **Approve write & delete** so the agent asks before every change — see [Tool approvals](/agent/chat#tool-approvals). Then ask it to apply what it found: rewrite the rejected ad, pause the ad that stopped selling, put a fresh creative in a new ad set.
+
+    Ryze's background checks also watch your Meta account. An ad set with real spend and no tracked purchases arrives on **Home → Needs you** as a proposal with the evidence and the expected impact. Click **Approve** or **Reject**.
+
+    <Frame caption="A Meta proposal in Needs you: pause an ad set that spends without purchases">
+      <img src="/images/how-to/metafix-needs-you.png" alt="Paid Ads proposal to pause a Meta ad set with before and after, evidence and expected impact" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Keep it from happening again
+
+In **Templates → Ads**, click the main button on a card to make it repeat:
+
+- **Catch tired ads before they waste money** — **Every week**: ads people have seen too often, with refresh, pause or keep for each.
+- **Keep ad spend on budget** — **Every day**: catches an account that suddenly spends far less than planned, with the campaign that causes it.
+
+Ryze sets each one up as an [automation](/agent/schedules) and sends the result by email or Slack. For a daily alert on rejected ads and a weekly tracking check, see [How to set up ad spend and tracking alerts with Ryze](/how-to/ad-spend-and-tracking-alerts). Every applied change has **Revert** in [Inbox and approvals](/agent/approvals).
+
+## What you get
+
+- The cause named with the number behind it — "Meta saw 18 purchases, your store had 61" — not a list of generic tips
+- Fixes as proposals you approve one by one, each reversible
+- A weekly and daily check that catches the next drop early
+
+## If it didn't work
+
+- **The agent says it can't change anything.** Your Meta connection has view-only access to the ad account. Give the connected user **Admin** access to the ad account in Meta Business Manager, then reconnect.
+- **The ad account is restricted or disabled.** Only you can request a review, in Meta's Account Quality. Ads won't run until Meta lifts the restriction; once it does, ask Ryze to check the account again.
+- **Numbers don't match Ads Manager.** Ads Manager may use a different attribution window. Tell the agent which one you use, for example "7-day click, 1-day view", and it will use the same.
+- **Not enough data.** An ad set with a few days of spend or a handful of purchases can't show a clear cause yet. Ask again after a week, or ask about the whole account.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why are my Facebook ads not spending?">
+    The usual causes, in the order Ryze checks them: a daily budget too small to win a single click, rejected ads, a payment problem or spending cap reached, an ad set that's paused or scheduled off, an audience that's too narrow, or a bid cap that can't win auctions. "Learning limited" describes low delivery but rarely causes it — the agent looks for the cause behind it.
+  </Accordion>
+  <Accordion title="How do I fix Facebook ads that get clicks but no purchases?">
+    First check that purchases still reach Meta — if your store has orders Meta doesn't see, it's tracking, not the ads. If tracking is fine, run **Look inside one Meta ad set** to see whether the audience, the creative or the page loses buyers. For stores, **Find ads that spend and never sell** in the **Online store** collection lists every ad set and ad with spend and no purchases.
+  </Accordion>
+  <Accordion title="How do I fix ad fatigue on Facebook?">
+    Run **Catch tired ads before they waste money**: it finds ads where frequency rises while click rate or results fall and says refresh, pause or keep. New versions are best added in a new ad set, so a working one doesn't restart learning. More in [How to create and refresh ad creatives with Ryze](/how-to/create-and-refresh-ad-creatives).
+  </Accordion>
+  <Accordion title="Why is my Facebook CPM so high?">
+    CPM rises with competition — most of all in November and December — and when the same small audience sees your ads too often. Ask the agent to compare CPM by placement and week: it tells a seasonal rise from a problem in your ad sets, such as overlapping audiences or tired creatives.
+  </Accordion>
+  <Accordion title="How do I fix 'Learning limited' on a Meta ad set?">
+    An ad set gets out of learning when it gets enough conversions. Spreading a small budget over many ad sets keeps each one too thin. Ask the agent which ad sets to merge; it proposes the consolidation and changes nothing until you approve.
+  </Accordion>
+  <Accordion title="Will Ryze change my ads on its own?">
+    Not from **Needs you** — those are proposals until you click **Approve**. In chat, it depends on the approvals button: **Skip** lets the agent act, **Writes** asks before every change.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Find which ads actually bring sales" icon="chart-column" href="/how-to/find-ads-that-bring-sales">
+    Rank Meta ads by purchases and check ROAS against real revenue.
+  </Card>
+  <Card title="Stop wasting ad spend" icon="broom" href="/how-to/stop-wasting-ad-spend">
+    Cut ad sets, placements and ads that spend without selling.
+  </Card>
+</CardGroup>

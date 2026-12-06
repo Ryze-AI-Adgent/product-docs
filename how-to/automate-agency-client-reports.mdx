@@ -1,0 +1,137 @@
+---
+title: "How to automate agency client reports with Ryze"
+sidebarTitle: "Agency client reports"
+description: "Give every client a workspace, turn on the Monthly client report automation and send the results to the client's inbox under your agency's brand — plus a deck and a share link for review meetings."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan for reports; your own branding on **Agency** or **Traffic Printer** ($599/month) · about 10 minutes per client · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Create one workspace per client and connect their accounts. On **Automations → Templates**, click **Every month** on **Monthly client report**, then open the automation and put the client's emails in its **Send** step. On the 1st of every month the client gets results, what changed and what is next, with **View full report →**. With white label, the email, the report page and the login carry your agency's logo, colors and sender address.
+
+<CardGroup cols={3}>
+  <Card title="1. Set up the client" icon="building">
+    A workspace and their ad, analytics and search accounts.
+  </Card>
+  <Card title="2. Automate" icon="clock">
+    **Every month** on **Monthly client report**.
+  </Card>
+  <Card title="3. Deliver" icon="envelope">
+    Client emails in the **Send** step, under your brand.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect or set up | What it adds to the client report | Required |
+|---|---|---|
+| [A workspace per client](/workspaces/create-workspace) | Keeps each client's accounts, reports and automations apart | Yes |
+| [Google Ads](/integrations/google-ads), [Meta Ads](/integrations/meta-ads) | Spend, conversions, ROAS, what the agent changed in campaigns | For paid clients |
+| [Google Analytics](/integrations/google-analytics) | Traffic, channels, conversions on the site | Recommended |
+| [Search Console](/integrations/google-search-console) | Clicks, impressions, positions, queries | For SEO clients |
+| [Slack](/integrations/slack) | A copy of each result in your team's channel | Optional |
+| [White label](/white-label/branding) | Your logo, colors, domain and email sender | Agency or Traffic Printer |
+
+Managing many ad accounts? See [Managing multiple accounts](/integrations/managing-multiple-accounts).
+
+## Steps
+
+<Steps>
+  <Step title="Give each client a workspace">
+    Create a workspace for the client and connect their accounts in **Integrations**. Everything below — the automation, its recipients, reports — lives inside that workspace, so one client never sees another's numbers. The **Agency** plan has no workspace limit. See [Create a workspace](/workspaces/create-workspace).
+  </Step>
+  <Step title="Turn on the monthly client report">
+    Open **Automations** in the sidebar and click **Templates**. In the **Across channels** row, open the button on **Monthly client report** and choose **Every month**. The agent opens a chat, sets up the automation and tells you when it first runs; the card then shows **Active** and **Manage**.
+
+    Want to check the format first? Choose **Run once** from the same menu.
+
+    <Frame caption="Automations → Templates: Monthly client report, repeated every month">
+      <img src="/images/how-to/agency-tpl.png" alt="Templates page with the Monthly client report card and its menu open on Every month" />
+    </Frame>
+  </Step>
+  <Step title="Send it to the client">
+    Go back to **Automations** and open **Monthly client report**. The automation is a chain of steps: **Schedule** → **Agent turn** → **Send**. Click **Send**, add the client's addresses under **Email recipients** (up to 20) and, if you like, a channel under **Slack channels** for your team. Click **Save**.
+
+    If the chain has no **Send** step, click **+** under the agent step and add one — without it the result stays in Ryze. Leave **Also add recipients to this workspace** off unless the client should get a seat with full access.
+
+    <Frame caption="The automation page: click Send to choose who receives each run">
+      <img src="/images/how-to/agency-send.png" alt="Monthly client report automation with Schedule, Agent turn and Send steps, and the Send panel with three email recipients" />
+    </Frame>
+
+    To change the day or time, click **Schedule** and set **Day of the month** and **Time**. To see it end to end before the 1st, click **Run now**.
+  </Step>
+  <Step title="Put your agency's brand on it">
+    On Agency or Traffic Printer, the organization owner opens **White Label** in the organization settings: **Branding** for colors and logo, **Domains** for your own address and email sender, **Access** for the client login link and invites. Turn on **Enable white label** when it's ready. From then on, automation emails go out from your sender with your logo and button color, and the report pages show your brand. See [Branding](/white-label/branding), [Domains](/white-label/domains) and [Client Access](/white-label/access).
+  </Step>
+  <Step title="Add a deck for review meetings">
+    For a monthly or quarterly call, open **Reports** under **AI Marketer** and click **Generate Report**, or ask in the chat. On the deck, **Download PDF** gives you a file; **Share** → **Share by Link** turns on a link the client opens without signing in, and **Share via Email** sends the PDF to up to 20 people.
+
+    <Frame caption="A report deck with Share report open">
+      <img src="/images/how-to/agency-share.png" alt="Acme Store November report deck with the Share report dialog and Anyone with the link switched on" />
+    </Frame>
+
+    <RunInRyze label="Build this month's client deck" prompt="Create a report deck for this client for last month: revenue, ad spend, ROAS and organic clicks against the month before, what we changed and what it did, and the plan for next month. Keep it to 6 slides a client can read without me." />
+
+    An automation builds a deck only when its task asks for one. To get a fresh deck every month, open the automation's menu, click **Edit with Agent** and ask it to "create a report deck" in each run.
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+The report itself changes nothing in the client's accounts — it reads the data and writes a summary. But the agent that runs an automation can use every tool it has access to, so keep the task to reporting, and send changes it recommends through [Inbox and approvals](/agent/approvals): you approve each one before it touches a campaign. The **What we changed** part of the report then lists only what you signed off. Each run costs credits per step the agent takes; see [Credits](/agent/credits).
+
+## What you get
+
+On the 1st of every month each recipient gets an email like this — results against the month before, what changed, the plan, and **View full report →** to open the whole analysis:
+
+<Frame caption="The monthly email, sent under the agency's brand">
+  <img src="/images/how-to/agency-email.png" alt="Email from Fernhill Digital with the Acme Store monthly client report and a View full report button" />
+</Frame>
+
+- One automation per client, so twenty clients means twenty reports you don't write
+- The same structure every month: results, what changed, what is next
+- Your logo, colors and sender with white label, so it reads as your agency's work
+- A deck and a share link for the meetings where you want to walk through it
+
+## If it didn't work
+
+- **The client got nothing.** Open the automation and check the **Send** step — no step or no recipients means nothing goes out. Then click **Runs** to see what happened. A run doesn't start when the plan is paused, the workspace is out of credits or hit its monthly credit cap, or the previous run is still going.
+- **The email shows Ryze, not my agency.** White label is off or not on this organization's plan. Check **Enable white label** under **White Label** and your plan under **Billing**.
+- **A platform is missing from the report.** It isn't connected in this client's workspace. Connect it in **Integrations**; the next run picks it up.
+- **The client has a question about a number.** Open **View full report** and ask the agent in the same chat — it has the full analysis behind the email.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why is client reporting important?">
+    It is how the client sees what they pay for. A report that arrives on time, explains the numbers and says what is next turns "what are you doing for us?" into a short review call. Automating it frees the hours that went into screenshots and spreadsheets for the work itself.
+  </Accordion>
+  <Accordion title="How many clients can a PPC manager handle?">
+    It depends on spend, number of channels and how much hand-holding each client needs, so there is no single right number. Reporting is one of the biggest fixed costs per client; when each client's report runs as its own automation and the agent does the checks between them, the same manager can look after more accounts.
+  </Accordion>
+  <Accordion title="Can I white-label AI visibility reports?">
+    Yes, on Agency or Traffic Printer. Anything the agent sends from an automation goes out under your brand once white label is on. Add AI traffic to the monthly task ("include traffic from ChatGPT, Perplexity and Gemini"), or schedule the **What ChatGPT says about us** template for the client. See [Get recommended by ChatGPT](/how-to/get-recommended-by-chatgpt-ai-overviews).
+  </Accordion>
+  <Accordion title="Can I use my own report template?">
+    Yes. Open the automation, click the **Agent turn** step and rewrite the task — sections, metrics, tone. Or click **New automation** on **Automations** and describe the report you want.
+  </Accordion>
+  <Accordion title="Can the client log in and see more?">
+    If you want them to. Invite them to their workspace from **White Label → Access**, or turn on **Also add recipients to this workspace** in the **Send** step. Both give full access to that workspace, so for email-only clients leave them off.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Weekly marketing report" icon="chart-line" href="/how-to/weekly-marketing-report">
+    A Friday recap for your own team on top of the monthly client report.
+  </Card>
+  <Card title="Client Access" icon="key" href="/white-label/access">
+    A branded login link and workspace invites for your clients.
+  </Card>
+</CardGroup>

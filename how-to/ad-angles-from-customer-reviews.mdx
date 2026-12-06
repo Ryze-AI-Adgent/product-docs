@@ -1,0 +1,148 @@
+---
+title: "How to find new ad angles from customer reviews with Ryze"
+sidebarTitle: "Find ad angles in reviews"
+description: "Connect your review app and Ryze reads every review, groups them into 10 ad angles with the pain, outcome, objection and hook line for each, then turns the best three into ads you can test."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads, Agency or Shopify CRO plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Judge.me, Yotpo or Okendo (or Google Business Profile for a local business) and run **Create ad angles** from **Templates → Ads**. Ryze reads your reviews and product pages and returns 10 angles ranked by how many reviews mention each theme, marks three to test first, and makes one ad per angle so you can see which one sells.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Your review app and Meta Ads.
+  </Card>
+  <Card title="2. Mine" icon="magnifying-glass">
+    10 angles ranked by real reviews.
+  </Card>
+  <Card title="3. Test" icon="flask">
+    One ad per angle, side by side.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| Judge.me, Yotpo or Okendo | Your product and store reviews, ratings and customer photos — the raw material for the angles | Yes, for an online store (or upload reviews as a file, see step 1) |
+| [Google Business Profile](/integrations/google-business-profile) | Your Google reviews, if you're a local business | Instead of a review app |
+| [Meta Ads](/integrations/meta-ads) | Checking which angles your live ads already use, and putting the new ads live | Recommended |
+| [Shopify](/integrations/shopify) or [WooCommerce](/integrations/woocommerce) | Product pages, photos and prices for the ads | Recommended |
+
+The best angles are rarely the ones a brand would write itself. Reviews tell you the exact problem people bought your product to solve, in the words they use — and those words make better hooks than any copywriter's guess.
+
+## Steps
+
+<Steps>
+  <Step title="Connect your reviews">
+    Open **Integrations** in the sidebar and type `reviews` in the search. You'll see **Google Business Profile** under Analytics, and **Judge.me**, **Yotpo** and **Okendo** under Commerce & CMS. Click **Connect** on yours and fill in what the dialog asks for:
+
+    - **Judge.me** — your **Shop domain** (the `.myshopify.com` one) and the **Private API token** from Judge.me → Settings → Integrations → View API tokens. The public token can't read reviews.
+    - **Yotpo** — the **Store ID (app key)** and the **API secret** from Yotpo → Account Settings → General Settings. Only the account admin can see the secret.
+    - **Okendo** — the **User ID** from the Okendo integration settings. The API key is optional: without it the agent still reads reviews, ratings, media and Q&A.
+
+    <Frame caption="Integrations, search “reviews”: connecting Judge.me">
+      <img src="/images/how-to/angles-connect.png" alt="Connect Judge.me dialog with Shop domain and Private API token fields over the Integrations page" />
+    </Frame>
+
+    No review app? Export your reviews as a CSV, open a chat, click **+** in the message box and choose **Upload from computer** (CSV up to 20 MB). Or paste a link to a public review page — the agent can read a web page by its URL.
+  </Step>
+  <Step title="Run Create ad angles">
+    Open **Automations** in the sidebar and click **Templates**, pick the **Ads** chip and type `angle` in the search. On **Create ad angles**, click **Run** and choose **Run once**.
+
+    <Frame caption="Templates → Ads, search “angle”: Run opens Run once and Repeat">
+      <img src="/images/how-to/angles-tpl.png" alt="Templates page with Create Meta ad creatives, Create ad angles and Ads inspired by competitors' best ones, the Run menu open on Create ad angles" />
+    </Frame>
+
+    The agent reads your reviews and product pages and returns 10 distinct angles. For each one you get the pain it targets, the outcome the customer wants, the objection it kills and a ready hook line. They are ranked by how often the theme appears in real reviews, with the three to test first marked.
+
+    <Frame caption="Create ad angles: 10 angles ranked by how many reviews mention each theme">
+      <img src="/images/how-to/angles-angles.png" alt="Agent panel with a table of ad angles for Acme Store: angle, pain, hook line and number of reviews, three marked to test first" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Read all my customer reviews from the last 12 months. Group them into the 10 reasons people buy and the 5 objections they had before buying. For each reason give the pain, the outcome, a hook line in the customers' own words and how many reviews mention it. Then tell me which of these angles my live Meta ads already use and which three new ones to test first." />
+  </Step>
+  <Step title="Read the angles before you make anything">
+    Check three things in the answer:
+
+    - **Count of reviews.** An angle that 200 people mention is a real buying reason; one that 5 mention is an opinion.
+    - **Objections.** These belong in the ad too — a guarantee, a size chart, a delivery time.
+    - **What your ads already say.** With Meta Ads connected, ask which angles your live ads use. The biggest wins are usually common themes nobody has tested yet.
+
+    Ask follow-ups in the same chat: "show me 5 real quotes for angle 4", "split angles by product", "only reviews from the last 90 days".
+  </Step>
+  <Step title="Turn the top three into ads">
+    Ask for one ad per angle, with the same product and price, so the angle is the only difference. The agent makes the images with a headline and primary text and shows them in chat. Click any image to leave a comment on it and get a new version.
+
+    <Frame caption="One ad per angle, with real review quotes as proof">
+      <img src="/images/how-to/angles-test.png" alt="Chat with three Acme Store ad creatives, one per angle: hot all morning, the gift that gets used, a slower morning" />
+    </Frame>
+
+    For an online store, the **Online store** collection on Templates also has **Turn reviews into ads** in its Social section: the five reviews that name a concrete result or objection, each with ad copy, a design direction with the quote as the headline and a matching organic post. More on creatives in [How to create and refresh ad creatives with Ryze](/how-to/create-and-refresh-ad-creatives).
+
+    <RunInRyze label="Or ask in your own words" prompt="Make one Meta ad for each of the 3 angles to test first, 4:5 for feed. Use a real review quote as the proof in each and keep product and price the same. Then add all three to my prospecting ad set as new ads, paused. Change nothing until I approve." />
+  </Step>
+  <Step title="Pick the winner by sales">
+    Launch the three ads together in one ad set so they share one budget. After a week or two of spend, run **Which ads work and why** from **Templates → Ads**: it ranks your Meta ads by results and cost per result and shows what the winners share. Keep the angle that brings purchases, not just clicks, and make more versions of it.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **Nothing goes live from reading reviews.** Mining angles and making creatives only reads and generates. Adding ads to Meta is a change: set the approvals button in the message box to **Approve write & delete** (it then shows **Writes**), and every change waits for your **Approve**. See [Tool approvals](/agent/chat#tool-approvals).
+- **Paused by default.** Ask for new ads "paused" and they won't spend until you turn them on.
+- **Refresh the angles monthly.** On **Create ad angles**, open **Run** and choose **Every month** under **Repeat**. Ryze sets it up as an [automation](/agent/schedules) and sends the new angles by email or Slack, so new reviews keep feeding new ideas. The card then shows **Active** and **Manage**.
+
+## What you get
+
+- 10 ad angles from your own customers, each with the pain, outcome, objection and hook line
+- A count of how many reviews back each angle, so you test the strongest first
+- The objections buyers raise, ready to answer in your ads and product pages
+- One ad per angle, built from your product and real quotes, ready to test
+
+## If it didn't work
+
+- **The angles sound generic.** The agent had few reviews to read. Check that your review app is connected (Integrations → **Connected**), or upload a CSV with more reviews. Fewer than about 50 reviews rarely gives 10 distinct angles — ask for 5.
+- **Judge.me won't connect.** Use the **Private** API token, not the public one, and the `.myshopify.com` domain, not your own domain.
+- **Okendo says it needs an API key.** Reading reviews works with the User ID alone. Moderating or replying to reviews needs the API key from an Okendo enterprise plan.
+- **The ads don't use the review quotes.** Say so in the chat: "use the exact quote from angle 1 as the headline".
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I research ad angles from customer pain points?">
+    Reviews are the most honest source: people write what was wrong before they bought and what changed after. **Create ad angles** groups them for you — each angle comes with the pain it targets and the outcome customers describe. Support tickets work too: if you use Gorgias, connect it and ask the agent to find the problems customers write in about most.
+  </Accordion>
+  <Accordion title="How do I find winning ad angles?">
+    Start with the angles most customers mention, then test them against each other: one ad per angle, same product, same price, one ad set. Judge by purchases and cost per purchase, not click rate. [How to find which ads bring sales with Ryze](/how-to/find-ads-that-bring-sales) shows how to read the results.
+  </Accordion>
+  <Accordion title="How many angles should I test at once?">
+    Three is a good start. More angles split the budget so thin that none of them gets enough spend to show a result.
+  </Accordion>
+  <Accordion title="What is thumb-stop ratio?">
+    The share of people who stop scrolling to watch a video ad — usually 3-second video views divided by impressions, also called hook rate. A low ratio means the first seconds don't land. Ask the agent for the hook rate of your Meta video ads, and test a new angle in the opening line when it's low.
+  </Accordion>
+  <Accordion title="Can I use competitors' reviews too?">
+    Your own reviews come from your connected apps. For competitors, look at the ads they keep paying for: [How to turn competitors' ads into better creatives with Ryze](/how-to/competitor-ads-into-better-creatives).
+  </Accordion>
+  <Accordion title="Can I do this from Claude or ChatGPT?">
+    Yes. Connect Ryze to [Claude](/claude/connect) or [ChatGPT](/chatgpt/connect) and ask the same prompts there.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Write and rewrite ad copy" icon="pen-to-square" href="/how-to/write-ad-copy">
+    Turn the hook lines into full ad copy.
+  </Card>
+  <Card title="Find ads that bring sales" icon="chart-line" href="/how-to/find-ads-that-bring-sales">
+    Pick the winning angle by purchases.
+  </Card>
+</CardGroup>
