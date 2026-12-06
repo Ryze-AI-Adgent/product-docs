@@ -53,7 +53,7 @@ Connect your ad, analytics and store accounts, click **Every week** on the **Fri
     Open **Integrations** in the sidebar and connect the sources from the table above. The report only covers what is connected.
   </Step>
   <Step title="Turn on the weekly recap">
-    Open **AI Marketer → Templates**. In the **Across channels** row, click **Every week** on **Friday weekly recap**. Ryze sets it up as a scheduled task for Friday at 5pm and tells you when it first runs; the card then shows **Active** and **Manage**.
+    Open **Automations** in the sidebar and click **Templates**. In the **Across channels** row, click **Every week** on **Friday weekly recap**. Ryze sets it up as an automation for Friday at 5pm and tells you when it first runs; the card then shows **Active** and **Manage**.
 
     Want to see one first? Click the arrow on the button and choose **Run once**.
 
@@ -62,7 +62,7 @@ Connect your ad, analytics and store accounts, click **Every week** on the **Fri
     </Frame>
   </Step>
   <Step title="Add the channel reports you need">
-    Pick the **Website** chip and click **Every week** on **Weekly store report** or **Weekly site and funnel report**; for search, the **SEO** chip has **Weekly SEO report**. Each one becomes its own scheduled task.
+    Pick the **Website** chip and click **Every week** on **Weekly store report** or **Weekly site and funnel report**; for search, the **SEO** chip has **Weekly SEO report**. Each one becomes its own automation.
 
     <Frame caption="Templates → Website: weekly store and funnel reports">
       <img src="/images/how-to/report-tpl-seo-store.png" alt="Website templates with Weekly site and funnel report and Weekly store report" />
@@ -71,10 +71,10 @@ Connect your ad, analytics and store accounts, click **Every week** on the **Fri
     <RunInRyze label="Or describe your own report" prompt="Every Monday at 9am, send me last week's spend, revenue and ROAS for Google and Meta, the top 5 Search Console queries that grew, and the one thing I should fix this week." />
   </Step>
   <Step title="Choose who receives it">
-    Open **AI Marketer → Schedules**, open the task and click **Edit**. Below the day and time, pick **Slack channels** and type **Email recipients** — up to 20 of each. For a private Slack channel, invite @Ryze AI there first. Click **Save**.
+    Open **Automations** in the sidebar and open the automation. On its page, click the **Send** step and pick **Slack channels** and **Email recipients** — up to 20 of each. For a private Slack channel, invite @Ryze AI there first. Click **Save**. To change the day or time, click the **Schedule** step.
 
-    <Frame caption="Schedules → Edit: Slack channels and email recipients">
-      <img src="/images/how-to/report-sched-recip.png" alt="Edit schedule dialog with Friday 5pm, one Slack channel and two email recipients" />
+    <Frame caption="Automations → Friday weekly recap: the Send step with Slack channels and email recipients">
+      <img src="/images/how-to/report-sched-recip.png" alt="Automation page Friday weekly recap: Schedule every Friday at 5:00 PM, Agent turn, Send to two email recipients and one Slack channel, with the Send panel open" />
     </Frame>
   </Step>
   <Step title="Get a deck or a live dashboard when you need more">
@@ -100,7 +100,7 @@ Connect your ad, analytics and store accounts, click **Every week** on the **Fri
 Every Friday each recipient gets an email like this — the key numbers, what to do next week, and **View full report** to open the whole analysis in Ryze:
 
 <Frame caption="The weekly recap email">
-  <img src="/images/how-to/report-recap-email.png" alt="Email Your scheduled task is done with spend, revenue, ROAS, CAC and three priorities" />
+  <img src="/images/how-to/report-recap-email.png" alt="Email Your automation run is done with spend, revenue, ROAS, CAC and three priorities" />
 </Frame>
 
 - The same numbers from every platform in one place, instead of five tabs
@@ -109,9 +109,9 @@ Every Friday each recipient gets an email like this — the key numbers, what to
 
 ## If it didn't work
 
-- **The report didn't arrive.** Open **Schedules** and check the task's run history. Runs are skipped when the plan is paused, the payment failed or credits ran out — see [When a run is skipped](/agent/schedules#when-a-run-is-skipped).
+- **The report didn't arrive.** Open the automation in **Automations** and click **Runs**. Runs are skipped when the plan is paused, the payment failed or credits ran out — see [When a run is skipped](/agent/schedules#when-a-run-is-skipped).
 - **A platform is missing from the report.** It isn't connected in this workspace. Connect it in **Integrations**; the next run picks it up.
-- **I replied to the email and nothing happened.** Replies don't reach the agent. To change the report, click **View full report** and continue in the chat, or open the task in **Schedules** and click **Refine with Agent**.
+- **I replied to the email and nothing happened.** Replies don't reach the agent. To change the report, click **View full report** and continue in the chat, or open the automation in **Automations** and choose **Edit with Agent** in its **⋯** menu.
 
 ## FAQ
 
@@ -136,7 +136,7 @@ Every Friday each recipient gets an email like this — the key numbers, what to
   <Card title="Stop wasting ad spend" icon="scissors" href="/how-to/stop-wasting-ad-spend">
     Find and cut search terms, ads and hours that spend without selling.
   </Card>
-  <Card title="Scheduled tasks" icon="calendar" href="/agent/schedules">
+  <Card title="Automations" icon="calendar" href="/agent/schedules">
     Everything about schedules, recipients and runs.
   </Card>
 </CardGroup>

@@ -42,7 +42,7 @@ To let Ryze submit sitemaps, the Google login you connect needs **Owner** or **F
     Open **Integrations**, pick the **Analytics** filter and click **Connect** on **Google Search Console**. Sign in to Google, keep every requested permission checked, then check the **Site** Ryze pre-selected and click **Save**. Details are in [Connect Google Search Console](/integrations/google-search-console).
   </Step>
   <Step title="Run the Indexation audit">
-    Open **AI Marketer → Templates**, pick the **SEO** chip and type `index` in the search. On **Indexation audit**, click the arrow on **Every month** and choose **Run once**.
+    Open **Automations** in the sidebar and click **Templates**, pick the **SEO** chip and type `index` in the search. On **Indexation audit**, click the arrow on **Every month** and choose **Run once**.
 
     <Frame caption="Templates → SEO: the main button repeats the audit every month, Run once is in its menu">
       <img src="/images/how-to/indexing-template.png" alt="Templates page with the SEO chip, search index and the Indexation audit card with the Run once menu open" />
@@ -89,7 +89,7 @@ To let Ryze submit sitemaps, the Google login you connect needs **Owner** or **F
 
 - **Reading is free to run:** sitemap lists, URL Inspection and search data never change anything.
 - **Submitting and removing sitemaps** are changes. They follow the approvals button in the message box: on **Writes** (**Approve write & delete**) the agent waits for **Approve**; on **Skip** it acts on its own. See [Tool approvals](/agent/chat#tool-approvals).
-- **On autopilot:** click **Every month** on **Indexation audit** to make it a [scheduled task](/agent/schedules) with the result by email or Slack. The card then shows **Active** and **Manage**.
+- **On autopilot:** click **Every month** on **Indexation audit** to make it an [automation](/agent/schedules) with the result by email or Slack. The card then shows **Active** and **Manage**.
 
 ## What you get
 
@@ -115,7 +115,7 @@ To let Ryze submit sitemaps, the Google login you connect needs **Owner** or **F
     Google indexes the mobile version of your pages and uses it for both mobile and desktop results. If content or links are missing on mobile, they don't count anywhere. Ask the agent to inspect a page: URL Inspection shows the last crawl and the canonical Google chose.
   </Accordion>
   <Accordion title="How quickly does Perplexity index new pages?">
-    Perplexity and other AI search engines run their own crawlers, and Search Console doesn't cover them. What Ryze checks is whether your robots.txt blocks them: Technical Audit flags **AI crawler blocked in robots.txt**, including PerplexityBot. See [How to get recommended by ChatGPT and AI Overviews with Ryze](/how-to/get-recommended-by-chatgpt-ai-overviews).
+    Perplexity and other AI search engines run their own crawlers, and Search Console doesn't cover them. What Ryze checks is whether your robots.txt blocks them: Technical Audit flags **AI crawler blocked in robots.txt**, including PerplexityBot. See [How to get recommended by ChatGPT and AI search with Ryze](/how-to/get-recommended-by-chatgpt-ai-overviews).
   </Accordion>
   <Accordion title="Can Ryze click Request indexing for me?">
     No. That button is only in Search Console. Ryze inspects the page, finds the reason it isn't indexed and tells you which pages are worth requesting.

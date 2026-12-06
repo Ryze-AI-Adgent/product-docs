@@ -64,7 +64,7 @@ A finding only reaches you if it's worth acting on: at least $100 a month of mea
     </Frame>
   </Step>
   <Step title="Run the Google Ads deep clean">
-    Open **AI Marketer → Templates**, pick the **Ads** chip and type `waste` in the search. On **Find Google Ads waste**, click the arrow on the main button and choose **Run once**. It looks for campaigns spending over $500 a week with ROAS under 2, their worst search terms and whether Smart Bidding pays off.
+    Open **Automations** in the sidebar and click **Templates**, pick the **Ads** chip and type `waste` in the search. On **Find Google Ads waste**, click the arrow on the main button and choose **Run once**. It looks for campaigns spending over $500 a week with ROAS under 2, their worst search terms and whether Smart Bidding pays off.
 
     Then run **Negative keyword sweep** the same way: 20 high-impression search terms from the last 30 days with no sales, the money each one wasted and the match type to block it with.
 
@@ -93,7 +93,7 @@ A finding only reaches you if it's worth acting on: at least $100 a month of mea
     </Frame>
   </Step>
   <Step title="Keep it clean on autopilot">
-    Back in **Templates → Ads**, click the main button on a card to make it repeat: **Every week** on **Negative keyword sweep**, **Every day** on **Catch rejected ads the same day** and **Keep ad spend on budget**. Ryze sets each one up as a [scheduled task](/agent/schedules) and sends the result by email or Slack. The card then shows **Active** and a **Manage** button.
+    Back in **Templates → Ads**, click the main button on a card to make it repeat: **Every week** on **Negative keyword sweep**, **Every day** on **Catch rejected ads the same day** and **Keep ad spend on budget**. Ryze sets each one up as an [automation](/agent/schedules) and sends the result by email or Slack. The card then shows **Active** and a **Manage** button.
 
     <Frame caption="A scheduled template shows Active and Manage">
       <img src="/images/how-to/waste-tpl-manage.png" alt="Negative keyword sweep card marked Active with a Manage button" />
@@ -128,7 +128,7 @@ A finding only reaches you if it's worth acting on: at least $100 a month of mea
     Add **Catch rejected ads the same day** from Templates. Every day it checks ads, sitelinks and other assets, and tells you what was rejected, why and the exact fix.
   </Accordion>
   <Accordion title="Do the background checks cost credits?">
-    No. The checks that fill **Needs you** don't use your credits. Templates you run and scheduled tasks are billed like any agent work — see [Credits](/agent/credits).
+    No. The checks that fill **Needs you** don't use your credits. Templates you run and automations are billed like any agent work — see [Credits](/agent/credits).
   </Accordion>
   <Accordion title="Can I do this from Claude or ChatGPT?">
     Yes. Connect Ryze to [Claude](/claude/connect) or [ChatGPT](/chatgpt/connect) and ask the same prompts there; approvals still land in **Needs you**.
