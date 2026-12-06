@@ -1,0 +1,147 @@
+---
+title: "How to increase website conversion rate with Ryze"
+sidebarTitle: "Increase website conversion rate"
+description: "Connect your analytics and site, let Ryze map every path to a sale, lead or sign-up, find what stops people on phone and desktop, and apply the fixes you approve — then measure each one before and after."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan (done-for-you A/B tests: Shopify CRO) · about 15 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+To improve your website conversion rate, find the one step where most people leave, fix what stops them there and measure whether it worked. In Ryze that is **Website → Conversions**: the agent builds your funnels from analytics, walks your live site on a phone and on desktop, files each problem as a change to approve and shows the step rate before and after every change it applies.
+
+<CardGroup cols={3}>
+  <Card title="1. Map" icon="route">
+    Your conversions, step by step.
+  </Card>
+  <Card title="2. Fix" icon="wrench">
+    Approve the changes the agent finds.
+  </Card>
+  <Card title="3. Measure" icon="chart-line">
+    Before and after, for every change.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Analytics](/integrations/google-analytics) or [PostHog](/integrations/posthog) | Visits and every step on your site | Yes, at least one |
+| [Shopify](/integrations/shopify) or [WooCommerce](/integrations/woocommerce) | Paid orders as the last step of a store funnel | For an online store |
+| [Shopify](/integrations/shopify), [WordPress](/integrations/wordpress) or [GitHub](/integrations/github) | Lets the agent apply approved fixes to your site itself | Recommended |
+| [Microsoft Clarity](/integrations/clarity) | Scroll depth, rage and dead clicks for the last few days | Optional |
+| [Google Ads](/integrations/google-ads) | Landing page part of Quality Score | If you run Google Ads |
+
+## Steps
+
+<Steps>
+  <Step title="Make sure conversions are counted">
+    A conversion rate is only as good as the count behind it. If you haven't checked recently, run **Check that tracking works** on **Templates** first — see [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+  </Step>
+  <Step title="Set up your conversions">
+    Open **Website → Conversions** in the sidebar and click **Setup with agent**. The agent checks what you've connected, works out what counts as a conversion for your business and proposes the steps to it:
+
+    - a store: **Visits → Product views → Add to cart → Checkout started → Orders**;
+    - a service business: visits, the service or contact page, then a sent lead or a call;
+    - a SaaS: the pricing page, then sign-ups or demo requests.
+
+    Nothing is saved until you pick. A workspace holds up to 6 conversions; add more later with **Add conversion**.
+  </Step>
+  <Step title="Find the step that loses the most people">
+    Each conversion shows its count for the **Last 14 days** against the previous 14. Open one to see the funnel: the share of people who reached each step from the one before, split into **Phone** and **Desktop**. Right after setup the agent walks the main conversion on your live site, on a phone and on desktop, and repeats the walk every week. It looks for things you can point at: a popup over most of the phone screen, a chat bubble covering the main button, a form with more than 6 fields, a phone number you can't tap, shipping shown only at checkout, a layout that breaks on a phone. A problem is filed only after it shows up in two separate page loads.
+  </Step>
+  <Step title="Approve the fixes">
+    Each problem arrives under **To review** on the Conversions page and in your [Inbox](/agent/approvals). Open a card to see the step and page it affects, what is there now and what it becomes, and the evidence.
+
+    <Frame caption="A Conversions change: entity, before and after, evidence">
+      <img src="/images/how-to/cro-change.png" alt="Change card in Conversions proposing to show a 10% offer as a bottom bar instead of a full-screen popup on phones, with entity, before and after, and evidence" />
+    </Frame>
+
+    Click **Approve**, **Approve with a note** to tell the agent what to do differently, or **Reject**. On Shopify, WordPress or a GitHub-built site, the agent changes only what the card names and checks the result. When the element lives in a tool Ryze can't edit — a form or popup app, the hosted checkout, a Webflow or Wix site — the card is **Blocked** and says where to make the change; then click **Acknowledge**.
+  </Step>
+  <Step title="Fix the pages that bring traffic but don't convert">
+    The funnel shows where people leave; this shows which entry pages waste the most visits. Open **Automations** in the sidebar and click **Templates**, pick the **Website** chip and on **Landing page CRO** choose **Run once** from the arrow on **Run**.
+
+    <Frame caption="Templates → Website: Run once is in the button's menu">
+      <img src="/images/how-to/cro-tpl-web.png" alt="Templates page with the Website shelf and the Run menu open on Landing page CRO" />
+    </Frame>
+
+    The agent ranks landing pages with over 200 sessions in 28 days by the revenue they'd recover at your median conversion rate, split into paid and organic, and flags paid pages converting below half the median.
+
+    <Frame caption="Example result: the pages to fix first">
+      <img src="/images/how-to/cro-panel-lp.png" alt="AI Marketer panel with landing pages ranked by recoverable revenue and two fixes" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Which landing pages get the most visits but convert below my site average in the last 30 days? Split paid and organic, and tell me the one change for each page." />
+  </Step>
+  <Step title="Go deeper on your kind of site">
+    The collection banner at the top of **Templates** has tasks made for your business type:
+
+    - **Online store**: **Fix what happens after the click** — product page to purchase by device and paid vs organic, with one change per step. More in [How to increase Shopify sales with Ryze](/how-to/increase-shopify-sales).
+    - **Services**: **Fix my lead form**, **Audit my booking flow** and **A landing page for my main offer**.
+    - **SaaS**: **Make my pricing page convert** and **Fix my onboarding**.
+    - **Local business**: **Make my site book more jobs** — phone number, booking button and trust signals on landing pages.
+  </Step>
+  <Step title="Check that each change worked">
+    Open the **Results** tab. The **Timeline** shows the conversion's 7-day average with a numbered pin for each applied change. Below, each change shows how its step moved: 14 days before against 14 days after.
+
+    <Frame caption="Conversions → Results: timeline with pins and the change on each step">
+      <img src="/images/how-to/cro-results.png" alt="Results tab with the Orders timeline, two applied-change pins and two applied changes with step deltas and Revert" />
+    </Frame>
+
+    A result needs 14 days after the change; with too few conversions before it, it reads **Too little data**. If a change didn't help, click **Revert** — the agent puts back the old value, unless someone has edited it since.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+The weekly walk runs on its own; nothing on your site changes until you approve a card, and every applied change can be reverted. In chat, the approvals button in the message box decides whether the agent asks before acting — see [Tool approvals](/agent/chat#tool-approvals).
+
+To watch the funnel every week, search Templates for `funnel` and set **Weekly site and funnel report** to **Every week**: visits and conversions by channel, the top landing pages and the drop-off between steps, against the week before. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack.
+
+## What you get
+
+- Every path to a sale, lead or sign-up, with the step and device where people leave
+- Problems found on your live site, each as one concrete change you approve
+- A before and after for every change, and **Revert** for the ones that don't pay off
+
+## If it didn't work
+
+- **Setup can't find any steps.** Neither Google Analytics nor PostHog is connected, or they have no recent data. Connect one and click **Setup with agent** again.
+- **A note says a step could not be counted.** Ask the agent in chat to check how that step is counted.
+- **Every card is Blocked.** No site connection can write the change. Connect Shopify, WordPress or the GitHub repository your site is built from, or make the change in your site builder and click **Acknowledge**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What are the best Shopify conversion rate optimization tips?">
+    Show shipping before checkout, keep add to cart clear on phones and don't cover the first screen with a popup — the Conversions walk checks each. Then run **Fix what happens after the click**. On the **Shopify CRO** plan the Ryze team also designs and runs [A/B tests](/cro/ab-testing) on your store — see [Plans](/plans/overview).
+  </Accordion>
+  <Accordion title="Can Ryze match a landing page to my ad?">
+    It finds the mismatch: **Landing page CRO** flags paid landing pages that convert far below your average, and you can ask the agent to compare an ad's promise with the page it opens. **A landing page for my main offer** writes the copy for a single-offer page, starting with an outline. Ryze doesn't build or host the page for you.
+  </Accordion>
+  <Accordion title="How do I improve Google Ads landing page experience?">
+    Run **Pay less per click** from the **Ads** chip. It lists keywords with the most spend and a low Quality Score, says whether the weak part is expected click rate, ad relevance or the landing page, and gives the exact fix.
+  </Accordion>
+  <Accordion title="Does landing page speed affect ad performance?">
+    Yes — a slow page loses visitors you already paid for. The technical audit's **Page Speed Score** uses Core Web Vitals from real Chrome users; see [How to fix technical SEO errors with Ryze](/how-to/fix-technical-seo-errors).
+  </Accordion>
+  <Accordion title="How do I raise my lead form conversion rate?">
+    The Conversions walk flags forms with more than 6 visible fields and phone fields stuck on the wrong country. **Fix my lead form** in the **Services** collection goes further: how many people start and finish, which fields make them quit and a shorter version. More in [How to get more leads with Ryze](/how-to/get-more-leads).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Increase Shopify sales" icon="store" href="/how-to/increase-shopify-sales">
+    Product pages, email flows and profit per product.
+  </Card>
+  <Card title="Conversions" icon="bullseye" href="/seo/conversions">
+    Everything about the Conversions page.
+  </Card>
+</CardGroup>
