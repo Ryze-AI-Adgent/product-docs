@@ -43,7 +43,7 @@ Use a **Full Access** Klaviyo key — a read-only key lets Ryze check your flows
     Open **Integrations**, click **Connect** on the Klaviyo card and paste a private API key that starts with `pk_`. The card shows **Connected**. Connect Shopify and Meta Ads the same way if they aren't yet. Step-by-step: [Connect Klaviyo](/integrations/klaviyo).
   </Step>
   <Step title="Open the email templates for your store">
-    Open **AI Marketer → Templates**. On the banner **Sell more, spend less on ads**, click **Explore 27 tasks**, then pick the **Website** chip. Two cards matter here:
+    Open **Automations** in the sidebar and click **Templates**. On the banner **Sell more, spend less on ads**, click **Explore 27 tasks**, then pick the **Website** chip. Two cards matter here:
 
     - **Set up abandoned cart and browse flows** — the flows that bring back people who almost bought.
     - **Turn on the emails that pay** (under **What matters most**) — a wider check of welcome, abandoned cart, browse abandonment, after-purchase and win-back flows.
@@ -83,9 +83,9 @@ Use a **Full Access** Klaviyo key — a read-only key lets Ryze check your flows
 
 The templates in this guide build drafts and wait for you. In chat, the approvals button in the message box decides what the agent may do on its own: **Skip** lets it act, **Writes** asks before every change. With Klaviyo, choose **Approve write & delete** if you want to confirm each flow before it's created. See [Tool approvals](/agent/chat#tool-approvals).
 
-Once the flows are live, keep an eye on them with a [scheduled task](/agent/schedules). Ask in chat, and the result arrives by email or Slack:
+Once the flows are live, keep an eye on them with an [automation](/agent/schedules). Ask in chat, and the result arrives by email or Slack:
 
-<RunInRyze label="Prompt" prompt="Create a scheduled task every Monday: check my abandoned cart and browse abandonment flows in Klaviyo for the last 7 days — recipients, click rate, orders and revenue — against the week before, and tell me if anything dropped." />
+<RunInRyze label="Prompt" prompt="Create an automation that runs every Monday: check my abandoned cart and browse abandonment flows in Klaviyo for the last 7 days — recipients, click rate, orders and revenue — against the week before, and tell me if anything dropped." />
 
 ## What you get
 
