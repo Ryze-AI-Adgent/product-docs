@@ -1,0 +1,146 @@
+---
+title: "How to get more Google reviews with Ryze"
+sidebarTitle: "Get more Google reviews"
+description: "See how your reviews compare with the businesses that beat you on the map, get your Google review link and ready-to-send review requests, and track new reviews every month with Ryze."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Traffic Printer plan or the Local package · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect your Google Business Profile and run **Get and answer more reviews**: Ryze counts your reviews, rating and new reviews per month against the businesses that outrank you, and writes a text and an email with your Google review link. **Ask happy customers for reviews** adds a reminder for three days later. You send the request after every job; Ryze tracks whether the pace goes up.
+
+<CardGroup cols={3}>
+  <Card title="1. Measure" icon="chart-simple">
+    Your reviews against the map leaders.
+  </Card>
+  <Card title="2. Ask" icon="paper-plane">
+    A text and email with your review link.
+  </Card>
+  <Card title="3. Track" icon="calendar-check">
+    New reviews every week and month.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Business Profile](/integrations/google-business-profile) | Your reviews, rating and review link. The listing must be verified on Google | Yes |
+| Gmail or [Klaviyo](/integrations/klaviyo) | To have the agent put the review request into your mailbox or email tool as a draft | Optional |
+
+Local SEO is part of the **Traffic Printer** plan or the **Local** package — see [Channel packages](/plans/overview#channel-packages).
+
+## Why the number of new reviews matters
+
+Google ranks map results on distance, relevance and prominence — and prominence is mostly how many reviews you have, how good they are and how recent. A business with fewer but fresher reviews often beats one that stopped collecting them a year ago. The fastest lever is simple: ask every customer, right after the job, with a link that opens the review form.
+
+## Steps
+
+<Steps>
+  <Step title="Connect Google Business Profile">
+    Open **Integrations**, find **Google Business Profile** and click **Connect**. Sign in with the Google account that manages your listing, pick the **Location** and click **Save**. Details: [Connect Google Business Profile](/integrations/google-business-profile).
+  </Step>
+  <Step title="See where your reviews stand">
+    Open **Automations** in the sidebar, click **Templates** and open the **Local business** collection from the banner at the top. Under **What matters most**, click **Run** on **Get and answer more reviews**.
+
+    <Frame caption="Templates → Local business: Get and answer more reviews under What matters most">
+      <img src="/images/how-to/reviews-tpl.png" alt="Local business templates page with three cards under What matters most: Keep my Google listing alive, Get and answer more reviews and Cost per booked job, each with a Run or Every month button" />
+    </Frame>
+
+    The agent reads your listing and reviews and reports how many reviews you have, the average rating, how many came in the last 30 days and how many have no reply. Then it writes a short text and an email to send after every job, with your Google review link already in them. It also drafts replies to unanswered reviews and posts nothing without your approval.
+
+    <Frame caption="The agent's answer: your review pace against the map leader, and a ready request with your review link">
+      <img src="/images/how-to/reviews-panel.png" alt="Agent panel with a table of reviews, average rating, new reviews in the last 30 days and reviews without a reply, compared with the top map competitor, followed by a review request text and email" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="How many Google reviews did I get each month this year, and how does that compare with the three businesses that outrank me on the map? Give me my Google review link and tell me how many new reviews a month I need to catch up." />
+  </Step>
+  <Step title="Get your review request messages">
+    Scroll down the same page to the **Local** shelf and click **Run** on **Ask happy customers for reviews**. You get three messages in your voice: a text and an email to send right after the job, and a polite reminder to send three days later. Ask the agent to make them shorter, change the tone or name a service.
+
+    <Frame caption="Local shelf → Ask happy customers for reviews: a text, an email and a reminder with your review link">
+      <img src="/images/how-to/reviews-ask.png" alt="Local templates with the Ask happy customers for reviews card and the agent panel showing a text message, an email and a three-day reminder, each with the Google review link" />
+    </Frame>
+
+    Use the messages wherever you talk to customers: your phone, your booking or invoicing tool, a card at the counter with a QR code of the link. With Gmail connected, the agent can create the email as a draft in your mailbox for each customer you name; with Klaviyo, it can set the email up there. It sends nothing unless you explicitly ask it to.
+  </Step>
+  <Step title="Ask every customer, the same way">
+    Send the request to every customer after the job, not only the ones you think were happy, and don't offer anything in return — Google's rules don't allow selective asking or rewards, and it can remove reviews it sees as incentivized. Ask soon after the job, while the result is fresh, and keep the message short with the link up front.
+
+    <RunInRyze label="Or ask in your own words" prompt="Write a review request for customers who picked up an order today, under 300 characters, with my Google review link. Then make a version for repeat customers who have never left a review." />
+  </Step>
+  <Step title="Watch new reviews come in">
+    Open **Local → Reviews**. The line at the top shows your total and average rating and, after a map scan, how many reviews the map leaders have. **All** lists every review; **Needs reply** shows the ones waiting for an answer. The arrow next to **Refresh** opens your listing on Google.
+
+    <Frame caption="Local → Reviews: your total and rating against the map leaders, with every review and its reply status">
+      <img src="/images/how-to/reviews-reviews.png" alt="Local Reviews page with the summary line of 86 reviews and the map leaders' counts, a list of reviews marked No reply, Weak reply or Replied, and the selected review with Write a better reply" />
+    </Frame>
+
+    New reviews deserve an answer — reviews with replies show customers you read them. Replying is its own workflow — see [How to auto-reply to Google reviews with Ryze](/how-to/auto-reply-google-reviews); the Reviews screen is described in [Local SEO](/seo/local-seo#reviews).
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- The two templates only report and write messages. Nothing is posted to Google and nothing is sent to customers.
+- Replies to reviews that the agent drafts are posted only after you confirm — see [Tool approvals](/agent/chat#tool-approvals).
+- To track the pace, open **Local → Listing → Automations** and click **Set up with AI** on **Weekly report**: every Monday it includes the week's new reviews, your average rating and how many still have no reply.
+- In **Templates → Local business**, click **Every month** on **Compare me with nearby competitors**: rating, review count and reviews in the last 30 days next to the three businesses that outrank you. Both run as [automations](/agent/schedules).
+
+## What you get
+
+- Your review pace in numbers next to the businesses that beat you — "3 a month against 11" — instead of a vague feeling
+- Your Google review link and a text, email and reminder ready to send after every job
+- A weekly and monthly check that shows whether asking works
+
+## If it didn't work
+
+- **The agent can't find your review link.** Google gives the link only for a verified listing. Verify the location in Google Business Profile, then reconnect.
+- **No reviews on the Reviews page.** The location isn't verified yet, or Google has no reviews for it. New reviews show up after **Refresh**.
+- **The map leaders' counts don't show.** They come from a map scan. Open **Local → Map Rankings** and run a scan first — see [How to rank higher on Google Maps with Ryze](/how-to/rank-higher-google-maps).
+- **"The Google Business Profile sign-in has expired."** Reconnect Google Business Profile in **Integrations**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I see my Google reviews?">
+    In Ryze, open **Local → Reviews**: every review with its stars, date and whether it has a reply, and **Needs reply** for the ones waiting. On Google, search your business name and open the reviews on your profile, or open Google Business Profile while signed in to the account that manages it.
+  </Accordion>
+  <Accordion title="How do I get my Google review link?">
+    Run **Ask happy customers for reviews** or ask the agent for it — Ryze reads the link from your connected listing and puts it in the messages. The link opens the review form for your business directly.
+  </Accordion>
+  <Accordion title="Can I get a Google review link without a Business Profile?">
+    No. Reviews belong to a Google Business Profile listing, so you need one first, and Google gives the review link only once the listing is verified. Create and verify it at business.google.com, then connect it to Ryze.
+  </Accordion>
+  <Accordion title="How do contractors and service businesses get more reviews?">
+    Ask at the moment the job is done: a text the same day with the review link, then one reminder a few days later. Run **Ask happy customers for reviews** — it writes exactly that sequence, made to be sent after every finished job.
+  </Accordion>
+  <Accordion title="Do Google reviews help me rank higher on Google Maps?">
+    Yes, reviews are a big part of prominence, one of Google's three map ranking factors with distance and relevance. Count, rating and how recent they are all matter. Ryze's map scan shows how many reviews the businesses that beat you at each spot have.
+  </Accordion>
+  <Accordion title="Can Ryze send review requests for me?">
+    Ryze writes the messages and, with Gmail or Klaviyo connected, can set up the email as a draft there. It doesn't send texts. Nothing goes to a customer unless you explicitly ask the agent to send it.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Rank higher on Google Maps" icon="map-location-dot" href="/how-to/rank-higher-google-maps">
+    See where you rank from 49 spots and why competitors win.
+  </Card>
+  <Card title="Keep your Google profile active" icon="store" href="/how-to/keep-google-business-profile-active">
+    A weekly post, fresh photos and holiday hours.
+  </Card>
+  <Card title="Find ad angles in reviews" icon="quote-left" href="/how-to/ad-angles-from-customer-reviews">
+    Use what customers say in your ads.
+  </Card>
+  <Card title="Local SEO" icon="location-dot" href="/seo/local-seo">
+    Every screen of Map Rankings, Reviews and Listing.
+  </Card>
+</CardGroup>

@@ -1,0 +1,135 @@
+---
+title: "How to get B2B leads and track cost per customer with Ryze"
+sidebarTitle: "B2B leads and cost per customer"
+description: "Connect LinkedIn Ads, Google Ads, your CRM and Stripe, launch B2B campaigns from the SaaS templates, cut spend that brings no signups, and see what each paying customer cost by campaign every month."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 20 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect LinkedIn Ads and Google Ads, plus the places that know who paid: your CRM (HubSpot or Salesforce) and Stripe. Launch a LinkedIn campaign for the job titles that buy, cut campaigns that spend without signups every week, and run **Cost per paying customer** every month.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Ads, CRM and Stripe.
+  </Card>
+  <Card title="2. Launch" icon="rocket">
+    LinkedIn and search for the buyers.
+  </Card>
+  <Card title="3. Measure" icon="calculator">
+    Cost per paying customer, monthly.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [LinkedIn Ads](/integrations/ad-platforms#linkedin-ads) | Campaigns by job title, seniority and company size, Lead Gen forms, spend and leads | Yes, if you run LinkedIn |
+| [Google Ads](/integrations/google-ads) | Search campaigns, keywords and spend for people already looking for a tool like yours | Yes, if you run Google |
+| [HubSpot](/integrations/hubspot) or Salesforce | Where each lead came from and which deals closed | Strongly recommended |
+| Stripe | Which accounts actually paid, and how much | For a SaaS with self-serve billing |
+| [Meta Ads](/integrations/meta-ads) | Retargeting for trial users who went quiet | Optional |
+| [Ryze Pixel](/paid-ads/ryze-pixel) | Sends signups and trials to Google Ads and Meta as conversions | If signups aren't tracked yet |
+
+## Steps
+
+<Steps>
+  <Step title="Connect your ads and the places that know who paid">
+    Open **Integrations** in the sidebar. **LinkedIn Ads** and **Google Ads** are under **Advertising** — sign in with the login that has access to your ad accounts. **HubSpot** and **Stripe** are under **Commerce & CMS**, **Salesforce** under **CRM**. Pick **Connected** to check that everything shows **Connected**.
+
+    <Frame caption="Integrations → Connected: ads, CRM and Stripe">
+      <img src="/images/how-to/b2b-integrations.png" alt="Integrations page filtered to Connected with HubSpot, Stripe, Google Ads and LinkedIn Ads" />
+    </Frame>
+
+    Stripe connects with a **Restricted API key** set to **Read** only — Ryze reads charges, subscriptions, invoices and customers and can't change anything there. Salesforce needs an org with API access, and a Salesforce admin has to install the connector app once; the sign-in links to it.
+  </Step>
+  <Step title="Make sure signups and trials are counted">
+    Cost per customer starts with cost per signup, so signups have to reach your ad platforms once. On **Templates**, run **Check that tracking works** from **Just getting started** — see [How to check your conversion tracking](/how-to/check-conversion-tracking). If your signup or payment happens in your app rather than on the website, send `start_trial`, `complete_registration` or `subscribe` from your backend through the [Ryze Pixel](/paid-ads/ryze-pixel) server API — Ryze forwards them to Google Ads and Meta.
+  </Step>
+  <Step title="Open the SaaS collection">
+    Open **Automations** in the sidebar and click **Templates**. A workspace set up as SaaS or an agency sees **Pipeline that turns into revenue** first in the banner at the top; otherwise use the arrows. Click **Explore 21 tasks**.
+
+    <Frame caption="Automations → Templates: the SaaS collection in the banner">
+      <img src="/images/how-to/b2b-banner.png" alt="Templates page with the banner Pipeline that turns into revenue and the Explore 21 tasks button" />
+    </Frame>
+  </Step>
+  <Step title="Launch a LinkedIn campaign for the job titles that buy">
+    Scroll to **Ads**. On **Launch a LinkedIn campaign**, click the arrow on **Run** and choose **Run once**. The agent panel opens on the right. Ryze takes your ideal customer and your offer — demo, trial or guide — from your site, proposes a monthly budget, targeting by title, seniority and company size, and three ads with a lead form or a demo page. It builds the campaign as a draft for your approval.
+
+    <Frame caption="Templates → SaaS → Ads: Run once is in the button's menu">
+      <img src="/images/how-to/b2b-saas-ads.png" alt="Ads shelf of the SaaS collection with the Run menu open on Launch a LinkedIn campaign, next to Cost per paying customer and Find spend with no signups" />
+    </Frame>
+
+    The same shelf has **Bid on competitor names** (a Google Search campaign for people searching your competitors, with a comparison page outline) and **Ads where developers and buyers hang out** (Reddit and LinkedIn tests for the communities your buyers read).
+
+    <RunInRyze label="Or ask in your own words" prompt="Build a LinkedIn campaign for operations managers and heads of finance at companies with 50 to 500 employees in the US and UK. Offer a 20-minute demo, budget $3,000 a month, and use a LinkedIn lead form with two qualifying questions. Build it as a draft." />
+  </Step>
+  <Step title="Cut spend that brings no signups">
+    On **Find spend with no signups**, click the main button **Every week**. Each run lists the campaigns, ad groups and keywords that spent in the last 30 days without a trial or signup, says whether the problem is the search intent, the ad or the landing page, and recommends what to pause or fix. It pauses only what you approve. For trial users who never came back, **Retarget trial users who went quiet** builds a Meta campaign that excludes paying customers — more in [How to set up retargeting campaigns](/how-to/set-up-retargeting-campaigns).
+  </Step>
+  <Step title="Get cost per paying customer every month">
+    On **Cost per paying customer**, click **Every month** — or choose **Run once** from the arrow first to see the result now. Ryze matches ad spend by campaign for the last 90 days to the accounts that actually paid, not to signups, and shows cost per signup, cost per paying customer and payback side by side. Campaigns that look cheap on signups and expensive on customers are marked, and it ends with where to move budget, as a proposal.
+
+    <Frame caption="Example result: cost per signup and per paying customer by campaign">
+      <img src="/images/how-to/b2b-panel-cpc.png" alt="Agent panel with a table of cost per signup, paying accounts and cost per paying customer for Google Search, LinkedIn and Meta campaigns, and a budget proposal" />
+    </Frame>
+
+    The match is only as good as the source on each account. Make sure your CRM keeps the original source or UTM campaign of every contact, or that your signup form passes it on.
+
+    <RunInRyze label="Or ask in your own words" prompt="For the last 90 days, match my LinkedIn Ads and Google Ads spend by campaign to the accounts that became paying customers in Stripe, using the original source in HubSpot. Show cost per lead, cost per paying customer and payback per campaign, and tell me which campaign to cut first." />
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+Reading LinkedIn Ads, Google Ads, your CRM and Stripe never changes them, and Stripe stays read-only. New campaigns are built as drafts; pausing a keyword or moving budget happens only when you ask. Whether the agent then asks first depends on the approvals button in the message box: **Skip** lets it act on its own, **Approve write & delete** asks before every change — see [Tool approvals](/agent/chat#tool-approvals).
+
+Clicking **Every week** or **Every month** on a card sets it up as an [automation](/agent/schedules): Ryze runs it on schedule and sends the result by email or Slack, and the card then shows **Active** and **Manage**. When a run finds a change that needs your sign-off, it lands in **Home → Needs you** — see [Inbox and approvals](/agent/approvals).
+
+## What you get
+
+- A LinkedIn campaign for the job titles that buy, as a draft you check first
+- A weekly list of campaigns and keywords that spend without a single signup
+- Cost per signup, cost per paying customer and payback for every campaign, every month
+- A budget proposal toward the campaigns that bring customers, not just leads
+
+## If it didn't work
+
+- **Paying customers show no source.** Your CRM doesn't keep where each contact came from. Turn on the original source or a UTM field for contacts and deals, add UTM tags to every ad link, then run the task again.
+- **Signups are zero in Google Ads.** The signup isn't a conversion action yet, or it fires in your app where the tag doesn't run. Run **Check that tracking works** and send the event from your backend through the Ryze Pixel.
+- **Stripe doesn't connect.** Ryze accepts only restricted keys that start with `rk_live_` or `rk_test_`. Create a restricted key with **Read** on the listed resources and paste it again.
+- **Salesforce refuses the sign-in.** A Salesforce admin has to install the connector app for your org and allow your user first.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I track trial signups as conversions in Google Ads?">
+    Make the signup or trial start a conversion action and send it once per signup. Run **Check that tracking works** to see what Google Ads counts today. If the trial starts in your app, send `start_trial` from your backend through the [Ryze Pixel](/paid-ads/ryze-pixel) server API; Ryze uploads it to Google Ads with the click ID.
+  </Accordion>
+  <Accordion title="Do Meta ads work for B2B SaaS lead generation?">
+    They can bring cheap leads, but often weaker ones. Judge Meta by paying customers, not cost per lead: **Cost per paying customer** shows it next to LinkedIn and Google. Meta works best in B2B for retargeting people who already know you — **Retarget trial users who went quiet** in the SaaS collection.
+  </Accordion>
+  <Accordion title="How can a SaaS get customers on a small budget?">
+    Spend where buyers already ask. The SaaS collection's **What matters most** starts there: **Find threads where buyers ask for a tool like mine**, **Where trials drop off** and **Own the 'X vs Y' searches**. Add a narrow search campaign and **Find spend with no signups** every week. To turn more trials into customers, see [How to increase your website conversion rate](/how-to/increase-website-conversion-rate).
+  </Accordion>
+  <Accordion title="Can Ryze use LinkedIn Lead Gen forms?">
+    Yes. With LinkedIn Ads connected, the agent reads and creates campaigns, creatives and Lead Gen forms, and reads leads and spend by campaign. New campaigns are drafts until you approve them.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Lower customer acquisition cost" icon="arrow-trend-down" href="/how-to/lower-customer-acquisition-cost">
+    Fix the most expensive campaigns, places and pages first.
+  </Card>
+  <Card title="Check your conversion tracking" icon="crosshairs" href="/how-to/check-conversion-tracking">
+    Make sure every signup and lead is counted once.
+  </Card>
+</CardGroup>

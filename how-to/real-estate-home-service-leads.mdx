@@ -1,0 +1,135 @@
+---
+title: "How to get real estate and home-service leads with Ryze"
+sidebarTitle: "Real estate and home-service leads"
+description: "Roofers, HVAC, electricians, painters, movers and real estate agents: launch a Google campaign for calls, Local Services Ads and a Meta lead campaign for your area, stop paying for clicks outside it and see which leads become jobs."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan (Google Business Profile tasks: Traffic Printer plan or the Local package) · about 15 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Contractors and real estate agents win clients in one area, so every dollar spent outside it, and every lead nobody calls back, is wasted. Connect Google Ads, Meta Ads and your Google Business Profile, then use the **Local business** templates: a Google campaign that ends in a phone call, Local Services Ads, a Meta lead campaign for people nearby, and weekly checks that keep spend inside your area and show which leads became jobs.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Google Ads, Meta Ads, your Business Profile.
+  </Card>
+  <Card title="2. Launch" icon="phone">
+    Calls from Google, leads from Meta.
+  </Card>
+  <Card title="3. Keep it local" icon="map-pin">
+    No far-away clicks, cost per booked job.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads) | Search campaigns for calls, Local Services Ads leads, location reports | Yes, if you run Google |
+| [Meta Ads](/integrations/meta-ads) | Lead campaigns for people around you on Facebook and Instagram | Yes, if you run Meta |
+| [Google Business Profile](/integrations/google-business-profile) | Your phone number, hours and service area for the campaigns; reviews and map tasks | Recommended |
+| [CallRail](/integrations/callrail) | Which calls came from which campaign, and how long they lasted | If people call you |
+| [HubSpot](/integrations/hubspot) or [Zoho CRM](/integrations/zoho-crm) | Which leads became booked jobs or signed clients | Recommended |
+
+## Steps
+
+<Steps>
+  <Step title="Connect your ad accounts and your listing">
+    Open **Integrations** in the sidebar. Connect **Google Ads** and **Meta Ads** under **Advertising**, **Google Business Profile** and **CallRail** under **Analytics**, and your CRM. If you run several ad accounts, pick the default one for this workspace — see [Multiple accounts](/integrations/multiple-accounts).
+  </Step>
+  <Step title="Open the Local business collection">
+    Open **Automations** in the sidebar and click **Templates**. Contractors, home-service companies and real estate offices that serve one city or region see **More calls from people nearby** first in the banner at the top. Click **Explore 27 tasks**, then pick the **Ads** chip: six tasks cover a lead pipeline from ads, from **Launch a campaign for calls** to **Seasonal offer campaign**.
+
+    <Frame caption="Templates → Local business → Ads: Run once is in the button's menu">
+      <img src="/images/how-to/rehs-local-ads.png" alt="Local business collection with the Ads chip and six tasks, the Run menu open on Launch a campaign for calls" />
+    </Frame>
+  </Step>
+  <Step title="Launch a Google campaign that ends in a call">
+    On **Launch a campaign for calls**, click the arrow on **Run** and choose **Run once**. The agent takes your phone number and hours from your Business Profile or site, proposes a daily budget and states all three in one line. Then it builds ad groups by service with nearby keywords, call assets and call-only ads, location targeting limited to your area and a starter negative list — as a draft for your approval.
+
+    <Frame caption="The campaign for calls as a draft: ad groups, keywords, location and negatives">
+      <img src="/images/how-to/rehs-panel-calls.png" alt="Agent panel with a draft Google Search campaign for an HVAC company: ad groups for AC repair, furnace repair, replacement and emergency" />
+    </Frame>
+  </Step>
+  <Step title="Add Local Services Ads">
+    Run **Set up Local Services Ads**. The agent checks whether your category and area are eligible, lists the documents and checks Google will ask for — license, insurance, background check — and proposes service types, service area, weekly budget and lead types. It goes step by step and waits for you; the verification itself you complete with Google.
+
+    Once leads come in, ask the agent about them. It reads every Local Services lead — calls, messages and bookings, and which were charged — and points out the ones that don't fit: wrong job type, outside your area, spam or duplicates. With your approval it rates those leads in Google with the reason; Google decides whether to credit them.
+
+    <Frame caption="Local Services Ads leads by type, and the charged leads that look wrong">
+      <img src="/images/how-to/rehs-chat-lsa.png" alt="Chat answer with Local Services Ads leads by type and four charged leads to rate as wrong job type, outside area, spam and duplicate" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Go through my Local Services Ads leads from the last 30 days. How many calls, messages and bookings, how many were charged, and which charged leads look wrong for my business?" />
+  </Step>
+  <Step title="Reach people nearby on Facebook and Instagram">
+    Run **Get more leads** from the same shelf: a lead campaign on Meta with the qualifying form, audience, budget and ad copy, plus a follow-up plan so every lead hears back within minutes. For a busy season — roofing after storms, HVAC before summer, moving in spring, listings in the spring market — run **Seasonal offer campaign**: it picks the season from your past results or category and starts early enough to be out of the learning phase in time.
+
+    Real estate agents: Meta requires ads for homes for sale or rent to run under the **Housing** special ad category, which limits targeting by age, gender and ZIP code. Tell the agent you advertise listings so it builds the campaign that way.
+  </Step>
+  <Step title="Stop paying for clicks outside your area">
+    Run **Stop paying for far-away clicks**. The agent totals the spend and conversions from people outside your service area and checks each campaign's location option — **Presence** (people in your area) or **Presence or interest** (also people elsewhere). It proposes the targeting and exclusions and applies them only after you approve.
+
+    <Frame caption="Spend and calls by location, with the targeting fix as a proposal">
+      <img src="/images/how-to/rehs-chat-far.png" alt="Chat answer showing 24% of Google Ads spend outside the service area and a proposal to switch to Presence and exclude three cities" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="How much of my Google Ads spend in the last 30 days went to people outside the area I serve? Check the location option on every campaign and propose the fix. Change nothing until I approve." />
+  </Step>
+  <Step title="Answer every lead fast">
+    Pick the **Website** chip. **Follow up every lead in minutes** writes the instant text and email for every new form and missed call, plus a next-morning reminder. **Make my site book more jobs** checks the phone number, booking button, reviews and licenses on the pages people land on.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+Reading your accounts never changes them. Campaigns, targeting changes, negatives and lead ratings depend on the approvals button in the message box: **Skip** lets the agent act on its own, **Approve write & delete** asks before every change — see [Tool approvals](/agent/chat#tool-approvals). Every applied change has **Revert** in [Inbox and approvals](/agent/approvals).
+
+To keep it running, click the main button on a card instead of **Run once**: **Block searches that never book** repeats **Every week**, and **Cost per booked job, not per click** (under **What matters most**) **Every month**. For a weekly view of leads, calls and cost per lead by source, pick the **Ads** chip on the main **Templates** page and set **Leads and calls report** to **Every week**. Ryze sets each one up as an [automation](/agent/schedules) and sends the result by email or Slack.
+
+## What you get
+
+- A Google campaign for calls from your area, and Local Services Ads set up step by step
+- A Meta lead campaign for people nearby, with a follow-up plan
+- Spend that stays inside your service area
+- Bad Local Services leads rated, and a monthly cost per booked job by source
+
+## If it didn't work
+
+- **Local Services Ads isn't available for you.** Google offers it only for certain categories and areas. The agent checks eligibility first; if you aren't eligible, run **Launch a campaign for calls** instead.
+- **The agent finds no Local Services leads.** Lead data exists only for an account with a Local Services campaign. Connect the Google Ads account that runs it.
+- **Calls aren't counted.** Run **Check that calls and forms are tracked** from the **Website** chip — see [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+- **Cost per booked job shows leads, not jobs.** Booked work isn't in the connected data, so the agent uses leads as the stand-in and says so. Connect the CRM where you record jobs.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do real estate agents generate leads with Ryze?">
+    The same way a local service does: a Google campaign for searches in your city, a Meta lead campaign under the **Housing** special ad category, and fast follow-up. Add **Pages for every area you serve** from the **SEO** chip — a page per neighbourhood, written to rank for searches in that area.
+  </Accordion>
+  <Accordion title="What are the best Google Ads tips for contractors and HVAC companies?">
+    Target people who are in your area, not just interested in it; group ads by service with call assets; block searches for jobs, training, DIY and parts; and judge campaigns by booked jobs, not clicks. **Launch a campaign for calls**, **Stop paying for far-away clicks**, **Block searches that never book** and **Cost per booked job, not per click** do exactly these four things.
+  </Accordion>
+  <Accordion title="Google Business Profile tips for electricians and other contractors?">
+    Post every week, add fresh photos of recent jobs, set holiday hours and answer every review. Under **What matters most**, **Keep my Google listing alive** and **Get and answer more reviews** handle this — see [How to get more Google reviews with Ryze](/how-to/get-more-google-reviews), [How to keep your Google Business Profile active with Ryze](/how-to/keep-google-business-profile-active) and [How to rank higher on Google Maps with Ryze](/how-to/rank-higher-google-maps).
+  </Accordion>
+  <Accordion title="What marketing works for electricians, painters and moving companies?">
+    Being found nearby, reviews that win the call, and a fast answer. Beyond ads, the **Social** chip has **Show this week's jobs** (before-and-after posts) and the **SEO** chip **Answer what customers ask before calling**.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Track cost per booked call" icon="calendar-check" href="/how-to/track-cost-per-booked-call">
+    Tie every call and form to the source that booked it.
+  </Card>
+  <Card title="Get more leads" icon="users" href="/how-to/get-more-leads">
+    Lead campaigns and follow-up for service businesses.
+  </Card>
+</CardGroup>
