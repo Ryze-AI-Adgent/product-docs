@@ -1,0 +1,137 @@
+---
+title: "How to split budget between Google and Meta with Ryze"
+sidebarTitle: "Split budget: Google vs Meta"
+description: "Decide how much to spend on Google Ads and how much on Meta from your real orders, not from what each platform claims. Ryze compares the return per channel, proposes a split by campaign and applies it after you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads, Agency or Shopify CRO plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Split your ad budget by the real return of each channel, measured on your store's orders. Run **Real return on all my ad spend** to see what Google and Meta actually bring back, ask Ryze for a split by campaign for next month, approve the budget changes, and let **Keep ad spend on budget** check every day that each account spends to plan.
+
+<CardGroup cols={3}>
+  <Card title="1. Measure" icon="scale-balanced">
+    Real return per channel, on your orders.
+  </Card>
+  <Card title="2. Split" icon="arrows-split-up-and-left">
+    A plan by campaign, not just a percentage.
+  </Card>
+  <Card title="3. Approve and pace" icon="circle-check">
+    Approve the changes, check pace daily.
+  </Card>
+</CardGroup>
+
+Google and Meta each count the same sale when a buyer touched both, so their own reports add up to more than you sold. A split built on those numbers usually feeds the channel that claims the most, not the one that earns the most.
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads) | Campaign spend, budgets and impressions lost to budget | Yes |
+| [Meta Ads](/integrations/meta-ads) | Campaign and ad set spend, budgets and frequency | Yes |
+| [Shopify](/integrations/shopify) or [Google Analytics](/integrations/google-analytics) | Real orders and revenue per channel to check what the platforms claim | Strongly recommended |
+| [CallRail](/integrations/callrail) or [HubSpot](/integrations/hubspot) | Calls and leads, if you sell by phone or form instead of checkout | If you sell by leads |
+
+## Steps
+
+<Steps>
+  <Step title="Connect both ad accounts and your store">
+    Open **Integrations** in the sidebar, connect **Google Ads** and **Meta Ads** under **Advertising**, then your store or Google Analytics. If you run several ad accounts, pick the default one for this workspace — see [Multiple accounts](/integrations/multiple-accounts). Make sure each purchase is counted once before you move money: [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+  </Step>
+  <Step title="See the real return of each channel">
+    Open **Automations** in the sidebar and click **Templates**, pick the **Ads** chip and type `spend` in the search. On **Real return on all my ad spend**, click the arrow on the main button and choose **Run once**.
+
+    <Frame caption="Templates → Ads, search “spend”: the Google and Meta templates, Run once is in the button's menu">
+      <img src="/images/how-to/split-tpl-spend.png" alt="Templates page with Real return on all my ad spend, Keep ad spend on budget, My ads month by month and All my ad accounts on one page, the Run once menu open" />
+    </Frame>
+
+    The agent panel opens on the right. Ryze puts revenue against total spend week by week for the last 3 months, next to what each platform reports for itself, and explains the gap.
+
+    <Frame caption="Example result: what each platform claims against Shopify orders">
+      <img src="/images/how-to/split-panel-return.png" alt="Agent panel with a table of spend, claimed revenue and ROAS against Shopify revenue and real ROAS for Google Ads and Meta Ads" />
+    </Frame>
+
+    Two more templates help here. **Which channel really brings sales** (Website chip) compares first click, last click and data-driven credit in Google Analytics, so you see which channel starts sales and which closes them. **My ads month by month** shows 12 months of spend and results with the seasonal months — useful before you plan a holiday budget.
+  </Step>
+  <Step title="Ask Ryze for a split by campaign">
+    A channel-level percentage is not enough: inside each channel some campaigns run out of budget and others lose money. On **Home**, say how much you spend per month and ask for next month's split. The agent works out the return of each campaign on your orders, finds the ones that convert and are held back by their budget, the ones below break-even, and proposes new monthly budgets per campaign.
+
+    <Frame caption="A split for next month, campaign by campaign, with the reason for each change">
+      <img src="/images/how-to/split-chat-split.png" alt="Chat answer with a Google and Meta split for January: current and next month budget, real ROAS and reason per campaign" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="I spend about $9,000 a month on Google and Meta. How should I split it next month? Use my store's orders, not what each platform claims, show which campaigns can take more money and which should give some back, and change nothing yet." />
+  </Step>
+  <Step title="Approve the budget changes">
+    Set the approvals button in the message box to **Approve write & delete**, then tell the agent to apply the plan. It changes daily budgets in Google Ads and Meta directly, and asks first: **Agent wants to run 4 tools** appears above the message box. Click **Review** to see each change, then **Approve all** or **Deny all** — or approve them one by one.
+
+    <Frame caption="With Writes on, every budget change waits for your approval">
+      <img src="/images/how-to/split-approve.png" alt="Chat with the Writes approval mode and a panel Agent wants to run 4 tools with Review, Deny all and Approve all" />
+    </Frame>
+
+    Move money in steps. A budget change of more than about 20% at once restarts learning on both platforms and makes results noisy for several days. To grow the campaign that wins, see [How to scale your ad budget without raising CPA with Ryze](/how-to/scale-ad-budget-without-raising-cpa).
+  </Step>
+  <Step title="Keep the split on plan">
+    Back in **Templates → Ads** with the `spend` search, click the main button on **Keep ad spend on budget** to run it **Every day**: it checks that each ad account spends to its monthly budget and gives the exact correction when one runs ahead or behind. Tell the agent your monthly budget per platform; without it, it uses last month's spend and says so. Set **Real return on all my ad spend** to **Every month** to review the split with fresh numbers. Each card then shows **Active** and **Manage**.
+
+    <Frame caption="Both templates now run on a schedule">
+      <img src="/images/how-to/split-tpl-pacing.png" alt="Real return on all my ad spend and Keep ad spend on budget cards marked Active with Manage buttons" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+Templates only read your accounts. Budget changes depend on the approvals button in the message box: **Skip** lets the agent act on its own, **Approve write & delete** asks before every change — see [Tool approvals](/agent/chat#tool-approvals). For budgets, **Approve write & delete** is the safer choice. To undo a change, ask the agent to put the old budget back.
+
+Ryze's background checks also watch both accounts. A campaign that converts well and runs out of budget, or one that spends with no sales, arrives on **Home → Needs you** as a proposal with evidence; **Approve**, **Reject** or **Revert** it there — see [Inbox and approvals](/agent/approvals). Scheduled templates run as [automations](/agent/schedules) and send the result by email or Slack.
+
+## What you get
+
+- The real return of Google and Meta on your own orders, next to what each platform claims
+- Next month's budget for every campaign, with the reason for each change
+- Budget changes in both ad accounts, applied only after you approve
+- A daily pace check and a monthly review of the split
+
+## If it didn't work
+
+- **Real ROAS can't be calculated.** No store or Google Analytics is connected, so Ryze only has the platforms' own numbers. Connect [Shopify](/integrations/shopify) or [Google Analytics](/integrations/google-analytics) and run the template again.
+- **Revenue looks double or too high.** A purchase is counted twice somewhere. Fix tracking first: [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+- **The agent says it can't change budgets.** The connected user has view-only access to an ad account. Give it Standard or Admin access in Google Ads, or **Admin** access in Meta Business Manager, then reconnect.
+- **Meta doesn't spend the new budget.** Rejected ads, a spending cap or a narrow audience can hold delivery back. See [How to fix Meta ads that stopped converting with Ryze](/how-to/fix-meta-ads-not-converting).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How should I split ad budget between Google and Meta?">
+    By the return of each channel on your real orders, then campaign by campaign inside it. Google Search usually catches people already looking for your product; Meta reaches people who don't know you yet. Keep money where campaigns beat your break-even ROAS and run out of budget, take it from campaigns below break-even, and move it in steps of about 20%.
+  </Accordion>
+  <Accordion title="How much should a small online store spend on ads?">
+    Start from what a sale is worth to you: your break-even ROAS sets how much you can pay per order. **My real profit after ads** in the **Online store** collection on **Templates** works it out from your orders, discounts, refunds and shipping. Then grow spend while real ROAS stays above that floor.
+  </Accordion>
+  <Accordion title="Should a small store with a low budget run Google and Meta at the same time?">
+    With a small budget, one channel with enough money to learn beats two that are too thin. Ask the agent which channel brings cheaper first orders for your products; it compares both on your orders and says where to start.
+  </Accordion>
+  <Accordion title="How much should I increase my Facebook ads budget at once?">
+    About 20% at a time on an ad set that already converts. Bigger jumps restart learning and usually push the cost per purchase up for several days. For larger amounts, add a new ad set next to the winner — see [How to scale your ad budget without raising CPA](/how-to/scale-ad-budget-without-raising-cpa).
+  </Accordion>
+  <Accordion title="Why are my Facebook ads not spending the budget?">
+    Usually a budget too small for the audience, rejected ads, a payment problem or spending cap, a narrow audience or a bid cap that can't win auctions. Ask Ryze to check the account — the steps are in [How to fix Meta ads that stopped converting](/how-to/fix-meta-ads-not-converting).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Find which ads actually bring sales" icon="magnifying-glass-dollar" href="/how-to/find-ads-that-bring-sales">
+    Rank your ads by purchases and check ROAS against real revenue.
+  </Card>
+  <Card title="Scale your ad budget" icon="stairs" href="/how-to/scale-ad-budget-without-raising-cpa">
+    Grow the winning campaign without pushing CPA up.
+  </Card>
+</CardGroup>
