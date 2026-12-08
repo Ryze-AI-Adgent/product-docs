@@ -1,0 +1,163 @@
+---
+title: "How to audit a Google Ads account with Ryze"
+sidebarTitle: "Audit a Google Ads account"
+description: "Connect Google Ads and Ryze audits the whole account — budget, Quality Score, tracking, ad strength, match types — ranks the issues by money and fixes the ones you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Google Ads and run the **Account health audit** template. Ryze reads the account and returns the top 5 issues ranked by the money they cost you, with the evidence and the expected ROAS gain for each. Approve the fixes you agree with, then set the audit to repeat **Every month**.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Google Ads, plus your analytics or store.
+  </Card>
+  <Card title="2. Audit" icon="magnifying-glass">
+    **Account health audit**, once.
+  </Card>
+  <Card title="3. Fix and repeat" icon="circle-check">
+    Approve fixes, then **Every month**.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads) | Campaigns, keywords, search terms, ads, budgets, conversion actions | Yes |
+| [Google Analytics](/integrations/google-analytics) | Checks Google Ads conversions against what your site recorded | Recommended |
+| [Shopify](/integrations/shopify) | Real orders, so ROAS is measured on sales, not on what Google claims | For stores |
+
+## What the audit checks
+
+**Account health audit** goes through the account and ranks what it finds by estimated dollar impact over the last 30 days:
+
+- **Budget** — impressions lost because a campaign runs out of money, versus lost because of low ad rank
+- **Quality Score** — keywords with a low score that take a large share of spend
+- **Conversion tracking** — actions with too few conversions to trust, or counted twice
+- **Ad strength** — ads and assets rated below **Good**
+- **Match types** — broad-match spend on searches that don't match what you sell
+
+For each issue you get the money it wasted and the expected ROAS uplift if it's fixed. It changes nothing in your account.
+
+## Steps
+
+<Steps>
+  <Step title="Connect Google Ads">
+    Open **Integrations** in the sidebar, pick **Advertising** and connect **Google Ads**. If you manage several accounts, choose the default one for this workspace — see [Multiple accounts](/integrations/multiple-accounts). Connect Google Analytics and your store too, so the audit can check conversions against real sales.
+  </Step>
+  <Step title="Run the account health audit">
+    Open **Automations** in the sidebar and click **Templates**, pick the **Ads** chip and type `audit` in the search. On **Account health audit**, click the arrow on the **Every month** button and choose **Run once**. The agent panel opens on the right and starts reading your account.
+
+    The same search also shows **Conversion tracking check** under **Website** — keep it for step 4.
+
+    <Frame caption="Templates → Ads, search “audit”: Run once is in the button menu">
+      <img src="/images/how-to/gads-audit-tpl-audit.png" alt="Templates page with the Ads chip, Account health audit card with the Run once menu open, and Conversion tracking check below" />
+    </Frame>
+  </Step>
+  <Step title="Read the top 5 issues">
+    The answer starts with the account's spend and ROAS for the last 30 days, then a table of five issues: what is wrong, how much it cost and what fixing it should do to ROAS. If tracking is broken, Ryze puts it first — every other number depends on it.
+
+    <Frame caption="The audit result in the agent panel">
+      <img src="/images/how-to/gads-audit-panel-audit.png" alt="Agent panel Account health audit with a table of five issues, money lost in 30 days and ROAS if fixed" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Audit my Google Ads account for the last 30 days: budget, Quality Score, conversion tracking, ad strength, match types and search terms. Rank the issues by money and change nothing yet." />
+  </Step>
+  <Step title="Go deeper where the audit points">
+    Each area of a full Google Ads audit checklist has its own template in **Templates → Ads**. Run the ones your audit flagged:
+
+    | Checklist area | Template |
+    |---|---|
+    | Conversion tracking | **Conversion tracking check** (under **Website**) — every conversion action with status, counting type and last 7 days' count |
+    | Wasted spend and search terms | **Find Google Ads waste**, **Negative keyword sweep** |
+    | Quality Score and cost per click | **Pay less per click** |
+    | Budget between campaigns | **Move budget to what works** |
+    | Performance Max | **See where Performance Max spends** |
+    | Ad schedule, devices, locations | **Best hours and days for my ads**, **Phone versus computer**, **Which places bring customers** |
+    | Ad copy | **Rewrite my weakest ads** |
+    | Google's own suggestions | **Which Google suggestions to accept** |
+
+    You can also ask in chat who changed what in the account recently: Ryze reads the Google Ads change history for the last 30 days.
+  </Step>
+  <Step title="Approve the fixes">
+    Before fixing anything, set the approvals button at the bottom of the message box to **Approve write & delete** — it then shows **Writes**. Reply in the panel with the fixes you want, for example "Fix #3 and #2". Ryze lists exactly what it will change and shows **Agent wants to run N tools** above the message box. Click **Review** to see each change, then **Approve all** or **Deny all**.
+
+    <Frame caption="With Writes on, every change waits for your approval">
+      <img src="/images/how-to/gads-audit-approve.png" alt="Agent panel listing three Google Ads changes with the Agent wants to run tools bar and Approve all button" />
+    </Frame>
+
+    Ryze can change conversion action settings, budgets, bids and bid strategies, negative keywords, ads and assets, and pause campaigns, ad groups or ads. To stop something serving it pauses it; it removes things only from a list you approve item by item.
+  </Step>
+  <Step title="Repeat the audit every month">
+    Back in **Templates**, click **Every month** on **Account health audit**. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack; the card then shows **Active** and **Manage**. For tracking, click **Every week** on **Conversion tracking check**.
+
+    <Frame caption="A scheduled audit shows Active and Manage">
+      <img src="/images/how-to/gads-audit-tpl-manage.png" alt="Account health audit card marked Active with a Manage button" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **The audit itself only reads.** Nothing changes in Google Ads until you ask for a fix.
+- **In chat**, the approvals button decides: **Writes** asks before every change, **Skip** lets the agent act on its own. For an account you haven't audited before, keep **Writes**. See [Tool approvals](/agent/chat#tool-approvals).
+- **Between audits**, Ryze's background checks look for waste, rejected ads and broken tracking and put proposals in **Home → Needs you** without using your credits. Each applied change there has **Revert** — see [Inbox and approvals](/agent/approvals).
+- **Monthly runs** send the new top 5 by email or Slack. Changes a run wants to make still need your approval.
+
+## What you get
+
+- The five most expensive problems in the account, each with a dollar figure and the evidence behind it
+- A clear order of work: tracking first, then the fixes worth the most money
+- Fixes applied in your account after your approval, not a PDF to work through by hand
+- A fresh audit every month, so new problems don't sit for a quarter
+
+## If it didn't work
+
+- **"Not enough data" or very few issues.** The account has little spend or history in the last 30 days. Ask for 90 days instead.
+- **Every campaign shows zero conversions.** Tracking is broken, and the other findings can't be trusted yet. Fix it first: [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+- **The agent audited the wrong account.** With several accounts connected, it picks the busiest one and names it in the first line. Set the default in [Multiple accounts](/integrations/multiple-accounts), or name the account in your message.
+- **A fix failed with a permission error.** The Google login you connected can't edit this account, or reaches it only through a manager account it doesn't own. Reconnect Google Ads with a login that can edit the account.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What should a Google Ads account audit check?">
+    Conversion tracking first, then budget limits, Quality Score, search terms and match types, ad strength, bidding, Performance Max placements, schedule, devices and locations. **Account health audit** covers the core in one pass; the table in step 4 maps every other checklist item to a template.
+  </Accordion>
+  <Accordion title="Is there a Google Ads audit checklist for ecommerce?">
+    Same checklist, with two additions: measure ROAS on your store's orders, not on Google's numbers, and check where Performance Max spends. Connect [Shopify](/integrations/shopify) and run **See where Performance Max spends**. For profit per product after ad spend, see [How to see real profit per product after ad spend with Ryze](/how-to/profit-per-product-after-ad-spend).
+  </Accordion>
+  <Accordion title="How often should I audit my Google Ads account?">
+    A full audit once a month, plus weekly checks on tracking and search terms. Set **Account health audit** to **Every month** and **Conversion tracking check** and **Negative keyword sweep** to **Every week**.
+  </Accordion>
+  <Accordion title="Does Ryze change anything during the audit?">
+    No. The audit only reads. Changes happen only when you ask for a fix, and with the approvals button on **Writes** each one waits for your click.
+  </Accordion>
+  <Accordion title="Does an audit cost credits?">
+    Running a template or an automation is billed like any agent work — see [Credits](/agent/credits). The background checks that fill **Needs you** don't use credits.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Stop wasting ad spend" icon="scissors" href="/how-to/stop-wasting-ad-spend">
+    Cut search terms, placements and hours that spend without selling.
+  </Card>
+  <Card title="Check your conversion tracking" icon="crosshairs" href="/how-to/check-conversion-tracking">
+    Make sure every number in the audit is real.
+  </Card>
+  <Card title="Clean up negative keywords" icon="filter" href="/how-to/clean-up-negative-keywords">
+    Block the searches that never buy, every week.
+  </Card>
+  <Card title="Improve ROAS" icon="chart-line" href="/how-to/improve-roas">
+    Turn audit findings into more revenue per dollar.
+  </Card>
+</CardGroup>

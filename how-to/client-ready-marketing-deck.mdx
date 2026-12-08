@@ -1,0 +1,146 @@
+---
+title: "How to make a client-ready marketing deck with Ryze"
+sidebarTitle: "Client-ready marketing deck"
+description: "Ask Ryze for a marketing or competitor analysis presentation and it pulls the numbers from your connected accounts, builds a slide deck, checks every slide and gives you a PDF, a share link or an email to send."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan · about 5 minutes to ask, a few minutes to build · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect your ad, analytics and search accounts, click **Build a deck** under the message box on **Home** and tell the agent who the deck is for and what it has to prove. Ryze pulls real numbers, writes the slides, looks over every slide before it hands the deck to you, and saves it under **Reports**. From there, **Download PDF**, share a link, or email it as a PDF.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Ads, analytics, Search Console, your store.
+  </Card>
+  <Card title="2. Ask" icon="comment">
+    **Build a deck** → audience, goal, period.
+  </Card>
+  <Card title="3. Send" icon="paper-plane">
+    PDF, share link or email.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | What it adds to the deck | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads), [Meta Ads](/integrations/meta-ads) | Spend, conversions, ROAS, CPA, what changed in campaigns | For paid media slides |
+| [Google Analytics](/integrations/google-analytics) | Traffic by channel, landing pages, conversion rate | Recommended |
+| [Search Console](/integrations/google-search-console) | Clicks, impressions, positions, top queries and pages | For SEO slides |
+| [Shopify](/integrations/shopify) | Revenue, orders, average order, best sellers | For stores |
+
+A competitor analysis needs none of these for the competitor side: the agent checks competitors' search rankings and keywords, and the ads they run on Facebook and Instagram from Meta's public Ad Library, without access to their accounts. Your own numbers still come from your connections.
+
+## Steps
+
+<Steps>
+  <Step title="Connect the accounts the deck should cover">
+    Open **Integrations** in the sidebar and connect the sources from the table above. The agent only puts numbers on a slide when it has pulled them from a tool — it won't invent a metric, so a missing connection means a missing slide.
+  </Step>
+  <Step title="Start from Build a deck on Home">
+    On **Home**, click the presentation icon under the message box — it opens as **Build a deck** and shows **Decks the agent can build for you**. Click **Plan a deck with me**: the prompt goes into the message box, you press send, and the agent asks one question at a time — who the audience is, what decision the deck should drive, what period it covers. Then it proposes an outline and builds the deck from real data.
+
+    The row of icons only shows when nothing is waiting for you on Home. If it isn't there, just type your request in the message box — the result is the same.
+
+    <Frame caption="Home → Build a deck: Plan a deck with me">
+      <img src="/images/how-to/deck-home.png" alt="Home page with the Build a deck chip active under the message box and the Plan a deck with me card below" />
+    </Frame>
+  </Step>
+  <Step title="Or describe the deck in one message">
+    If you already know the story, say it in one message: audience, period, sections and the length you want. For a competitor analysis presentation, name the competitors' websites.
+
+    <RunInRyze label="Competitor analysis deck" prompt="Build a competitor analysis deck for our quarterly review: us vs [competitor1.com], [competitor2.com] and [competitor3.com]. Compare search visibility and the keywords they rank for that we don't, the Meta ads they keep running and what those ads promise, and finish with where we should attack next quarter. Max 8 slides, for our leadership team." />
+
+    <RunInRyze label="Monthly marketing presentation" prompt="Create a presentation for last month: revenue, ad spend and ROAS across Google and Meta, organic clicks from Search Console, each against the month before. What worked, what didn't and why, and the plan for next month. 6 slides a client can read without me." />
+
+    Want your own data in it too? Attach a PDF, Word, Excel or CSV file with the **+** in the message box — a media plan, a CRM export, last quarter's targets.
+
+    <Frame caption="The agent pulls the data, builds the deck and links it in the chat">
+      <img src="/images/how-to/deck-chat.png" alt="Chat where the agent has built a 7-slide competitor analysis deck for Acme Store and shows a Deck card" />
+    </Frame>
+  </Step>
+  <Step title="Review and change it">
+    Click the **Deck** card in the chat to open it, or find it under **AI Marketer → Reports**. Each deck opens with a headline that states the conclusion, one idea per slide and a prioritized next-steps slide at the end. Decks usually run 5–9 slides, 20 at most.
+
+    To change it, reply in the same chat ("make slide 3 about Meta only", "use our brand colors #1f6f5c and white") or click **Update Report** on the deck: the agent sums up the sections and asks what to update — fresh numbers, specific sections, or something else — and changes nothing until you answer.
+  </Step>
+  <Step title="Send it">
+    On the deck, **Download PDF** gives you a file for your own email or slides. **Share** opens two options:
+
+    - **Share via Email** sends the deck as a PDF attachment to up to 20 addresses.
+    - **Share by Link** — turn on **Anyone with the link** and the client opens it without signing in. **Reset link** kills the old link.
+
+    <Frame caption="A deck with the Share menu open">
+      <img src="/images/how-to/deck-share.png" alt="Competitor analysis deck page with Download PDF, Share and Update Report buttons and the Share menu showing Share via Email and Share by Link" />
+    </Frame>
+
+    In **Send report via email**, **Also invite recipients to this workspace** is on by default for workspace Admins. Switch it off if the client should only get the PDF — with it on, they're invited to join the workspace with access to everything in it.
+
+    <Frame caption="Share via Email: the deck goes out as a PDF">
+      <img src="/images/how-to/deck-email.png" alt="Send report via email dialog with two recipients and Also invite recipients to this workspace switched off" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+Building a deck only reads your data — nothing changes in your ad accounts, store or site. If the deck recommends changes and you ask the agent to make them, they go through [Tool approvals](/agent/chat#tool-approvals): set the approvals button in the message box to **Approve write & delete** and every change waits for your OK.
+
+For a deck every month, use an automation: on **Automations → Templates**, **Monthly client report** repeats every month, and you can ask it to "create a report deck" in each run — see [Automate agency client reports](/how-to/automate-agency-client-reports). Each build costs credits per step the agent takes; see [Credits](/agent/credits).
+
+## What you get
+
+- A slide deck built on real numbers from your accounts, with a conclusion in every headline instead of "Channel breakdown"
+- Charts, tables and a P0/P1/P2 plan with the expected impact of each step
+- A competitor analysis with their search visibility and longest-running ads next to yours
+- A PDF, a no-login share link or an email, all from the same page
+
+## If it didn't work
+
+- **A channel is missing from the deck.** That source isn't connected in this workspace. Connect it in **Integrations**, then click **Update Report** and ask for fresh numbers.
+- **The deck covers the wrong period or audience.** Say so in the same chat; the agent edits the slides it already built rather than starting over.
+- **The client can't open the link.** **Anyone with the link** is off, or the link was reset. Open **Share → Share by Link** and copy it again.
+- **I need a live view, not a snapshot.** A deck is a fixed snapshot. Click **Design a dashboard** under the message box on **Home** for numbers that stay current — see [Reports](/agent/reports).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I do a competitor analysis presentation?">
+    Name your competitors' websites and what you want compared: search visibility, keywords, their ads, offers. Ryze pulls competitor rankings from live search data and their Facebook and Instagram ads from Meta's Ad Library — the ads they've run longest are the ones they keep paying for. Your side comes from your own accounts, so the comparison is real numbers against real numbers.
+  </Accordion>
+  <Accordion title="What should a marketing presentation include?">
+    One headline result, the numbers behind it, what changed and why, and what you'll do next. Ryze builds every deck that way: the cover states the conclusion, each slide proves one point, and the last slide is the prioritized plan.
+  </Accordion>
+  <Accordion title="Can I edit the slides myself?">
+    You change a deck through the agent — in the chat or with **Update Report**. For hands-on editing, **Download PDF** and work from the file.
+  </Accordion>
+  <Accordion title="Can I put my client's or my agency's brand on the deck?">
+    Ask for it: give the agent the colors and the tone you want and it applies them to every slide. For branded emails and a login under your agency's name, see [White label](/white-label/branding).
+  </Accordion>
+  <Accordion title="Does the client need a Ryze account?">
+    No. **Share by Link** with **Anyone with the link** on opens the deck without signing in, and **Share via Email** sends a PDF.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Automate agency client reports" icon="building" href="/how-to/automate-agency-client-reports">
+    A monthly report for every client, sent under your brand.
+  </Card>
+  <Card title="Weekly marketing report" icon="chart-line" href="/how-to/weekly-marketing-report">
+    A Friday recap of spend, revenue and ROAS in your inbox.
+  </Card>
+  <Card title="Turn competitor ads into better creatives" icon="wand-magic-sparkles" href="/how-to/competitor-ads-into-better-creatives">
+    Use what competitors keep running to make your own ads.
+  </Card>
+  <Card title="Reports" icon="chart-line" href="/agent/reports">
+    Decks, dashboards, sharing and PDF export.
+  </Card>
+</CardGroup>

@@ -1,0 +1,140 @@
+---
+title: "How to create pages for every area you serve with Ryze"
+sidebarTitle: "Pages for every area you serve"
+description: "Ryze takes your services and service area from your site and Google Business Profile, checks what people search in each town, writes one page per area that doesn't read like a copy — and publishes it to your site after you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · SEO Starter or Traffic Printer plan · about 15 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Open **Automations → Templates**, go to the **Local business** collection and run **Pages for every area you serve** once. Ryze lists your areas and services, checks Search Console and the live results for "[service] near me" and "[service] in [area]", and writes the first page in full for you to review. Once you like it, it writes the rest as drafts in **SEO → Content Plan**, and you publish them from there.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Your site, Search Console and Google Business Profile.
+  </Card>
+  <Card title="2. Run once" icon="map-location-dot">
+    One template, one page to review.
+  </Card>
+  <Card title="3. Publish" icon="circle-check">
+    Approve each page in Content Plan.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [WordPress](/integrations/wordpress), [Shopify](/integrations/shopify), [Webflow](/integrations/webflow), [Wix](/integrations/wix) — or [Ryze Hosting](/integrations/ryze-hosting) | Where the pages are published | Yes, one of them |
+| [Google Search Console](/integrations/google-search-console) | Which towns and searches already bring impressions, and where you already rank | Yes |
+| [Google Business Profile](/integrations/google-business-profile) | Your service area, categories and reviews to quote as local proof | Recommended |
+
+Other platforms that publish from Content Plan work too — see [Publish](/seo/programmatic#publish).
+
+## Steps
+
+<Steps>
+  <Step title="Connect your site and Search Console">
+    Open **Integrations** and connect the platform your site runs on, plus **Google Search Console**. Connect **Google Business Profile** as well if you have a listing: the agent reads your service area and reviews from it. Details: [Local SEO](/seo/local-seo#connect-google-business-profile).
+  </Step>
+  <Step title="Decide what the agent may do on its own">
+    At the bottom of the message box on **Home**, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. The agent then asks before it adds or publishes anything. See [Tool approvals](/agent/chat#tool-approvals).
+  </Step>
+  <Step title="Run the template once">
+    Open **Automations** in the sidebar and click **Templates**. In the banner at the top, scroll to **More calls from people nearby** and click **Explore 27 tasks** — that's the **Local business** collection. Pick the **SEO** chip, click the arrow on **Run** on **Pages for every area you serve** and choose **Run once**.
+
+    <Frame caption="Automations → Templates → Local business, SEO chip">
+      <img src="/images/how-to/service-area-local.png" alt="Local business templates filtered to SEO, with Pages for every area you serve and its Run once menu open" />
+    </Frame>
+
+    Run a service business without a storefront? The **Services** collection has a close cousin, **Rank for '[service] near me'**: service and city pages planned the same way.
+  </Step>
+  <Step title="Review the area list and the first page">
+    The agent opens on the right. It lists your areas and services in one line, shows the best search for each town with its impressions and position, skips places where you already rank, and writes the first page in full: local details, the services you offer there, proof and a clear call to action.
+
+    <Frame caption="The agent's plan: areas, searches and the first page">
+      <img src="/images/how-to/service-area-panel.png" alt="Agent panel listing Round Rock, Cedar Park, Pflugerville and Georgetown with searches, impressions and positions, and an outline of the Round Rock page" />
+    </Frame>
+
+    Correct anything that's off — a town you don't cover, a service you don't offer there, a detail only you know. The template asks the agent to show this first page before writing the rest, so every next page follows what you fixed.
+
+    <RunInRyze label="Or ask in your own words" prompt="I serve Round Rock, Cedar Park, Pflugerville and Georgetown. Write one page per town for my main service, each with its own local details, reviews from that area and a booking call to action. Check Search Console first and skip towns where I already rank. Show me the first page before writing the rest." />
+  </Step>
+  <Step title="Let it write the rest into Content Plan">
+    Reply that the page is good and ask the agent to add all pages to your **Content Plan** as drafts. Open **SEO → Content Plan**: the pages wait under **Needs you**, each with **Publish now**.
+
+    <Frame caption="SEO → Content Plan: area pages waiting for you">
+      <img src="/images/how-to/service-area-plan.png" alt="Content Plan with four area pages marked Needs you, each with Publish now, and Auto-publish off" />
+    </Frame>
+  </Step>
+  <Step title="Check each page and publish">
+    Click a page to open it. Edit the text in **Content**, change the cover, or click **Improve This Article** and tell the agent what to change. **Article score** shows which checks pass — structure, FAQ, meta tags, links, structured data. Then click **Publish now**: the page goes to your connected site.
+
+    <Frame caption="An area page in Content Plan, ready to publish">
+      <img src="/images/how-to/service-area-article.png" alt="Area page Floor installation in Round Rock, TX with WordPress destination, keyword, cover, Article score 95 and the editor" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+| Setting | What happens to a finished area page |
+|---|---|
+| **Auto-publish** off (Publishing mode **Manual**) | Waits in **Needs you** until you click **Publish now** |
+| **Auto-publish** on (**Automatic**) | Goes live on its date — you can still open, edit or move it before then |
+
+Keep **Auto-publish** off while area pages are new: a wrong town or service is easier to catch before it goes live. A published page can be edited and sent again with **Publish edits**, or taken down with **Unpublish**.
+
+Area pages are a one-off batch, so there is nothing to repeat on the template itself. What's worth running on a schedule is the check that pages don't compete with each other: on **Automations → Templates**, pick the **SEO** chip and click **Every month** on **Keyword cannibalization** — it finds searches where several of your URLs compete and says which to merge. With Search Console connected, **Content Plan** also shows impressions, clicks and 30-day change next to each published page.
+
+<RunInRyze label="Or ask in your own words" prompt="Check my published area pages in Search Console. Which towns get impressions but no clicks, and which pages compete for the same search? Suggest one fix per page." />
+
+## What you get
+
+- One page per town or neighbourhood you serve, each built for that area's real searches
+- Local details, services and reviews that differ from page to page — not the same text with the city name swapped
+- A clear call to action on every page, matched to how you take bookings
+- Each page in **Content Plan** with its keyword, score and, once live, its impressions and clicks
+
+## If it didn't work
+
+- **The agent lists the wrong areas.** Your site or Google Business Profile doesn't state the service area clearly. Type the list into the chat and ask it to plan again.
+- **No search data in the plan.** **Google Search Console** isn't connected, or the site is too new to have impressions. Connect it in **Integrations**; the agent still checks the live results without it.
+- **The pages don't appear in Content Plan.** The workspace has no SEO plan, or no site to publish to — **Content Plan** shows *"Articles are being written, but they have nowhere to go yet"*. Click **Connect blog**.
+- **Two pages rank for the same search.** Run **Keyword cannibalization** from **Templates → SEO** and merge what it flags.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I do local SEO for multiple locations?">
+    Split it in two. Each physical location gets its own Google Business Profile — connect it once per location and use the **Location** switcher in **Local** (see [How to rank higher on Google Maps with Ryze](/how-to/rank-higher-google-maps)). The towns you serve around those locations get their own pages on your site, which is what this workflow builds.
+  </Accordion>
+  <Accordion title="Will the pages look like copies of each other?">
+    The template tells the agent to show you the first page before writing the rest "so they do not read like copies". Each page uses details for that town — searches, reviews from there, jobs done there. Give the agent anything local you know and it will use it.
+  </Accordion>
+  <Accordion title="Does Ryze publish area pages on its own?">
+    Not while **Auto-publish** is off — pages wait in **Needs you** for **Publish now**. With **Approve write & delete** selected in the message box, the agent also asks before it adds pages to **Content Plan**.
+  </Accordion>
+  <Accordion title="Do area pages count toward my monthly articles?">
+    Yes. Pages the agent adds to **Content Plan** count toward the 90 articles per billing cycle of your SEO plan.
+  </Accordion>
+  <Accordion title="Can I run this from Claude or ChatGPT?">
+    Yes. Connect Ryze to [Claude](/claude/connect) or [ChatGPT](/chatgpt/connect) and paste the template's request there; the pages still land in **Content Plan**.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Rank higher on Google Maps" icon="map-location-dot" href="/how-to/rank-higher-google-maps">
+    The map side of local search: listing, reviews and map rankings.
+  </Card>
+  <Card title="SEO articles on autopilot" icon="rocket" href="/how-to/seo-articles-on-autopilot">
+    Preferences, publishing modes and the full Content Plan.
+  </Card>
+</CardGroup>

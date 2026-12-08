@@ -1,0 +1,136 @@
+---
+title: "How to find why organic traffic dropped with Ryze"
+sidebarTitle: "Why organic traffic dropped"
+description: "Connect Search Console and Google Analytics, and Ryze tells you why your organic traffic dropped: which pages and queries lost clicks, since when, and the likely cause and fix for each."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan with Search Console connected · about 5 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Search Console and Google Analytics, then ask the agent why organic traffic dropped, or run the **Pages losing traffic** template once. Ryze compares the periods before and after the drop and names the pages and queries that lost clicks. For each one it gives the likely cause (a broken page, a ranking drop, a weaker snippet, cannibalization, seasonality) and the fix. Then schedule **Weekly SEO report** so the next drop shows up in days, not months.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Search Console and Google Analytics.
+  </Card>
+  <Card title="2. Diagnose" icon="magnifying-glass-chart">
+    Pages, queries and the cause of each loss.
+  </Card>
+  <Card title="3. Watch" icon="bell">
+    A weekly report that catches the next drop.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | What it gives Ryze | Required |
+|---|---|---|
+| [Google Search Console](/integrations/google-search-console) | Clicks, impressions, click rate and position by day, page and query; index status of any URL | Yes |
+| [Google Analytics](/integrations/google-analytics) | Organic sessions next to other channels, so you know the drop is really search | Recommended |
+| [Shopify](/integrations/shopify), [WordPress](/integrations/wordpress) or [Webflow](/integrations/webflow) | Lets the agent apply fixes such as titles or meta descriptions on your site | To fix, not to diagnose |
+| [Slack](/integrations/slack) | Delivers the weekly report to a channel | Optional |
+
+## Steps
+
+<Steps>
+  <Step title="Connect Search Console and Google Analytics">
+    Open **Integrations** in the sidebar and connect both. If you already see the drop in a dashboard, open **Analytics** → **Search Performance**: the **SEO** tab shows clicks and impressions over time, **Where your queries rank** and **Branded vs non-branded**. A drop in branded clicks has different causes from a drop in non-branded ones. See [Analytics dashboards](/analytics/performance).
+  </Step>
+  <Step title="Ask the agent what happened">
+    On **Home**, describe the drop in the message box. The agent pulls Search Console by date, page and query, checks organic sessions in Google Analytics against your other channels, and inspects key URLs in Google's index. You get the date the drop started, the size of it, and the causes ranked by lost clicks.
+
+    <Frame caption="The agent splits the drop into causes, with the clicks each one cost">
+      <img src="/images/how-to/organic-drop-chat.png" alt="Chat Why organic traffic dropped: Search Console table of clicks, impressions, click rate and position before and after, and three causes — a 404 collection, a ranking drop and weaker snippets" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="My organic traffic dropped since [date]. Find out why: check Search Console and Google Analytics, tell me which pages and queries lost clicks and the likely cause for each. Change nothing yet." />
+
+    Read the Search Console numbers the way the agent does:
+
+    - **Clicks and impressions both fell.** Google shows you less: lost rankings, pages dropped from the index, or lower demand.
+    - **Impressions held, clicks fell.** You still rank, but fewer people click: a lower spot on page one, a truncated or rewritten title, or more answers on the results page above you.
+    - **Only some pages fell.** Look at those pages: a 404 after a site update, a redirect that broke, a stray noindex, or two of your pages competing for the same query.
+  </Step>
+  <Step title="Run Pages losing traffic for a longer view">
+    A slow slide over months doesn't show up in a week-on-week chart. Open **Automations** in the sidebar, click **Templates** and pick the **SEO** chip. On **Pages losing traffic**, click the arrow on the main button and choose **Run once**.
+
+    <Frame caption="Automations → Templates → SEO: Run once is in the button's menu">
+      <img src="/images/how-to/organic-drop-templates.png" alt="Templates page, SEO shelf with Pages losing traffic and its menu open: Run once, Every day, Every week, Every month" />
+    </Frame>
+
+    The agent compares clicks from Google over the last 3 months with the 3 months before. You get the pages that lost the most, the likely reason for each and what to refresh first.
+
+    <Frame caption="Pages losing traffic: the pages behind the loss and what to refresh first">
+      <img src="/images/how-to/organic-drop-pages-losing.png" alt="Agent panel Pages losing traffic with a table of five pages, their change in clicks and likely reason, and a list of what to refresh first" />
+    </Frame>
+  </Step>
+  <Step title="Rule out indexing and cannibalization">
+    If the agent points at missing pages or competing pages, the same **SEO** chip has a template for each. **Indexation audit** shows indexed vs excluded pages, crawl errors and important pages missing from the index. **Keyword cannibalization** finds queries where two of your URLs rank and says which one to keep, redirect or link. For the full indexing workflow, see [How to get your pages indexed by Google with Ryze](/how-to/get-pages-indexed-by-google).
+  </Step>
+  <Step title="Fix the causes">
+    Reply in the same chat: "set up the redirect", "rewrite the 14 titles", "refresh the trail shoes guide". On a connected Shopify, WordPress or Webflow site the agent makes the change. Broken pages, canonicals and other technical problems also show up in **Website → Technical Audit**, each with a **Fix** button. See [How to fix technical SEO errors with Ryze](/how-to/fix-technical-seo-errors).
+  </Step>
+  <Step title="Catch the next drop early">
+    Back in **Automations → Templates → SEO**, click **Every week** on **Weekly SEO report**: clicks, impressions, click rate and position against last week, with the queries and pages that gained and lost the most. Click **Every month** on **Pages losing traffic** to catch slow slides. Each becomes an [automation](/agent/schedules) that sends its result by email or Slack, and the card shows **Active** and **Manage**.
+
+    <Frame caption="Weekly SEO report and Pages losing traffic running on a schedule">
+      <img src="/images/how-to/organic-drop-active.png" alt="SEO templates with Weekly SEO report and Pages losing traffic marked Active with a Manage button" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+- **Diagnosis changes nothing.** Reading Search Console and Google Analytics doesn't touch your site.
+- **Fixes follow the approvals button** in the message box. On **Approve write & delete** the agent asks before every change to your site; on **Skip** it acts on its own. See [Tool approvals](/agent/chat#tool-approvals).
+- **Background checks:** on the SEO plans, with Search Console connected, Ryze also looks for common causes of lost traffic on its own, such as a page that now returns an error but still gets clicks. Proposed fixes land on **Home → Needs you** for your approval. See [Inbox and approvals](/agent/approvals).
+
+## What you get
+
+- The date the drop started and whether it's search or another channel
+- Every page and query that lost clicks, with the cause and the fix next to it
+- Fixes applied on your site after you approve
+- A weekly and monthly check, so the next drop doesn't go unnoticed for months
+
+## If it didn't work
+
+- **The agent says Search Console isn't connected or finds no data.** Connect the property that matches your live domain (including `https://` and `www`, or a domain property). Search Console data runs about two days behind.
+- **No cause stands out.** The drop may be spread thinly across many pages, or simply seasonal. Ask the agent to compare the same weeks last year.
+- **Clicks fell in Google Analytics but not in Search Console.** That's usually tracking, not SEO: a missing tag after a site change or a consent banner. See [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+- **The weekly report didn't arrive.** Open the automation in **Automations** and check **Runs**. See [When a run is skipped](/agent/schedules#when-a-run-is-skipped).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why are Search Console impressions up but clicks down?">
+    You're being shown more but clicked less. Common causes are new impressions for broad queries at low positions, a drop of a few spots within page one, a title Google truncates or rewrites, or more answers on the results page above you. Ask the agent to split clicks and click rate by query and page. It shows which queries gained impressions and which lost clicks.
+  </Accordion>
+  <Accordion title="Did a Google core update cause my traffic drop?">
+    Give the agent the update's dates and ask it to compare the weeks before and after. If the loss lines up with the rollout and spreads across many pages, an update is likely. If it hits a few pages, or started on the day of a site change, the cause is usually on your side: a broken page, a redirect or a template change.
+  </Accordion>
+  <Accordion title="How do I recover from a core update?">
+    Start with the pages that lost the most. Refresh them so they answer the query better than what now outranks them, merge thin or overlapping pages, and fix technical issues. **Pages losing traffic** gives you the list and what to refresh first. Recovery is usually gradual and often only shows after a later update.
+  </Accordion>
+  <Accordion title="My traffic dropped after publishing a lot of AI content. What now?">
+    Check whether the new articles compete with your existing pages. Run **Keyword cannibalization**, then merge or link the overlapping pages. Rewrite the thin ones with real product detail and experience rather than deleting everything. **Pages losing traffic** shows which older pages lost clicks after the new ones went live.
+  </Accordion>
+  <Accordion title="Does this cost credits?">
+    Each question and each template run is billed like any agent work, and so is every scheduled run. See [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Fix technical SEO errors" icon="wrench" href="/how-to/fix-technical-seo-errors">
+    Broken pages, canonicals and redirects, fixed by the agent.
+  </Card>
+  <Card title="Grow organic traffic" icon="arrow-trend-up" href="/how-to/grow-organic-traffic">
+    Keywords, daily articles and easy wins once the drop is fixed.
+  </Card>
+</CardGroup>

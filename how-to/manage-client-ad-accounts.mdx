@@ -1,0 +1,139 @@
+---
+title: "How to manage many client ad accounts in one place with Ryze"
+sidebarTitle: "Manage client ad accounts"
+description: "Give each client a workspace, connect your Google Ads manager account (MCC) and Meta login once, point the agent at the right client account, and check every account from one page or from Claude."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads (up to 3 workspaces) or Agency plan (10 workspaces) · about 5 minutes per client · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Create one workspace per client, connect your Google Ads manager account (MCC) and your Meta login once, and copy those connections into every new client workspace. In each workspace, set **Agent default accounts** to that client's ad accounts, so the agent never touches another client's campaigns. Then switch clients from the menu at the top-left, check each one with **All my ad accounts on one page**, or ask about all of them at once from Claude.
+
+<CardGroup cols={3}>
+  <Card title="1. Separate" icon="building">
+    One workspace per client.
+  </Card>
+  <Card title="2. Connect once" icon="plug">
+    MCC and Meta login, copied to each client.
+  </Card>
+  <Card title="3. Point the agent" icon="crosshairs">
+    **Agent default accounts** per client.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect or set up | Why | Required |
+|---|---|---|
+| [A workspace per client](/workspaces/create-workspace) | Keeps each client's accounts, chats, automations and reports apart | Yes |
+| [Google Ads](/integrations/google-ads) | Sign in with a login that has your manager account (MCC). Ryze lists the client accounts under it | For Google clients |
+| [Meta Ads](/integrations/meta-ads) | Sign in with the Facebook login that has access to your clients' ad accounts | For Meta clients |
+| [Claude](/claude/connect) | Asks about several client workspaces from one chat | Optional |
+
+## Why this setup
+
+An agency loses most of its time switching context: finding the right account, checking that nothing broke overnight, and making sure a change lands in the right client. In Ryze, the workspace is the wall between clients, and the default accounts tell the agent which account inside that wall is "this client".
+
+## Steps
+
+<Steps>
+  <Step title="Connect your manager login in your agency workspace">
+    In your own workspace, open **Integrations**, pick **Advertising** and connect **Google Ads** with the Google login that has your MCC, then **Meta Ads** with the login that manages your clients' ad accounts. Ryze lists the accounts that login can reach, including the client accounts under your manager account. To add a second Google or Meta login, click **View** on the card and then **Add one more account**. See [Connect multiple accounts](/integrations/multiple-accounts).
+  </Step>
+  <Step title="Create a workspace for each client and copy the connections">
+    Click the workspace name at the top-left and choose **Create New Workspace**. Enter the client's **Name** and **Domain**, pick **Location**, **Language** and **Industry**, and tick **Copy integrations from** your agency workspace. Click **Create workspace**. The new workspace starts with the same Google Ads and Meta Ads connections, so you don't sign in again.
+
+    <Frame caption="Create workspace with Copy integrations ticked">
+      <img src="/images/how-to/client-accounts-create.png" alt="Create workspace dialog for Acme Store with Copy integrations from Fernhill Digital ticked" />
+    </Frame>
+
+    Only workspace Admins see **Create New Workspace**. Some connections, such as Pinterest, Google Business Profile and Shopify through the standard app, are not copied. Connect them again in the client's workspace.
+  </Step>
+  <Step title="Point the agent at this client's accounts">
+    In the client's workspace, open **Integrations** and click **View** on **Google Ads**. Under **Agent default accounts**, tick only this client's account and click **Save**. Do the same on **Meta Ads**. Copied connections bring the agency workspace's defaults with them, so check this in every new client workspace.
+
+    <Frame caption="Google Ads → Agent default accounts: only the client's account is ticked">
+      <img src="/images/how-to/client-accounts-defaults.png" alt="Google Ads dialog with the Agent default accounts list open, the MCC and six client accounts, Acme Store ticked" />
+    </Frame>
+
+    From now on, chats, automations and Claude in this workspace use these accounts whenever you don't name one. The other accounts stay reachable: name one in the chat and the agent switches to it. For an account under your MCC, the agent goes through the manager account by itself.
+  </Step>
+  <Step title="Switch between clients">
+    Click the workspace name at the top-left. Under **Switch Workspace** you see every client. Pick one and you land on the same page in that client's workspace, with its own connections, chats and automations.
+
+    <Frame caption="The workspace switcher: one workspace per client">
+      <img src="/images/how-to/client-accounts-switcher.png" alt="Workspace switcher open with Fernhill Digital organization, six client workspaces and Create New Workspace" />
+    </Frame>
+  </Step>
+  <Step title="Check each client's accounts on one page">
+    In a client's workspace, open **Automations** in the sidebar, click **Templates**, pick the **Ads** chip and type `account`. Click **Run** on **All my ad accounts on one page**: spend, results, cost per result and return for the last 30 days in every ad account connected there, and the one thing in each that needs a look.
+
+    <Frame caption="Automations → Templates, Ads chip, search for account">
+      <img src="/images/how-to/client-accounts-tpl.png" alt="Templates page filtered by Ads and the word account: Account health audit, Keep ad spend on budget and All my ad accounts on one page" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Put this client's Google Ads and Meta Ads accounts on one page: spend, conversions, cost per conversion and ROAS for the last 30 days against the 30 days before, and the one thing in each account I should look at today." />
+  </Step>
+  <Step title="Look across all clients from Claude">
+    Connect [Ryze to Claude](/claude/connect) and, on the **Connect your data sources to AI** page, tick every client workspace you want — up to 20 per connection. Claude can then answer one question across all of them, using each workspace's default accounts.
+
+    <RunInRyze label="Ask Claude across clients" prompt="For each of my Ryze workspaces, show last week's ad spend, conversions and cost per conversion against the week before, and list the clients whose cost per conversion rose more than 20%." />
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+Because every client has its own workspace, every proposal lands in that client's **Home → Needs you**, and every automation runs on that client's accounts only. Before you let the agent change campaigns, click the approvals button in the message box and choose **Approve write & delete**: reads run freely, every change waits for you. See [Inbox and approvals](/agent/approvals).
+
+For checks between client calls, click the main button on a template card in each client's workspace: **Every day** on **Keep ad spend on budget** and **Every month** on **Account health audit**. Each becomes an [automation](/agent/schedules) for that client, with the result sent by email or Slack. Runs use credits like any agent work, see [Credits](/agent/credits).
+
+## What you get
+
+- Every client in its own workspace, so their numbers, chats and automations never mix
+- One Google and one Meta sign-in for the whole agency, copied into each client
+- An agent that works on the right client account without you naming it every time
+- A per-client snapshot on demand and daily budget checks on autopilot
+- One question across all clients from Claude
+
+## If it didn't work
+
+- **A client account is missing from Agent default accounts.** The Google or Meta login you connected can't reach it. Ask the client to grant that login access, or link their account to your MCC, then open the dialog again.
+- **"Does not have permission" on a Google Ads account.** The agent normally finds the right manager account by itself. If it keeps failing, the connected login has no access to that client: reconnect Google Ads with a login that does.
+- **The agent pulled the wrong client.** Open **Google Ads** or **Meta Ads** in that workspace and check **Agent default accounts**. Selecting all accounts or none means no filter.
+- **No Create New Workspace in the menu.** You need the Admin role in the workspace. On Paid Ads, a fourth workspace asks you to upgrade to Agency.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I manage multiple Google Ads accounts in Ryze?">
+    Connect the Google login that has your manager account (MCC) once. Ryze lists every client account under it. Give each client a workspace, copy the connection into it and tick that client's account under **Agent default accounts**.
+  </Accordion>
+  <Accordion title="Can I manage multiple Meta ad accounts from one Business Manager?">
+    Yes. Connect **Meta Ads** with the Facebook login that has access to the clients' ad accounts. The accounts it can reach show up under **Agent default accounts**, and you tick the right one in each client's workspace.
+  </Accordion>
+  <Accordion title="How many clients can a PPC manager handle?">
+    There is no fixed number. It depends on spend, channels and how much reporting each client expects. What limits most managers is the routine work: daily checks, pacing and reports. When automations handle that in every client's workspace, a manager can spend their hours on the decisions instead.
+  </Accordion>
+  <Accordion title="How do I create a Meta Ads Manager account?">
+    You create ad accounts in Meta Business Manager, not in Ryze. Once the account exists and your login has access to it, connect **Meta Ads** in Ryze and it appears in the list.
+  </Accordion>
+  <Accordion title="Can my clients log in and see only their own account?">
+    Yes. Invite them to their own workspace. They see only that workspace. On Agency you can give them the **Read** role, so they can look and chat without changing anything. See [Roles](/workspaces/invite-teammates#roles) and [Client Access](/white-label/access).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Automate agency client reports" icon="file-lines" href="/how-to/automate-agency-client-reports">
+    A monthly report to every client, under your brand.
+  </Card>
+  <Card title="Stop wasting ad spend" icon="scissors" href="/how-to/stop-wasting-ad-spend">
+    Find and cut spend that doesn't sell, account by account.
+  </Card>
+</CardGroup>
