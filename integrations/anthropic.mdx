@@ -6,9 +6,9 @@ description: "Bring your own Anthropic API key so chat runs on your account and 
 You can connect your own **Anthropic API key** so that chat in Ryze runs on *your* Anthropic account instead of consuming Ryze AI credits. You pay Anthropic directly for the model usage, and Ryze stops charging AI credits for chat.
 
 <Warning>
-**Bring-your-own-key only covers chat. Agent mode and scheduled tasks WILL NOT work on your own key.**
+**Bring-your-own-key only covers chat. Agent mode and automations WILL NOT work on your own key.**
 
-Anything that runs autonomously — **Agent mode** and **scheduled tasks** — always runs on Ryze's infrastructure and is **billed in credits**, regardless of whether you've connected a key. A connected key changes how *chat* is billed, nothing else.
+Anything that runs autonomously — **Agent mode** and **automations** — always runs on Ryze's infrastructure and is **billed in credits**, regardless of whether you've connected a key. A connected key changes how *chat* is billed, nothing else.
 </Warning>
 
 ## What your key does (and doesn't) change
@@ -18,7 +18,7 @@ Anything that runs autonomously — **Agent mode** and **scheduled tasks** — a
 | **Chat** | Yes — runs on your Anthropic account | Skips AI credit charges |
 | **Tools called during chat** | Runs on Ryze | Still costs credits |
 | **Agent mode** | No — runs on Ryze | Billed in credits |
-| **Scheduled tasks** | No — runs on Ryze | Billed in credits |
+| **Automations** | No — runs on Ryze | Billed in credits |
 
 So: chat model tokens come off your Anthropic bill; the tools the agent calls (and any autonomous runs) still draw down credits.
 

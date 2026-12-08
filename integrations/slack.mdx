@@ -22,6 +22,7 @@ The card shows **Connected**. Click **View** to see the Slack workspace name. On
 
 - **Mention it in a channel** — `@Ryze AI how did Meta spend compare to last week?` The agent replies in a thread under your message; keep asking in that thread and it keeps the context.
 - **Direct message it** — open a DM with Ryze and ask there; every DM is handled, no mention needed.
+- **Tap a suggested reply** — when the agent ends with a question that has a few obvious answers (yes / no, pick one), it adds up to three buttons under its reply. Click one to answer; only the first click counts, and the buttons are replaced with **Chosen:** and your pick. You can always type your answer instead.
 - **Attach images** — drop up to three screenshots (JPG, PNG, WebP or GIF, up to 10 MB each) into your message and the agent reads them. Other file types, including PDFs, aren't read yet — paste the text into the message instead.
 
 <Note>
@@ -30,7 +31,7 @@ Invite the Ryze app to a channel before mentioning it there. For private channel
 
 ## Choose where notifications go
 
-Results of [scheduled tasks](/agent/schedules) and other agent notifications can be posted to Slack channels.
+Results of [automations](/agent/schedules) and other agent notifications can be posted to Slack channels.
 
 <Steps>
   <Step title="Open the Slack connection">
@@ -41,7 +42,7 @@ Results of [scheduled tasks](/agent/schedules) and other agent notifications can
   </Step>
 </Steps>
 
-Scheduled tasks post their results to these channels unless a task has its own **Slack channels** set. The same channels are pre-filled when you choose who hears about new approvals — see [Get notified](/agent/approvals#get-notified).
+A new **Send** step in an automation starts with these channels under **Slack channels**; change them on the step. The same channels are pre-filled when you choose who hears about new approvals — see [Get notified](/agent/approvals#get-notified).
 
 <Note>
 If no channel is selected, the field reads **All channels**, but nothing is posted to Slack by default. Pick at least one channel to get results there. Invite the Ryze app to a channel first — private channels appear in the list only after the app is added.

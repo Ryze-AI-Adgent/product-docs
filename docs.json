@@ -115,7 +115,10 @@
                   "integrations/clarity",
                   "integrations/appsflyer",
                   "integrations/adjust",
-                  "integrations/callrail"
+                  "integrations/callrail",
+                  "integrations/postgres",
+                  "integrations/mercury",
+                  "integrations/tolt"
                 ]
               },
               {
@@ -134,6 +137,7 @@
                 "group": "Work tools",
                 "pages": [
                   "integrations/slack",
+                  "integrations/whatsapp-imessage",
                   "integrations/clickup",
                   "integrations/google-drive"
                 ]

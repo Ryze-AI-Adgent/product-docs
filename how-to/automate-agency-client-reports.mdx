@@ -43,7 +43,7 @@ Managing many ad accounts? See [Managing multiple accounts](/integrations/managi
 
 <Steps>
   <Step title="Give each client a workspace">
-    Create a workspace for the client and connect their accounts in **Integrations**. Everything below — the automation, its recipients, reports — lives inside that workspace, so one client never sees another's numbers. The **Agency** plan has no workspace limit. See [Create a workspace](/workspaces/create-workspace).
+    Create a workspace for the client and connect their accounts in **Integrations**. Everything below — the automation, its recipients, reports — lives inside that workspace, so one client never sees another's numbers. The **Agency** plan includes 10 workspaces, and each extra one is $25/month ($300/year on annual billing). See [Create a workspace](/workspaces/create-workspace).
   </Step>
   <Step title="Turn on the monthly client report">
     Open **Automations** in the sidebar and click **Templates**. In the **Across channels** row, open the button on **Monthly client report** and choose **Every month**. The agent opens a chat, sets up the automation and tells you when it first runs; the card then shows **Active** and **Manage**.
@@ -57,7 +57,7 @@ Managing many ad accounts? See [Managing multiple accounts](/integrations/managi
   <Step title="Send it to the client">
     Go back to **Automations** and open **Monthly client report**. The automation is a chain of steps: **Schedule** → **Agent turn** → **Send**. Click **Send**, add the client's addresses under **Email recipients** (up to 20) and, if you like, a channel under **Slack channels** for your team. Click **Save**.
 
-    If the chain has no **Send** step, click **+** under the agent step and add one — without it the result stays in Ryze. Leave **Also add recipients to this workspace** off unless the client should get a seat with full access.
+    If the chain has no **Send** step, click **+** under the agent step and add one — without it the result stays in Ryze. Leave **Also invite recipients to this workspace** off unless the client should be invited to the workspace, with access to everything in it.
 
     <Frame caption="The automation page: click Send to choose who receives each run">
       <img src="/images/how-to/agency-send.png" alt="Monthly client report automation with Schedule, Agent turn and Send steps, and the Send panel with three email recipients" />
@@ -121,7 +121,7 @@ On the 1st of every month each recipient gets an email like this — results aga
     Yes. Open the automation, click the **Agent turn** step and rewrite the task — sections, metrics, tone. Or click **New automation** on **Automations** and describe the report you want.
   </Accordion>
   <Accordion title="Can the client log in and see more?">
-    If you want them to. Invite them to their workspace from **White Label → Access**, or turn on **Also add recipients to this workspace** in the **Send** step. Both give full access to that workspace, so for email-only clients leave them off.
+    If you want them to. Invite them to their workspace from **White Label → Access**, or turn on **Also invite recipients to this workspace** in the **Send** step. Both send an invite; once the client accepts, they join that workspace with the **Edit** role and access to everything in it, so for email-only clients leave them off. On Agency and Traffic Printer you can then give them the **Read** role in **Workspace Settings → Team** so they can look but not change anything.
   </Accordion>
 </AccordionGroup>
 

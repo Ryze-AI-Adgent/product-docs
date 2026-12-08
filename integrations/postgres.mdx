@@ -1,0 +1,40 @@
+---
+title: "Connect PostgreSQL"
+description: "Connect your own PostgreSQL database with a connection string so the agent can read its tables and run read-only SQL, and copy the tables you pick into Ryze."
+---
+
+PostgreSQL connects with a **connection string**. Once connected, the agent can list your tables and columns and run read-only SQL against the database — for example to join your own orders, signups or leads with your marketing data.
+
+## Step 1 — Prepare a read-only user
+
+Create a database user that can only read (`GRANT SELECT` on the tables Ryze may see) and build its connection string:
+
+`postgresql://user:password@host:5432/database`
+
+- The database must accept connections from the internet.
+- SSL is on unless the string says `sslmode=disable`; tables are copied into Ryze only over SSL.
+- Special characters in the user or password must be percent-encoded (`%` as `%25`, `@` as `%40`).
+- **Supabase:** copy the **Session pooler** string. The direct `db.*.supabase.co` host works over IPv6 only.
+
+## Step 2 — Connect in Ryze
+
+On the **Integrations** page, click **Connect** on the **PostgreSQL** card (under **Analytics**), paste the string into **Connection string**, and click **Continue**. The card shows **Connected**, labelled with the user, host and database. You can connect more than one database.
+
+## Step 3 — Pick tables to sync (optional)
+
+Click **View** on the card and open **Tables to sync**. Tick up to 20 tables and click **Save**. Ryze copies them whole, personal data included, every 6 hours. Unticked tables keep the rows already copied.
+
+Some tables aren't listed: tables without a primary key, child tables, tables with row-level security the user can't bypass, databases that aren't UTF8, and tables over 2,000,000 rows (200,000 without an indexed `updated_at` column). The list says how many were left out.
+
+## What the agent can do
+
+- **Read** — list tables and views, read their columns, keys and comments, and run one `SELECT` at a time. Each query runs in a read-only transaction with a 30-second limit and returns up to 1,000 rows.
+- **Change** — nothing. `INSERT`, `UPDATE`, `DELETE` and schema changes fail, whatever rights the user has.
+
+## Troubleshooting
+
+- **"Paste a connection string that starts with postgres:// or postgresql://…"** — the string is in the wrong format, or a special character in the password isn't percent-encoded.
+- **Can't connect** — the database doesn't accept connections from outside your network, or (on Supabase) you used the direct host instead of the Session pooler.
+- **"No table in this database can be synced."** — none of the tables meets the rules above. The agent can still query them live.
+
+Still stuck? Email [support@get-ryze.ai](mailto:support@get-ryze.ai).
