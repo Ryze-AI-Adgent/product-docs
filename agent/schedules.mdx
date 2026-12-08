@@ -1,5 +1,5 @@
 ---
-title: "Scheduled Tasks"
+title: "Automations"
 description: "Have the agent run a task on a repeating schedule or once at a specific time, and send you the result — a weekly recap, a daily spend check, or a one-off reminder before a sale ends."
 ---
 
@@ -9,73 +9,89 @@ description: "Have the agent run a task on a repeating schedule or once at a spe
   preload="none"
   poster="https://gwvckixiegkllthleuyt.supabase.co/storage/v1/object/public/product-videos/posters/schedules.webp"
   src="https://gwvckixiegkllthleuyt.supabase.co/storage/v1/object/public/product-videos/schedules-v1.mp4"
-  title="What are Scheduled tasks?"
+  title="What are Automations?"
 />
 
-Set a task once and Ryze runs it on its own — either **repeating** (every day, week, or month) or **one-time** at a specific moment in the future. Each run does the work in a fresh chat and sends you the result by email or Slack, so the report is waiting for you instead of being something you have to go pull.
+Set a task up once and Ryze runs it on its own — either **repeating** (every day, week, or month) or **one-time** at a specific moment in the future. Each run does the work in a fresh chat and sends you the result by email, Slack or iMessage, so the report is waiting for you instead of being something you have to go pull.
 
-One-time tasks are great for reminders and one-off checks — "pull this report tomorrow at 9am", or "check spend after the sale ends Friday". After a one-time task runs, it's marked **Completed** and won't run again.
+One-time automations are great for reminders and one-off checks — "pull this report tomorrow at 9am", or "check spend after the sale ends Friday". After a one-time automation runs, its status shows **Ran** and it won't run again.
 
-Find it under **Schedules** in the sidebar, in the **AI Marketer** group.
+Find it under **Automations** in the sidebar, right below the **AI Marketer** group.
 
-## Create a scheduled task
+## Create an automation
 
-Click **Create with Agent** and just say what you want in chat. The agent briefly explains how scheduled tasks work, asks a few questions to nail down what to do and when it should run, then creates the schedule for you.
+Click **New automation** and just say what you want in chat. The agent briefly explains how automations work, asks a few questions to nail down what to do, when it should run and who should get the result, then creates the automation for you.
 
-Prefer a starting point? Click **View templates** to open Templates on the **Automate** section, with ready-made automations you can build with the agent. See [Templates](/agent/templates).
+Prefer a starting point? **Start from a template** at the top of the page suggests up to four ready-made tasks that fit your business and connected accounts — click **Set up** on one. **Templates** (or **View all**) opens the full gallery. See [Templates](/agent/templates).
 
-The agent also suggests this on its own — ask a question you'll clearly want answered again next week and it offers a recurring task, or mention a specific moment ("check this after the sale ends Friday") and it offers a one-time task for that time. It offers once and creates the task only after you say yes. Before creating a recurring task, it tells you how many runs that means and that every run uses credits.
+The agent also suggests this on its own — ask a question you'll clearly want answered again next week and it offers a recurring automation, or mention a specific moment ("check this after the sale ends Friday") and it offers a one-time one for that time. It offers once and creates the automation only after you say yes. Before creating a recurring automation, it tells you how many runs that means and that every run uses credits.
 
 <Tip>
-**Describe the task as one instruction to carry out now**, not as a routine. The cadence already lives in the schedule, so "Produce a concise paid-media report for yesterday, compared with the prior day and the same weekday last week" is clearer for the agent — and for anyone reading the task later — than "Every morning, produce a concise paid-media report…".
+**Describe the task as one instruction to carry out now**, not as a routine. The cadence already lives in the schedule, so "Produce a concise paid-media report for yesterday, compared with the prior day and the same weekday last week" is clearer for the agent — and for anyone reading the automation later — than "Every morning, produce a concise paid-media report…".
 </Tip>
 
-New tasks are **active as soon as they're created**. A workspace can hold up to 30 scheduled tasks; past that you'll see **Schedule limit reached (30 per workspace)**.
+New automations are **active as soon as they're created**. A workspace can hold up to 30 automations (one-time automations that have already run don't count); past that you'll see **Automation limit reached (30 per workspace)**.
 
 <Warning>
 Runs are billed per AI step like any agent work (see [Credits & Usage](/agent/credits)), and the agent can use every tool it has access to — including changing or deleting things in your connected accounts. Write the task carefully and use at your own risk.
 </Warning>
 
+## How an automation is built
+
+Open an automation to see it as a chain of steps on a canvas: a **Schedule** at the top, then the steps it runs in order. Click any step to open its panel on the side, change it and click **Save**.
+
+- **Schedule** — **Runs**: **Repeats** (**Every day**, **Every week** on a **Day**, or **Every month** on a **Day of the month**) or **Once** on a **Date**; plus the **Time** and **Time zone**. A monthly automation skips months that don't have its day (for example the 31st). A one-time run must be in the future and within a year.
+- **Agent turn** — the agent does one task with every tool it has. The **Task** field holds the instructions it runs each time; write it like a prompt: what to check, what to report.
+- **Send** — delivers the result of the step before it to **Slack channels**, **Email recipients** and **iMessage numbers** — up to 20 email addresses and 20 Slack channels. For a private Slack channel, invite @Ryze AI there first. iMessage numbers appear once a teammate has [linked their number](/integrations/whatsapp-imessage). **Also invite recipients to this workspace** sends each email address an invite to the workspace; they join only once they accept it.
+
+To add a step, click **Add a step** (the **+** on the canvas) and pick **Agent turn** or **Send**. To take one out, open it and click **Remove step** — the steps after it move up and stay connected. An automation needs at least one step after the schedule and holds up to 19.
+
+<Note>
+An automation without a **Send** step delivers nothing to anyone, and a step placed after the last **Send** step isn't sent anywhere. To deliver more, add another **Send** step after it.
+</Note>
+
 ## What happens on each run
 
-When a schedule fires, Ryze:
+When an automation runs, Ryze:
 
-1. **Starts a fresh chat** and runs your task as the agent.
+1. **Starts a fresh chat** for each **Agent turn** and runs your task as the agent.
 2. **Writes the result** — the agent does the work and ends with a short recap: the verdict and the key numbers.
-3. **Sends the recap** to the task's recipients — by email, to Slack channels, or both — with a link to open the full chat.
+3. **Sends the recap** to the **Send** step's recipients — by email, to Slack channels, to iMessage numbers — with a link to open the full chat.
 
 The message is a short headline. The full reasoning and detail live in the chat behind the link.
 
 <Note>
-Scheduled-run chats are read-only — they're a record of what the agent did, not a conversation you continue. To change what runs, edit the task.
+Automation run chats are read-only and every member of the workspace can open them — they're a record of what the agent did, not a conversation you continue. To change what runs, edit the automation.
 </Note>
 
-**Replies to the result email don't reach the agent.** When a run finds a change that needs your sign-off — a budget, bid, targeting, keyword, creative or content change — it files an approval card instead of asking you in the email. Open **Home → Needs you** or the **Inbox** and click **Approve** or **Reject** there (see [Inbox and approvals](/agent/approvals)). To give the agent new instructions, start a new chat or edit the task.
+**Replies to the result email don't reach the agent.** When a run finds a change that needs your sign-off — a budget, bid, targeting, keyword, creative or content change — it files an approval card instead of asking you in the email. Open **Home → Needs you** or the **Inbox** and click **Approve** or **Reject** there (see [Inbox and approvals](/agent/approvals)). To give the agent new instructions, start a new chat or edit the automation.
 
 ## When a run is skipped
 
-Some runs don't happen. The task's run history shows why:
+Some runs don't go ahead. The automation's **Runs** show them as **Failed** with the reason:
 
-- **Your plan is paused or its last payment didn't go through** — the run is skipped. A repeating task picks up on its own once the plan is active again; a one-time task won't run again on its own, so schedule it again then. If a payment failed, update your payment method in **Billing**.
-- **No active subscription** — the run is skipped and the task is switched off.
-- **Out of credits or the workspace's monthly credit cap reached** — the run is skipped and you get an email, **Your scheduled task was skipped** (at most once a month). Top up, or ask the organization owner to raise the cap on the **Usage** page, and the next runs go ahead.
-- **The person who created the task left the workspace** — the task is switched off.
+- **Your plan is paused or its last payment didn't go through** — the run fails. A repeating automation picks up on its own once the plan is active again; a one-time automation won't run again on its own, so schedule it again then. If a payment failed, update your payment method in **Billing**.
+- **No active subscription** — the run fails and the automation is switched off.
+- **Out of credits or the workspace's monthly credit cap reached** — the run fails and the person the automation runs for gets an email, **Your automation could not run** (at most once a month). Top up, or ask the organization owner to raise the cap on the **Usage** page, and the next runs go ahead.
+- **The previous run is still going** — an automation runs one copy at a time, so a run that comes up while the last one is still working fails.
 
-A run that hasn't finished after 24 hours is stopped and marked "Stopped: the run did not finish within its time budget."
+If a run fails for another reason, that person gets an email, **Your automation hit a problem**. A run that hasn't finished after 24 hours is stopped and marked "Stopped: the run did not finish within its time budget."
 
-## Manage a task
+If the person who created an automation can no longer edit in the workspace, it keeps running on behalf of the organization owner. When someone is removed from the workspace, their email address is taken off every automation's **Send** steps.
 
-Use the **Search scheduled tasks** box to find a task. Open any task to see its instructions, schedule, next run, and recent runs.
+## Manage an automation
 
-- **Run now** — fire the task immediately. A task runs one copy at a time: while a run is still going, **Run now** says "This schedule is already running. Wait for the current run to finish before starting another." For a one-time task this is a one-off extra run — it doesn't use up the scheduled time, which still fires as planned. Once a one-time task is **Completed**, **Run now** is no longer available.
-- **Toggle (Active / Paused)** — pause or resume a repeating schedule. Paused tasks don't run and don't bill. (One-time tasks show **Completed** once they've run.)
-- **Refine with Agent** — opens a chat where the agent sums up the task and asks what you'd like to change — instructions, timing, or something else. It changes nothing until you answer.
-- **Edit** — change the task yourself:
-  - **Name** and **Task** — the instructions the agent runs each time. Write it like a prompt: what to check, what to report.
-  - **When should this run?** — **On a repeating schedule** (every day, week, or month, at the time and timezone you choose) or **Once, at a specific time** (it must be in the future and runs exactly once).
-  - **Recipients** — **Slack channels** and **Email recipients** that get the result of each run — up to 20 email addresses and 20 Slack channels per task. For a private Slack channel, invite @Ryze AI there first. **Also add recipients to this workspace** gives each email address a seat in the workspace, with access to everything in it.
-- **Stop a run** — open the run's chat while it's working and click **Stop agent** under the messages. The schedule itself stays on.
-- **Delete** — stops the current run and all future runs, and removes the task's run history. This can't be undone.
+The **Automations** list shows each automation's **Type** (**Schedule** or **One-time**), **When** it runs, its **Next run** and its **Status** — **Active**, **Paused** or **Ran**. Use the **Search automations** box to find one. The **⋯** menu on a row has **Pause** or **Resume**, **Run now** and **Delete**.
+
+Open an automation to see its steps, its schedule and next run under the name, and its runs:
+
+- **Run now** — start the automation immediately. While a run is still going, **Run now** says "This automation is already running. Wait for the current run to finish before starting another." For a one-time automation this is an extra run — it doesn't use up the scheduled time, which still fires as planned.
+- **Status (Active / Paused)** — click the status next to the name and pick **Pause** or **Resume**. Paused automations don't run and don't bill. One-time automations show **Ran** once they've run.
+- **Runs** — the run history. Open a run to see how long it **Took**, the **Steps** and **Credits** it used, the **Result** and who it was **Sent to**. **Open chat** opens the agent's chat, **Run again** repeats the run.
+- **Stop a run** — open the run while it's working and click **Stop**. The automation itself stays on.
+- **⋯ menu** — **Rename**; **Edit with Agent** opens a chat where the agent sums up the automation and asks what you'd like to change — it changes nothing until you answer; **Delete** stops the current run and all future runs, and removes the automation's run history. This can't be undone.
+
+Everyone in the workspace can see its automations; members who can edit can also change, pause, run and delete them.
 
 ## Related
 

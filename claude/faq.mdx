@@ -74,17 +74,17 @@ Claude is still pointing at the legacy connector. Remove **every** Ryze connecto
 </Accordion>
 
 <Accordion title="Can Claude see more than one workspace?">
-Yes — one connection can cover up to 20 workspaces. On the Ryze page **Connect your data sources to AI**, open **Workspaces** and tick the ones you want (all are selected by default, shown as **All workspaces**), then click **Allow connection**. In chat, name the workspace (client) you mean — Claude passes it to every tool.
+Yes — one connection can cover up to 20 workspaces. On the Ryze page **Connect your data sources to AI**, open **Workspaces** and tick the ones you want (only the first is selected at the start; with every one ticked it shows **All workspaces**), then click **Allow connection**. In chat, name the workspace (client) you mean — Claude passes it to every tool.
 
 To add or remove workspaces later, remove the Ryze connector in **Customize → Connectors**, add it again and change the selection.
 </Accordion>
 
 <Accordion title="Do I need Claude at all?">
-No. Everything works in the Ryze web app at reports.get-ryze.ai — chat, reports, creatives, scheduled tasks. Claude and ChatGPT are optional front-ends. The connector works on any Claude plan, including Free; a paid Claude plan is billed by Anthropic separately from your Ryze subscription.
+No. Everything works in the Ryze web app at reports.get-ryze.ai — chat, reports, creatives, automations. Claude and ChatGPT are optional front-ends. The connector works on any Claude plan, including Free; a paid Claude plan is billed by Anthropic separately from your Ryze subscription.
 </Accordion>
 
 <Accordion title="I added my own Anthropic key (or pay for Claude). Why are Ryze credits still being used?">
-Your own Anthropic key covers the AI steps of chat only. Work the agent does on the Ryze side — agent tasks, scheduled tasks, Approvals it applies, and fixed-cost tools like creative generation — runs on Ryze and draws credits. A Claude subscription can't be used as a key; only an Anthropic API key can. See [Credits & usage](/agent/credits).
+Your own Anthropic key covers the AI steps of chat only. Work the agent does on the Ryze side — agent tasks, automations, Approvals it applies, and fixed-cost tools like creative generation — runs on Ryze and draws credits. A Claude subscription can't be used as a key; only an Anthropic API key can. See [Credits & usage](/agent/credits).
 
 Through the Claude or ChatGPT connector itself, Ryze charges no AI steps — see [Through Claude or ChatGPT](/agent/credits#through-claude-or-chatgpt) for what uses credits there.
 </Accordion>

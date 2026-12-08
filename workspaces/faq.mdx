@@ -6,7 +6,7 @@ description: "Common questions about workspaces and team access."
 <AccordionGroup>
 
 <Accordion title="How do I add a teammate?">
-Open **Workspace Settings → Team**, click **Invite member**, and enter their email. They're added to the workspace right away and get an email with a sign-in link. See [Invite teammates](/workspaces/invite-teammates).
+Open **Workspace Settings → Team**, click **Invite member**, enter their email, pick a role and click **Send invites**. They get an invite email and join the workspace once they click **Accept invite**; the invite expires after 30 days. Only a workspace Admin can invite people. See [Invite teammates](/workspaces/invite-teammates).
 </Accordion>
 
 <Accordion title="Should I use separate workspaces for different clients?">
@@ -26,11 +26,11 @@ Open **Organization Settings → Workspaces** and click **Delete workspace** on 
 </Accordion>
 
 <Accordion title="How do I remove a teammate?">
-To remove someone from one workspace, open **Workspace Settings → Team** and choose **Remove from workspace** next to their name. To remove them from every workspace at once, open **Organization Settings → Users** and choose **Remove from organization**. Only the organization owner sees the remove option, and the owner can't be removed.
+To remove someone from one workspace, open **Workspace Settings → Team**, open the menu on their row and click **Remove** — any workspace Admin can do this. To remove them from every workspace at once, the organization owner opens **Organization Settings → Users** and chooses **Remove from organization**. The owner can't be removed, and a workspace always keeps at least one Admin.
 </Accordion>
 
 <Accordion title="Can I invite someone whose email already has a Ryze account?">
-Yes. Invite them from **Workspace Settings → Team** as usual. They're added right away, and the workspace appears in their switcher the next time they sign in; the email (check spam) just gives them a sign-in link. Every teammate gets their own login — no need to share passwords.
+Yes. Invite them from **Workspace Settings → Team** as usual. They get an invite email (check spam); once they click **Accept invite** while signed in with that address, the workspace appears in their switcher. Every teammate gets their own login — no need to share passwords.
 </Accordion>
 
 <Accordion title="I run several websites. Do I need separate Ryze accounts?">
@@ -42,11 +42,11 @@ Some mail hosts (often Microsoft/Outlook domains) quarantine the one-time code. 
 </Accordion>
 
 <Accordion title="I signed in and my organization is gone.">
-Nothing is deleted. Ryze signs you in by email only — there's no Google sign-in — so an empty account usually means you used a different email address than the one you signed up with or were invited with. Signing in with an address that has no account creates a new, empty one. Sign out and sign in with your original address. If you still can't find your organization, email [support@get-ryze.ai](mailto:support@get-ryze.ai).
+Nothing is deleted. Ryze finds your account by its email address — with a code, a password or **Continue with Google** — so an empty account usually means you used a different email address (or a Google account with a different address) than the one you signed up with or were invited with. Signing in with an address that has no account creates a new, empty one. Sign out and sign in with your original address. If you still can't find your organization, email [support@get-ryze.ai](mailto:support@get-ryze.ai).
 </Accordion>
 
 <Accordion title="Why can't I see Organization Settings or Billing?">
-Only the organization owner — the person who created the organization — can open **Organization Settings**, manage billing, create and delete workspaces, and remove people. Everyone else is a member of the workspaces they were added to. See [Owner and members](/workspaces/invite-teammates#owner-and-members).
+Only the organization owner — the person who created the organization — can open **Organization Settings** and manage billing. Everyone else works in the workspaces they were added to, with the role they were given there. See [Organization owner](/workspaces/invite-teammates#organization-owner) and [Roles](/workspaces/invite-teammates#roles).
 </Accordion>
 
 <Accordion title="Can I transfer ownership of the organization?">

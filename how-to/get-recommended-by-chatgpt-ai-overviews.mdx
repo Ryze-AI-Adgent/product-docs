@@ -49,11 +49,11 @@ Until one of them is connected, **Agentic** shows a **Connect** button for each 
     </Frame>
   </Step>
   <Step title="Add the questions your buyers ask">
-    Type a question into the box that says *Ask ChatGPT, Claude, Gemini and Perplexity about…* and click **Track this prompt**. To add several at once, open **SEO → Keywords & Prompts**, click **Add**, and enter one prompt per line — or click **Suggest prompts** and Ryze proposes them from your keywords. You can track up to 50 prompts. See [Keywords & Prompts](/seo/keywords).
+    Type a question into the box that says *Ask ChatGPT, Claude, Gemini and Perplexity about…* and click **Track this prompt**. Before your first prompt, **Add** in the **Tracked prompts** card lets you enter several at once, one per line — or click **Suggest prompts** and Ryze proposes them from your keywords. You can track up to 50 prompts. See [AI Visibility](/seo/ai-visibility#manage-prompts).
 
     Write prompts the way a buyer would: "where to buy merino running socks online", "best trail shoes for beginners", "Acme Store vs Trailpeak". Mix category questions with comparisons — they behave differently.
 
-    <Frame caption="SEO → Keywords & Prompts → Add">
+    <Frame caption="Agentic → Tracked prompts → Add">
       <img src="/images/how-to/aisearch-add.png" alt="Track prompts dialog with four prompts, a topic and the Suggest prompts and Add prompts buttons" />
     </Frame>
   </Step>
@@ -84,7 +84,7 @@ Until one of them is connected, **Agentic** shows a **Connect** button for each 
 ## Approvals and Autopilot
 
 - **What the agent changes.** Fixes and new pages touch your live site. If you want to see every change first, set the approvals button in the message box to **Approve write & delete** — see [Tool approvals](/agent/chat#tool-approvals).
-- **Keep the answers fresh.** On **Keywords & Prompts**, **Refresh** asks all prompts again. Open **Settings** next to it to turn on **Auto-refresh** — **Weekly** or **Monthly** (it's **Off** by default). After each scheduled refresh you get an email digest; turn it off in [Notifications](/workspaces/notifications) under **Keywords and prompts refreshed**.
+- **Keep the answers fresh.** Click the settings icon on **AI Visibility** and set **Re-ask automatically** to **Weekly** or **Monthly** — prompts are asked only on this schedule. With an SEO plan it's **Off** by default. After each scheduled refresh you get an email digest; turn it off in [Notifications](/workspaces/notifications) under **Keywords and prompts refreshed**.
 - **Repeat the checks.** Templates set to **Every month** run as [automations](/agent/schedules) and send the result by email or Slack.
 
 ## What you get
@@ -97,14 +97,14 @@ Until one of them is connected, **Agentic** shows a **Connect** button for each 
 ## If it didn't work
 
 - **The page asks you to connect something.** AI visits need Google Analytics, PostHog or the Ryze Pixel. Connect one, then click **Check connection** or **Sync now**.
-- **A prompt says Waiting.** Answers arrive on the next run. Click **Refresh** on **Keywords & Prompts** to ask now.
+- **A prompt says Waiting.** Answers arrive on the next scheduled run. If **Re-ask automatically** is **Off** in **AI Visibility settings**, set it to **Weekly** or **Monthly**.
 - **Still not named after a month.** Citations follow new pages within weeks to months; being named from an assistant's memory takes much longer. Judge by the trend across a quarter — see [share of voice](/ai-visibility/share-of-voice).
 
 ## FAQ
 
 <AccordionGroup>
   <Accordion title="Does Ryze track Google AI Overviews and AI Mode?">
-    Not as a separate engine. Ryze asks your prompts on ChatGPT, Claude, Gemini and Perplexity. Gemini is the closest signal for Google's AI answers, and the same work — a crawlable site, clear schema and pages that answer one question each — is what those answers draw on. Clicks from AI Overviews arrive as Google search traffic, which you see through [Search Console](/integrations/google-search-console).
+    AI Overviews, yes. Besides ChatGPT, Claude, Gemini and Perplexity, Ryze reads the AI Overview Google shows for each tracked prompt; open a prompt to see it, or **No AI Overview** when Google shows none. You can turn it off in **AI Visibility settings**. AI Mode isn't tracked. Clicks from AI Overviews arrive as Google search traffic, which you see through [Search Console](/integrations/google-search-console).
   </Accordion>
   <Accordion title="How do I check what AI assistants say about my brand?">
     Open any tracked prompt on **AI Visibility** and read each assistant's answer. Your brand and domain are highlighted, and **Also named** shows who appears next to you. For a written summary across all prompts, run **What ChatGPT says about us** from **Templates → Agentic**.

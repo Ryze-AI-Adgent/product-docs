@@ -1,6 +1,6 @@
 ---
 title: "Invite Teammates"
-description: "Add team members to your workspace, and see what the organization owner can do that members can't."
+description: "Invite team members to your workspace, give each one the Admin, Edit or Read role, and see what only the organization owner can do."
 ---
 
 <video
@@ -16,6 +16,8 @@ Bring your team into Ryze so everyone works in the same place.
 
 ## Invite a teammate
 
+Only a workspace **Admin** can invite people. The organization owner is always an Admin.
+
 <Steps>
   <Step title="Open the Team tab">
     Go to **Workspace Settings → Team**.
@@ -24,31 +26,47 @@ Bring your team into Ryze so everyone works in the same place.
   <Step title="Click Invite member">
     Click **Invite member** at the top-right.
   </Step>
-  <Step title="Enter their email">
-    Type their email and click **Send invite**. They'll get an email with a sign-in link. A mistyped address is rejected right away, before anyone is added.
+  <Step title="Enter their emails and pick a role">
+    Type an email and press Enter to add it — up to 20 at a time. Pick the **Role** they'll get (see [Roles](#roles)), then click **Send invites**. A mistyped address is rejected right away, before anyone is invited.
     <Frame><img src="/images/invite-teammate-dialog.png" alt="The Invite teammate dialog" /></Frame>
   </Step>
 </Steps>
 
-They're added to the workspace right away and appear under **Members** — there's nothing to accept. The email just gives them a sign-in link; if the address has no Ryze account yet, one is created for it.
+Each person gets an invite email. They join the workspace once they open it and click **Accept invite**, signed in with the address you invited — the invite page asks them to sign in with that address if they aren't. If the address has no Ryze account yet, one is created for it.
 
-Anyone in the workspace can invite teammates. Only the organization owner can remove people.
+Until then the invite is listed on the **Team** tab as **Sent**. An invite expires after 30 days and then shows **Expired**. Invite the same address again to resend the email and restart the 30 days, or open the invite's menu and click **Revoke invite** to cancel it.
 
 <Tip>
-Inviting your first teammate adds 200 bonus credits to your organization, once per organization.
+Your first teammate to join adds 200 bonus credits to your organization, once per organization.
 </Tip>
+
+## Change a role or remove someone
+
+On **Workspace Settings → Team**, every person shows their role as a tag. A workspace Admin opens the menu on a person's row:
+
+- **Edit** — pick a new **Role** and click **Save**.
+- **Remove** — takes them out of this workspace.
+
+You can't change your own role or remove yourself — ask another Admin. A workspace always keeps at least one Admin, so make someone else an Admin before you change or remove the last one. The organization owner is always an Admin and can't be removed.
 
 ## Manage people across the organization
 
-The organization owner can open **Organization Settings → Users** to see everyone with access and choose **Remove from organization** to take someone out of every workspace at once. To remove someone from one workspace only, use **Remove from workspace** in **Workspace Settings → Team**. The owner can't be removed.
+The organization owner can open **Organization Settings → Users** to see everyone with access and choose **Remove from organization** to take someone out of every workspace at once.
 
-## Owner and members
+## Roles
 
-Ryze has two levels of access:
+Each person in a workspace has one role:
 
-- **Organization owner** — the person who created the organization. Only the owner can open **Organization Settings** (General, Workspaces, Users, Usage, Billing, White Label), manage billing, create and delete workspaces, remove people, set up white label and delete the account.
-- **Members** — everyone else. Members work inside the workspaces they're added to — chat, reports, integrations, publishing — and can invite teammates to those workspaces.
+- **Admin** — everything in Edit, plus the team: invite people, change roles and remove people. Admins can also create workspaces.
+- **Edit** — all product work: chat, articles, campaigns, automations, reports, integrations, the pixel and domains.
+- **Read** — sees every page and can chat with the agent, but changes nothing. The agent only reads data for a Read member.
 
-There are no other roles. Ownership can't be transferred from the app — if the owner needs to change, email [support@get-ryze.ai](mailto:support@get-ryze.ai) from the current owner's address.
+Buttons a role can't use are hidden. Choosing between Admin, Edit and Read comes with the **Agency** and **Traffic Printer** plans. On other plans everyone you invite joins as **Edit**, and Admin and Read show a lock with the plan that unlocks them. People who already have a role keep it.
+
+## Organization owner
+
+The organization owner is the person who created the organization. Only the owner can open **Organization Settings** (General, Workspaces, Users, Usage, Billing, White Label), manage billing, delete workspaces, set up white label and delete the account.
+
+Ownership can't be transferred from the app — if the owner needs to change, email [support@get-ryze.ai](mailto:support@get-ryze.ai) from the current owner's address.
 
 An organization always keeps at least one workspace, so the last workspace can't be deleted.

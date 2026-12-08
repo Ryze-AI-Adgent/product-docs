@@ -1,0 +1,25 @@
+---
+title: "Connect Mercury"
+description: "Connect Mercury with a read-only API token so the agent can read bank balances, transactions, cards, recipients and statements."
+---
+
+Mercury connects with an **API token**. Once connected, the agent can read your Mercury banking data — useful for checking real spend and cash next to your ad and store numbers. It can't move money or change anything in Mercury.
+
+## Step 1 — Create a read-only token
+
+In Mercury, open **Settings → Tokens** and create an API token. Choose **Read Only** — Ryze only reads, and a Read Only token needs no IP whitelist. Copy the token (it starts with `secret-token:mercury_production_`).
+
+## Step 2 — Connect in Ryze
+
+On the **Integrations** page, click **Connect** on the **Mercury** card (under **Commerce & CMS**), paste the token into **API token**, and click **Continue**. The card shows **Connected**, labelled with your organization's name.
+
+## What the agent can do
+
+- **Read** — balances of checking, savings, treasury and credit accounts; transactions across accounts and cards; cards, statements, recipients and expense categories
+- **Change** — nothing; the connection can't send money or create, change or delete anything
+
+## Troubleshooting
+
+- **Token rejected** — copy the full token, including `secret-token:`. If you created a token with write access, Mercury may require an IP whitelist; create a **Read Only** token instead.
+
+Still stuck? Email [support@get-ryze.ai](mailto:support@get-ryze.ai).

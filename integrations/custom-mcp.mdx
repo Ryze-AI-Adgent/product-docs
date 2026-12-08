@@ -40,7 +40,7 @@ After connecting, the agent gets two tools — **List tools** and **Call tool** 
 - **List tools** — reads the server's catalog: each tool's name, description, and input schema
 - **Call tool** — runs one of those tools with arguments matching its schema
 
-Ryze can't tell which of the server's tools only read data, so every **Call tool** counts as a change. By default the agent runs its tools on its own: the [**Tool approvals**](/agent/chat#tool-approvals) setting in the chat composer starts on **Skip all approvals**. To review changes before they happen, switch it to **Approve write & delete** (reads run freely, changes need approval) or **Manual approve** (every tool that touches your data needs approval). Scheduled tasks run without an approval step.
+Ryze can't tell which of the server's tools only read data, so every **Call tool** counts as a change. By default the agent runs its tools on its own: the [**Tool approvals**](/agent/chat#tool-approvals) setting in the chat composer starts on **Skip all approvals**. To review changes before they happen, switch it to **Approve write & delete** (reads run freely, changes need approval) or **Manual approve** (every tool that touches your data needs approval). [Automations](/agent/schedules) run without an approval step.
 
 ## Multiple servers
 
