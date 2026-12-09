@@ -1,0 +1,129 @@
+---
+title: "How to find which locations bring customers with Ryze"
+sidebarTitle: "Find locations that bring customers"
+description: "See ad performance by city, region and state, compare it with where your store's orders ship, and move budget to the places that sell — with a ready-made template in Ryze."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan (Map Rankings: Traffic Printer plan or the Local package) · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Google Ads, Meta Ads and your store, then run **Which places bring customers** from Templates. Ryze ranks the cities and regions where your Google Ads run by cost per result and says where to raise bids, where to cut and what to exclude. Ask the agent to put your store's orders by state next to Meta spend by region, and you see which places really sell.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Ad accounts, store and analytics.
+  </Card>
+  <Card title="2. Rank" icon="map-location-dot">
+    Cities and regions by cost per result.
+  </Card>
+  <Card title="3. Shift" icon="arrow-right-arrow-left">
+    Budget from weak places to strong ones.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads) | Spend and conversions by city and region, and each campaign's location setting | Yes, if you run Google |
+| [Meta Ads](/integrations/meta-ads) | Spend and purchases by country and region | Yes, if you run Meta |
+| [Shopify](/integrations/shopify), [WooCommerce](/integrations/woocommerce) or [BigCommerce](/integrations/bigcommerce) | Orders and revenue by shipping address | Recommended |
+| [Google Analytics](/integrations/google-analytics) | Visits and conversions by country, region and city | Optional |
+| [Google Business Profile](/integrations/google-business-profile) | Where you rank on Google Maps around your business | Only for local businesses |
+
+## Steps
+
+<Steps>
+  <Step title="Connect your accounts">
+    Open **Integrations** in the sidebar and connect your ad accounts, then your store. If one platform has several accounts, a template uses the one with the most activity in the last 30 days and names it in the answer; before it changes anything it asks which account to use. See [Multiple accounts](/integrations/multiple-accounts).
+  </Step>
+  <Step title="Rank your Google Ads locations">
+    Open **Automations** in the sidebar and click **Templates**. Pick the **Ads** chip and type `places` in the search. On **Which places bring customers**, click the arrow on **Run** and choose **Run once**.
+
+    <Frame caption="Templates → Ads: Run once is in the menu of the main button">
+      <img src="/images/how-to/locations-tpl-places.png" alt="Templates page, Ads chip, Which places bring customers card with the Run menu open: Run once, Repeat every day, week or month" />
+    </Frame>
+
+    The AI Marketer panel opens on the right. Ryze takes the last 60 days, ranks cities and regions by cost per result against your account average, and proposes a change for each: raise bids, cut, keep or exclude — with the money each change saves or brings.
+
+    <Frame caption="Example result: cities ranked by cost per conversion, with a bid change for each">
+      <img src="/images/how-to/locations-panel-gads.png" alt="AI Marketer panel with a table of cities, spend, conversions, cost each and the proposed bid change, plus spend from abroad to exclude" />
+    </Frame>
+
+    Locations are counted by where people were when they saw the ad. If spend shows up in places you don't sell to, a campaign is probably set to reach people **in or interested in** your locations — ask the agent to check each campaign's location option and propose the fix.
+  </Step>
+  <Step title="Put store sales by state next to Meta spend">
+    Meta reports results by country and region (state in the US), and your store knows where every order ships. Ask the agent to put the two side by side:
+
+    <RunInRyze label="Or ask in your own words" prompt="Show my store orders and revenue by state for the last 60 days, next to my Meta Ads spend and purchases by region. Which states bring customers at the lowest cost, and where am I spending without sales?" />
+
+    <Frame caption="Example result: orders by shipping state next to Meta spend by region">
+      <img src="/images/how-to/locations-panel-states.png" alt="AI Marketer panel with a table of states, store orders, revenue, Meta spend and spend per order, with what stands out" />
+    </Frame>
+
+    The same works for Google Analytics: ask for sessions, conversions and revenue by city or region to see where visitors come from and which places buy.
+  </Step>
+  <Step title="Move budget to the places that sell">
+    Reply in the panel to accept the proposal — for example, "raise Austin and Denver, exclude abroad". For Meta, the agent can draft a separate ad set for your best states and lower the budget where spend per order is highest.
+
+    Serve a local area? From the **Local business** banner on **Templates** (**Explore 27 tasks**), run **Stop paying for far-away clicks**: it totals spend and conversions from outside your service area and checks each campaign's location option. See [How to get leads for real estate and home services](/how-to/real-estate-home-service-leads).
+  </Step>
+  <Step title="Check where you rank on the map (local businesses)">
+    For a shop or service people find on Google Maps, open **Local → Map Rankings**. Each tracked search is run from 49 points around your business, so you see the streets where you show up and where competitors take the top 3. See [How to rank higher on Google Maps](/how-to/rank-higher-google-maps).
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+Reading your accounts never changes them. **Which places bring customers** and **Stop paying for far-away clicks** only propose changes. When you accept, what happens depends on the approvals button in the message box: **Skip** lets the agent act on its own, **Approve write & delete** asks before every change — see [Tool approvals](/agent/chat#tool-approvals).
+
+To keep an eye on locations, open the menu on **Run** and choose **Every month** under **Repeat**. Ryze sets it up as an [automation](/agent/schedules), the card shows **Active** and **Manage**, and you can get the result by email or Slack.
+
+## What you get
+
+- Cities and regions where your Google Ads run, ranked by cost per result, with a bid change for each
+- Spend that goes to people outside your target area, and the campaign setting behind it
+- Store orders and revenue by state next to Meta spend, so you fund the places that buy
+- A monthly check that catches a location starting to waste money
+
+## If it didn't work
+
+- **No conversions in any city.** Conversions are not reaching Google Ads. Run **Check that tracking works** from **Just getting started** on Templates, and consider the [Ryze Pixel](/paid-ads/ryze-pixel).
+- **The store answer stops at about 60 days.** Shopify shows apps only the last 60 days of orders unless they have the `read_all_orders` scope. Connect through a [Shopify custom app](/integrations/shopify-custom-app) with that scope added, then ask again.
+- **The agent used the wrong account.** Tell it which account to use in the panel, or set it up as described in [Multiple accounts](/integrations/multiple-accounts).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I see ad performance by location?">
+    Run **Which places bring customers** for Google Ads, or ask the agent for Meta results by country or region. You can also ask for any date range or campaign, for example "Google Ads by city for the last 30 days for Search – Best sellers".
+  </Accordion>
+  <Accordion title="How do I see sales by state in Shopify?">
+    Connect Shopify and ask the agent for orders and revenue by shipping state. Ryze reads your orders directly, so you can also ask for cities, countries or new versus returning customers by state.
+  </Accordion>
+  <Accordion title="Can I see Meta results by city?">
+    No. Through Ryze, Meta results break down by country and region. For cities, use your store's shipping addresses or Google Analytics.
+  </Accordion>
+  <Accordion title="Why do I get clicks from places I don't target?">
+    Google Ads campaigns often target people in **or interested in** your locations, so someone abroad searching for your city can see your ad. Switching a campaign to people in your locations stops that. **Stop paying for far-away clicks** checks this option on every campaign.
+  </Accordion>
+  <Accordion title="Can Ryze track my map rankings in different cities?">
+    Map Rankings checks the area around each connected Google Business Profile location, from 49 points about 1 km apart. To track another city, connect the location you have there. Map Rankings needs the Traffic Printer plan or the Local package.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Lower customer acquisition cost" icon="arrow-trend-down" href="/how-to/lower-customer-acquisition-cost">
+    Find the region, device or hour that makes customers expensive.
+  </Card>
+  <Card title="Stop wasting ad spend" icon="scissors" href="/how-to/stop-wasting-ad-spend">
+    Cut search terms, placements and ads that spend without selling.
+  </Card>
+</CardGroup>

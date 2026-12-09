@@ -1,0 +1,144 @@
+---
+title: "How to launch LinkedIn ads with Ryze"
+sidebarTitle: "Launch LinkedIn ads"
+description: "Connect LinkedIn Ads and Ryze plans a campaign for the job titles that buy from you, builds the campaign group, campaigns, ads and Lead Gen form as a draft after you approve, and then reports cost per lead and checks your conversion tracking."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 15 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect LinkedIn Ads in **Integrations**, set the approvals button to **Writes**, and run the **Launch a LinkedIn campaign** template from **Automations → Templates → SaaS**. The agent reads your site, proposes who to target by job title, seniority and company size, writes three ads with a Lead Gen form or demo page, and builds everything as a **draft** in Campaign Manager only after you approve. Two weeks later, ask for cost per lead by audience and a conversion tracking check.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    LinkedIn Ads, with the login you use in Campaign Manager.
+  </Card>
+  <Card title="2. Plan and approve" icon="circle-check">
+    Targeting, ads and budget, built as a draft.
+  </Card>
+  <Card title="3. Measure" icon="chart-line">
+    Cost per lead by audience, tracking checked.
+  </Card>
+</CardGroup>
+
+LinkedIn clicks cost more than on Google or Meta, but you can reach people by job title, seniority and company size — which is why it works for B2B offers like a demo, a trial or a sample for a team. The money is made or lost on targeting and tracking, so that's where this workflow spends its time.
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [LinkedIn Ads](/integrations/ad-platforms#linkedin-ads) | Ad accounts, campaign groups, campaigns, ads, Lead Gen forms, conversion rules and reports | Yes |
+| [HubSpot](/integrations/hubspot) | Checks which LinkedIn leads turned into deals | Recommended |
+| [Google Analytics](/integrations/google-analytics) | Shows what LinkedIn visitors do on your site | Recommended |
+
+## Steps
+
+<Steps>
+  <Step title="Connect LinkedIn Ads">
+    Open **Integrations** in the sidebar, pick **Advertising** and click **Connect** on **LinkedIn Ads**. Sign in with the LinkedIn login that has access to your ad accounts in Campaign Manager and approve every permission. Ryze sees every ad account that login can reach — choose the one the agent uses by default under [Agent default accounts](/integrations/multiple-accounts#agent-default-accounts), or name it in your message.
+  </Step>
+  <Step title="Make the agent ask before it builds anything">
+    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. The button then shows **Writes**: the agent reads LinkedIn Ads freely but stops before it creates, edits or deletes anything. See [Tool approvals](/agent/chat#tool-approvals).
+  </Step>
+  <Step title="Run the LinkedIn template">
+    Open **Automations** in the sidebar and click **Templates**. In the banner at the top, find **Pipeline that turns into revenue** and click **Explore 21 tasks** — that's the **SaaS** collection. Pick the **Ads** chip, click the arrow on **Run** on **Launch a LinkedIn campaign** and choose **Run once**.
+
+    <Frame caption="Automations → Templates → SaaS, Ads chip">
+      <img src="/images/how-to/linkedin-saas.png" alt="SaaS templates collection with the Ads chip selected and the Run menu open on Launch a LinkedIn campaign, showing Run once and Repeat options" />
+    </Frame>
+
+    Selling a service rather than software? The **Services** collection has **Reach decision makers on LinkedIn** — the same build, with ads that lead with a client result and clicks sent to your booking link.
+  </Step>
+  <Step title="Check the plan">
+    The agent opens in a side panel. It takes your ideal customer and offer from your site, states the customer, offer and monthly budget in one line, and proposes audiences by job title, seniority and company size, three ads, and the bid and budget. Nothing is built yet.
+
+    <Frame caption="The campaign plan in the agent panel">
+      <img src="/images/how-to/linkedin-plan.png" alt="Agent reply with customer, offer and budget, a table of three audiences by job titles, seniority and company size, and the objective, ads and bid" />
+    </Frame>
+
+    Correct anything in plain words — "drop Founders", "only companies over 200 people", "send clicks to the demo page instead of a form". The agent rewrites the plan before it builds.
+
+    <RunInRyze label="Or ask in your own words" prompt="Plan a LinkedIn Ads campaign for my offer. Take the ideal customer from my site and propose targeting by job title, seniority and company size, three ads with a Lead Gen form, and a daily budget. Build nothing until I approve the plan." />
+  </Step>
+  <Step title="Approve the draft">
+    Say "build it as a draft". Because the button is on **Writes**, the agent lists what it will create — the campaign group, the campaigns, the Lead Gen form and the ads — and stops above the message box with **Agent wants to run N tools**. Click **Review** to see each change, then **Approve all**, or **Deny all** to stop.
+
+    <Frame caption="The agent waits for your approval before it writes to LinkedIn Ads">
+      <img src="/images/how-to/linkedin-approve.png" alt="Agent reply listing a campaign group, three campaigns, a Lead Gen form and single-image ads, with the approval bar showing Review, Deny all and Approve all" />
+    </Frame>
+
+    The campaigns are created with the **Draft** status, so nothing spends. Check them in Campaign Manager and launch them there, or tell the agent "launch it".
+  </Step>
+  <Step title="Measure after two weeks">
+    Ask the agent how the campaigns are doing. It runs LinkedIn's own reports for impressions, clicks, spend, Lead Gen form leads and website conversions, works out CTR, CPC and cost per lead for each campaign, and reads your conversion rules to see which ones actually record conversions.
+
+    <RunInRyze label="Or ask in your own words" prompt="How are my LinkedIn Ads campaigns doing over the last 14 days? Show spend, CTR, CPC, leads and cost per lead by campaign, check that my conversion tracking records conversions, and propose where to move budget. Change nothing yet." />
+
+    <Frame caption="Cost per lead by audience and a tracking check">
+      <img src="/images/how-to/linkedin-results.png" alt="Agent reply with a table of three LinkedIn campaigns by spend, CTR, CPC, leads and cost per lead, a note that a website conversion records nothing, and a proposal to move budget" />
+    </Frame>
+
+    Answer in the same chat — "pause Founders", "move $15 a day to Office managers". Each change goes through the same approval bar.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **What changes:** only what you approve while the button is on **Writes**. New campaigns are built as drafts and don't spend until they're launched.
+- **Undo:** pause anything in Campaign Manager, or ask the agent to pause it. Only draft campaigns can be deleted outright — a live campaign is paused instead.
+- **Repeat the check:** after the first results, ask the agent to run the same report every week. It becomes an [automation](/agent/schedules) that sends the result by email or Slack; changes it proposes still need your approval.
+- **See LinkedIn next to other channels:** spend, clicks and CPC from LinkedIn appear on the **Ads Performance** dashboard — see [Analytics dashboards](/analytics/performance).
+
+## What you get
+
+- A LinkedIn plan built from your own site: who to target, the offer, three ads and a budget
+- A campaign group, campaigns, Lead Gen form and ads in Campaign Manager, as drafts you review first
+- Cost per lead by audience, so you know which job titles to keep paying for
+- A clear answer on whether your LinkedIn conversion tracking records anything
+
+## If it didn't work
+
+- **The agent asks which ad account to use.** Several are connected. Answer in chat, or set an [agent default account](/integrations/multiple-accounts#agent-default-accounts).
+- **An ad account is missing.** The login you connected has no access to it in Campaign Manager. Ask the account owner to add you, or connect another login with **Add one more account** — see [Connect other ad platforms](/integrations/ad-platforms#troubleshooting-all-platforms).
+- **The card shows Reconnect needed.** LinkedIn revoked access, for example after a password change. Click **Reconnect** and sign in again.
+- **It built something without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete** for next time.
+- **Leads show up but website conversions are zero.** The LinkedIn Insight Tag isn't on your site, or the conversion rule points at the wrong page. The agent tells you which rule records nothing — add the tag in your site's code, or see [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I set up and check conversion tracking in LinkedIn Ads?">
+    Lead Gen form leads are counted by LinkedIn automatically. Website actions — a demo request, a signup, a purchase — need the LinkedIn Insight Tag on every page of your site and a conversion rule for each action in Campaign Manager. Ask the agent to check: it reads your conversion rules, compares them with the website conversions in your reports, and says which rules record nothing.
+  </Accordion>
+  <Accordion title="What is the minimum budget for LinkedIn ads?">
+    LinkedIn sets its own minimums per campaign, and they change, so check them in Campaign Manager. In practice the budget has to be big enough to get leads to compare audiences in two weeks — that's why the template proposes a monthly budget and states it before it builds anything. Tell the agent your limit and it plans within it.
+  </Accordion>
+  <Accordion title="How can I lower my cost per click on LinkedIn?">
+    Usually by narrowing to the audiences that convert, not by bidding lower. Run the two-week check in step 6: it shows CTR, CPC and cost per lead by campaign, so you can pause the expensive audiences, test new ads where CTR is low and move budget to the cheapest leads.
+  </Accordion>
+  <Accordion title="How do I see my competitors' LinkedIn ads?">
+    Track up to 5 competitors in **Ads → Competitor Ads** and filter the feed to **LinkedIn**: Ryze pulls their live ads from public ad libraries. See [How to turn competitors' ads into better creatives with Ryze](/how-to/competitor-ads-into-better-creatives).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Get more leads" icon="user-plus" href="/how-to/get-more-leads">
+    More leads from the channels you already run.
+  </Card>
+  <Card title="Check your conversion tracking" icon="crosshairs" href="/how-to/check-conversion-tracking">
+    Make sure every platform counts real leads.
+  </Card>
+  <Card title="Cost per B2B customer" icon="handshake" href="/how-to/b2b-leads-cost-per-customer">
+    Ad spend matched to the deals it brought.
+  </Card>
+  <Card title="Turn competitors' ads into creatives" icon="eye" href="/how-to/competitor-ads-into-better-creatives">
+    See what they keep paying for, then do it better.
+  </Card>
+</CardGroup>

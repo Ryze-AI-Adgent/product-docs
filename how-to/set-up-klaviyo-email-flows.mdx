@@ -1,0 +1,137 @@
+---
+title: "How to set up Klaviyo email flows with Ryze"
+sidebarTitle: "Set up Klaviyo email flows"
+description: "Connect Klaviyo and Shopify and Ryze checks which flows you have, writes the missing welcome, after-purchase and win-back emails in your brand voice and builds them in Klaviyo as drafts — nothing sends until you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Flows are the emails that send themselves — welcome, abandoned cart, after-purchase, win-back — and for most stores they earn more than one-off campaigns. Connect Klaviyo with a Full Access key and run **Turn on the emails that pay**: Ryze reads which flows you have and what they earn, writes the missing ones and builds them in Klaviyo as drafts. You switch on only the ones you agree with.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Klaviyo and Shopify.
+  </Card>
+  <Card title="2. Build" icon="envelope">
+    Missing flows as drafts.
+  </Card>
+  <Card title="3. Approve" icon="circle-check">
+    Switch on what you agree with.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Klaviyo](/integrations/klaviyo) | Reads your flows, lists, segments and their results; builds new flows and segments as drafts | Yes |
+| [Shopify](/integrations/shopify) | Products, orders and reorder times the emails and segments are built from | Recommended |
+
+Use a **Full Access** Klaviyo key. With a read-only key Ryze can audit your flows and write the emails, but it can't build anything in Klaviyo.
+
+<Note>
+Ryze connects to Klaviyo and to Shopify separately. The link between your store and Klaviyo — the one that sends order and checkout events into Klaviyo — is set up inside Klaviyo, and flows only trigger when it's on.
+</Note>
+
+## Steps
+
+<Steps>
+  <Step title="Connect Klaviyo and Shopify">
+    Open **Integrations**, click **Connect** on the Klaviyo card and paste a private API key that starts with `pk_`. Klaviyo sits under **Messaging**. The card shows **Connected** when the key is accepted. Connect Shopify the same way if it isn't yet. Step-by-step: [Connect Klaviyo](/integrations/klaviyo).
+  </Step>
+  <Step title="Run Turn on the emails that pay">
+    Open **Automations** in the sidebar and click **Templates**. On the banner **Sell more, spend less on ads**, click **Explore 27 tasks**. Under **What matters most**, find **Turn on the emails that pay**, click the arrow next to **Run** and choose **Run once**.
+
+    <Frame caption="Online store → What matters most: the Run menu on Turn on the emails that pay">
+      <img src="/images/how-to/klaviyo-store.png" alt="Online store templates with the Run once menu open on Turn on the emails that pay" />
+    </Frame>
+  </Step>
+  <Step title="Review the audit and the drafts">
+    The agent opens in a side panel. It checks five flows — welcome, abandoned cart, browse abandonment, after-purchase and win-back — and shows which run, which are missing and what each earned. For every missing or weak flow it writes the emails in your brand voice with subject lines, timing and the offer, then builds the flows in Klaviyo as drafts.
+
+    <Frame caption="The agent reports which flows run and builds the missing ones as drafts">
+      <img src="/images/how-to/klaviyo-audit.png" alt="Agent panel with a table of five Klaviyo flows, their status and revenue, and four flows built as drafts" />
+    </Frame>
+
+    Ask for changes in the same panel: a different offer, a longer delay, one email fewer. Abandoned cart and browse flows have their own guide: [How to recover abandoned carts with Ryze](/how-to/recover-abandoned-carts).
+
+    <RunInRyze label="Or ask in your own words" prompt="List every flow in my Klaviyo account with its status, number of emails and revenue in the last 30 days. Tell me which flows a Shopify store should have that I'm missing, write them in my brand voice and build them as drafts." />
+  </Step>
+  <Step title="Add a win-back flow from your order data">
+    Back on the Online store templates, pick the **Website** chip and run **Win back customers who stopped buying**. Ryze uses Shopify orders to find your usual reorder time, sizes the group of one-time buyers who went quiet, shows what they bought and writes a three-email sequence with an offer that fits their first purchase. The segment and the flow are both built in Klaviyo as drafts.
+
+    <Frame caption="Win back customers who stopped buying: a segment and a three-email flow, both drafts">
+      <img src="/images/how-to/klaviyo-winback.png" alt="Agent panel with the reorder time, the size of the quiet segment and a three-email win-back draft" />
+    </Frame>
+  </Step>
+  <Step title="Test, then switch the flows on">
+    Open each draft in Klaviyo and send yourself a test from the email's preview — check links, product images and the discount code. When a flow looks right, tell the agent which ones to switch on, or switch them on in Klaviyo yourself.
+
+    <RunInRyze label="Prompt" prompt="Switch on my after-purchase and win-back flows in Klaviyo. Keep every other draft as it is and tell me what's live now." />
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+The templates build drafts and wait for you. In chat, the approvals button in the message box decides what the agent may change on its own: **Skip** lets it act, **Writes** asks before every change. To confirm each flow before it's created or switched on, choose **Approve write & delete** — the agent then stops with **Agent wants to run** and the **Review**, **Deny all** and **Approve all** buttons. See [Tool approvals](/agent/chat#tool-approvals).
+
+<Frame caption="With Writes on, switching flows live waits for your approval">
+  <img src="/images/how-to/klaviyo-approve.png" alt="Agent panel asking to approve switching two Klaviyo flows from draft to live" />
+</Frame>
+
+Klaviyo serves its performance reports through requests Ryze counts as changes, so with **Approve write & delete** on you're also asked to approve report requests.
+
+For regular work, use the main button on a card to make it repeat. **Plan this month's email campaigns** repeats **Every month** by default: four campaigns with subject lines, offers and the segment each goes to, built from what sold, with the first email written in full. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack. To watch the flows themselves, ask:
+
+<RunInRyze label="Prompt" prompt="Create an automation that runs every Monday: compare each live Klaviyo flow's recipients, click rate, orders and revenue for the last 7 days with the week before and tell me if any flow dropped or stopped sending." />
+
+## What you get
+
+- A list of your flows with status and revenue, and the ones a store like yours is missing
+- Welcome, after-purchase, win-back and other missing flows written for your store and built in Klaviyo as drafts
+- A win-back segment built from your real reorder time
+- Flows go live only when you say so, plus a weekly check that flags a flow that stopped earning
+
+## If it didn't work
+
+- **The agent says it can't create flows.** The Klaviyo key is read-only or a custom key without write access. Create a **Full Access** key and reconnect Klaviyo.
+- **A flow is live but sends nothing.** Klaviyo triggers flows from events your store sends to it. Check that your store is connected to Klaviyo inside Klaviyo and that the trigger event, such as a placed order, appears in Klaviyo's activity.
+- **The win-back group is empty or tiny.** Ryze needs Shopify order history to find one-time buyers. Connect [Shopify](/integrations/shopify), or tell the agent the number of days you count as quiet.
+- **You use Mailchimp or Omnisend.** Connect [Mailchimp](/integrations/mailchimp) or [Omnisend](/integrations/omnisend) and Ryze reads your automations and writes the emails; building flows as drafts works with Klaviyo.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I automate email marketing for my Shopify store?">
+    Connect your store to Klaviyo, then connect both to Ryze. **Turn on the emails that pay** checks the five flows most stores need and builds the missing ones; **Plan this month's email campaigns** plans your one-off sends every month.
+  </Accordion>
+  <Accordion title="Is this the same as Shopify Flow?">
+    No. Shopify Flow automates tasks inside your store, such as tagging orders. Klaviyo flows send emails and texts when a shopper does something. Ryze builds and checks the Klaviyo flows.
+  </Accordion>
+  <Accordion title="How do I send a test email in Klaviyo?">
+    Open the draft email in the flow in Klaviyo and send a test from its preview. Ryze builds the drafts; testing and the final check happen in Klaviyo before you switch a flow on.
+  </Accordion>
+  <Accordion title="Which Klaviyo flows should I set up first?">
+    Start where shoppers are closest to buying: abandoned cart and welcome. Then after-purchase and win-back, which bring back people you already paid to acquire. Ryze shows what each of your flows earns so you can see where the gaps are.
+  </Accordion>
+  <Accordion title="Will Ryze send emails to my customers without asking?">
+    Not from these templates — they build drafts and wait for you. In chat, set the approvals button to **Approve write & delete** to confirm every change, including switching a flow on.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Recover abandoned carts" icon="cart-shopping" href="/how-to/recover-abandoned-carts">
+    Cart and browse flows plus retargeting for shoppers who left.
+  </Card>
+  <Card title="Increase Shopify sales" icon="store" href="/how-to/increase-shopify-sales">
+    Funnel fixes, product pages, emails and your next sale.
+  </Card>
+</CardGroup>
