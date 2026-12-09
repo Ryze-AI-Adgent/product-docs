@@ -1,20 +1,22 @@
 ---
 title: "Connect Vibe"
-description: "Connect Vibe so Ryze can read your CTV and streaming TV campaigns, creatives and performance reports."
+description: "Connect Vibe so Ryze can work with your CTV and streaming TV campaigns, creatives and performance reports."
 ---
 
 Vibe connects with **OAuth**: you sign in to Vibe and approve access, no keys to copy. Once connected, you can ask the agent how your Vibe CTV campaigns are doing and how they compare with Google, Meta and your other channels, in Ryze or through Claude and ChatGPT.
 
 ## What Ryze can see
 
-Ryze **only reads** your Vibe data. It never creates, changes, pauses or deletes anything in Vibe.
+Ryze asks Vibe for read and write access, so the same connection keeps working as Ryze adds campaign management. **Today the agent only reads your Vibe data**: it does not create, change, pause or delete anything in Vibe.
 
-| Vibe permission | What Ryze reads |
+| Vibe permission | What it covers |
 | --- | --- |
-| Advertisers (read) | Your advertisers, so you can choose which ones Ryze works with |
-| Campaigns (read) | Campaigns and strategies (Vibe's ad groups): status, dates, budgets, targeting |
-| Creatives (read) | Your video and VAST creatives and their approval status |
+| Advertisers (read, write) | Your advertisers, so you can choose which ones Ryze works with |
+| Campaigns (read, write, publish) | Campaigns and strategies (Vibe's ad groups): status, dates, budgets, targeting |
+| Creatives (read, write) | Your video and VAST creatives and their approval status |
+| Audiences (read, write) | Your audiences used in targeting |
 | Reporting (read) | Performance reports: spend, impressions, households, frequency, completed views, conversions and ROAS, by campaign, strategy, creative, channel, show, screen, region or audience segment |
+| Attribution (read) | Conversion and attribution settings behind those numbers |
 
 Ryze also asks for offline access, so the connection keeps working without you signing in again.
 
@@ -28,7 +30,7 @@ Ryze also asks for offline access, so the connection keeps working without you s
     You're sent to Vibe to sign in. Use the Vibe login that has access to the account you want Ryze to work with.
   </Step>
   <Step title="Approve access">
-    Review the read-only permissions listed above and approve them.
+    Review the permissions listed above and approve them.
   </Step>
   <Step title="Choose default advertisers">
     Back in Ryze, the card shows **Connected** with your Vibe login. To tell the agent which advertisers to use first, click **View** on the card and choose **Agent default accounts**.
