@@ -1,0 +1,139 @@
+---
+title: "How to fix disapproved Google ads with Ryze"
+sidebarTitle: "Fix disapproved Google ads"
+description: "Ryze finds disapproved and limited ads, sitelinks and other assets in Google Ads, explains the policy behind each one and makes the fix after you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 5 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Google Ads and ask Ryze what is disapproved. It reads the policy status of every ad and asset, tells you why each one was rejected and fixes what can be fixed — usually a dead landing page or a claim in a headline. Then a daily template catches the next rejection the same day.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Google Ads.
+  </Card>
+  <Card title="2. Find and fix" icon="wrench">
+    Ask once, approve the fixes.
+  </Card>
+  <Card title="3. Watch daily" icon="calendar">
+    Catch the next rejection the same day.
+  </Card>
+</CardGroup>
+
+A disapproved ad doesn't only lose its own clicks. If it was the only ad in its ad group, the whole group stops serving, and Google doesn't always notify you about rejected sitelinks and other assets.
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads) | Policy status of ads and assets, and the edits that fix them | Yes |
+| [Google Analytics](/integrations/google-analytics) or [Shopify](/integrations/shopify) | Confirms the new landing page is live and converts | Recommended |
+
+## Disapproved or limited — what the status means
+
+Ryze reads the same status you see in Google Ads and treats the two kinds differently:
+
+- **Disapproved** — the ad or asset doesn't serve at all. This is the one to fix first.
+- **Eligible (limited)** — the ad is approved but serves less, for example because of a trademark or a restricted category in some countries. It isn't a violation, so Ryze won't pause or remove an ad just for this label.
+
+The most common cause of a disapproval is a broken destination: the product URL changed and the ad still points to a page that returns an error. The fix is to update the URL, not to delete the ad and lose its history.
+
+## Steps
+
+<Steps>
+  <Step title="Connect Google Ads">
+    Open **Integrations** in the sidebar, pick **Advertising** and connect **Google Ads**. If you manage several accounts, pick the default one for this workspace — see [Multiple accounts](/integrations/multiple-accounts).
+  </Step>
+  <Step title="Decide what the agent may change on its own">
+    At the bottom of the message box on **Home**, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. Reads run freely, every edit waits for your approval. See [Tool approvals](/agent/chat#tool-approvals).
+  </Step>
+  <Step title="Ask Ryze what is disapproved and why">
+    In the chat on **Home**, ask for every rejected or limited item. Ryze checks ads, sitelinks, callouts and other assets, and answers with a table: what is down, its status, the policy Google cited and the exact fix. It also tells you when a rejected ad was the only one in its ad group, so you know which groups stopped serving.
+
+    <Frame caption="The agent lists disapproved and limited ads and assets with the policy and the fix">
+      <img src="/images/how-to/disapproved-chat.png" alt="Chat answer with a table of disapproved ads, a sitelink and a limited ad, with the policy and fix for each" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Some of my Google ads were disapproved. Find everything that is rejected or limited, tell me why and fix what you can." />
+  </Step>
+  <Step title="Approve the fixes">
+    Tell the agent which fixes to make. Typical ones: a new final URL for a dead page, headlines rewritten without the claim Google flagged, new sitelink text that matches the page. With **Approve write & delete** on, each edit asks you first.
+
+    Ryze also checks your ad account in the background. When it finds a disapproved ad that matters, the proposal lands on **Home → Needs you** with the **Proposed changes** (before and after), the **Evidence** and the **Expected impact**. Click **Approve** or **Reject**.
+
+    <Frame caption="A Needs you proposal to fix the URL of a disapproved ad">
+      <img src="/images/how-to/disapproved-needs-you.png" alt="Proposal to change the final URL of a disapproved responsive search ad, with evidence and expected impact" />
+    </Frame>
+
+    After an edit, Google reviews the ad again; it serves again once it is approved.
+  </Step>
+  <Step title="Catch the next rejection the same day">
+    Open **Automations** in the sidebar, click **Templates**, pick the **Ads** chip and search for `rejected`. The card **Catch rejected ads the same day** repeats **Every day** — click the main button to set it up, or choose **Run once** from its menu for a single check. Each run lists what was rejected, why and the fix, or says in one line that nothing is down.
+
+    <Frame caption="Templates → Ads: Catch rejected ads the same day">
+      <img src="/images/how-to/disapproved-tpl.png" alt="Templates page, Ads chip, Catch rejected ads the same day card with the Run once and Repeat menu open" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+- **What the agent changes:** final URLs, headlines and descriptions, sitelink and other asset text — only after you approve when the approvals button is on **Writes**.
+- **What it won't do on its own:** remove ads. Removing is permanent in Google Ads, so the agent lists items first and waits for an explicit yes on each one; to stop an ad serving it pauses it instead.
+- **Undo:** changes approved from **Needs you** have **Revert** once applied. See [Inbox and approvals](/agent/approvals).
+- **Autopilot:** the daily template runs as an [automation](/agent/schedules) and sends its result by email or Slack. Fixes it suggests still need your approval.
+
+## What you get
+
+- Every disapproved and limited ad and asset in one table, with the policy and the fix
+- Ad groups that stopped serving back online after Google re-reviews the edits
+- A daily check, so the next rejection costs you hours, not weeks
+
+## If it didn't work
+
+- **The ad is still disapproved after the fix.** Google may not have finished the review. Ask again tomorrow; if it's still rejected, ask the agent to read the policy details again — some policies need a change on the landing page itself, not in the ad.
+- **The agent says the issue needs an appeal.** Some disapprovals, like a trademark or a restricted business category, need proof or an appeal from you in Google Ads. Ryze can tell you what to submit, but the appeal itself is filed by you.
+- **The whole account is suspended, not single ads.** That's an account-level decision by Google. Ryze can read the account status but can't lift a suspension.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Google Ads ad disapproved — how do I fix it?">
+    Find the policy Google cited and change what triggered it: a dead or mismatched landing page, a claim you can't back up, wording in a restricted category. Ask Ryze to list the disapproved ads — it gives the policy and the exact edit for each, and makes the edit after you approve.
+  </Accordion>
+  <Accordion title="What does Eligible (limited) mean and how do I fix it?">
+    The ad is approved but serves less — often because of a trademark, a restricted category or a country rule. It's not a block. Ryze tells you the reason and whether a change would let it serve fully; often the right move is to leave it.
+  </Accordion>
+  <Accordion title="Can I use a competitor's brand name in my Google ads?">
+    You can usually bid on a competitor's brand as a keyword, but using their trademark in ad text can get the ad limited or disapproved. Ryze flags ads limited for trademarks and can rewrite the text without the brand name.
+  </Accordion>
+  <Accordion title="My Meta ad account is restricted — can Ryze appeal it?">
+    No. Account restrictions and appeals are handled by you in Meta. Ryze can read your Meta ads and tell you which ones were rejected, so you can [fix Meta ads that stopped converting](/how-to/fix-meta-ads-not-converting) once the account is back.
+  </Accordion>
+  <Accordion title="Does the daily check cost credits?">
+    Yes, like any agent work — see [Credits](/agent/credits). The background checks that fill **Needs you** don't use your credits.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Set up ad spend and tracking alerts" icon="bell" href="/how-to/ad-spend-and-tracking-alerts">
+    Daily checks for budget pacing and broken tracking.
+  </Card>
+  <Card title="Audit a Google Ads account" icon="magnifying-glass" href="/how-to/audit-google-ads-account">
+    Everything that costs you money, ranked by impact.
+  </Card>
+  <Card title="Write and rewrite ad copy" icon="pen" href="/how-to/write-ad-copy">
+    New headlines when a claim gets rejected.
+  </Card>
+  <Card title="Stop wasting ad spend" icon="broom" href="/how-to/stop-wasting-ad-spend">
+    Cut search terms and placements that never sell.
+  </Card>
+</CardGroup>

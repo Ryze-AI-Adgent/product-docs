@@ -1,0 +1,135 @@
+---
+title: "How to track what ChatGPT says about your brand with Ryze"
+sidebarTitle: "Track your brand in ChatGPT"
+description: "Track the questions buyers ask about your brand, see how often ChatGPT, Claude, Gemini and Perplexity recommend you week by week, read what they say, and measure the visits AI assistants send through Google Analytics."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any SEO plan or the Agentic package · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Add your brand questions as tracked prompts, set **Re-ask automatically** to **Weekly**, and switch the assistant cards on **AI Visibility** to **Recommended**. Every week Ryze asks ChatGPT, Claude, Gemini and Perplexity again, counts how often each one recommends you and keeps every answer, so you can read what they say about you and who they name next to you.
+
+<CardGroup cols={3}>
+  <Card title="1. Track" icon="magnifying-glass">
+    Questions about your brand and category.
+  </Card>
+  <Card title="2. Re-ask" icon="calendar">
+    Every week or month, automatically.
+  </Card>
+  <Card title="3. Measure" icon="chart-line">
+    Mentions and AI visits per assistant.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | What it gives Ryze | Required |
+|---|---|---|
+| [Google Analytics](/integrations/google-analytics), [PostHog](/integrations/posthog) or the [Ryze Pixel](/paid-ads/ryze-pixel) | Visits each AI assistant sends you, and what they earn | For AI traffic |
+| [Google Search Console](/integrations/google-search-console) | Your keywords, used to suggest prompts | Recommended |
+
+Mentions don't need any connection: Ryze asks the assistants itself.
+
+## Steps
+
+<Steps>
+  <Step title="Track the questions buyers ask about you">
+    Open **Agentic** in the sidebar — the page is **AI Visibility**. Type a question into the box that says *Ask ChatGPT, Claude, Gemini and Perplexity about…* and click **Track this prompt**. To add several at once, click **Add** in **Tracked prompts** and enter one per line, or click **Suggest prompts**. You can track up to 50.
+
+    For brand monitoring, mix three kinds of prompts:
+    - **About you:** "is Acme Store a good place to buy running shoes", "Acme Store reviews"
+    - **You versus a competitor:** "Acme Store vs Trailpeak Outfitters"
+    - **Your category:** "where to buy merino running socks online" — this is where you find out whether assistants mention you at all
+
+    Picking prompts and getting named more often is covered in [How to get recommended by ChatGPT](/how-to/get-recommended-by-chatgpt-ai-overviews).
+  </Step>
+  <Step title="Make Ryze ask again every week">
+    Click the settings icon at the top right of **AI Visibility**. In **AI Visibility settings**, set **Re-ask automatically** to **Weekly** or **Monthly**. Prompts are only re-asked on this schedule, so without it you see a single snapshot instead of a trend.
+
+    Under **Assistants**, every assistant has its own switch and model, and **AI Overview** reads the answer Google shows for each prompt. Turn off the ones you don't care about. Changes apply from the next run.
+
+    <Frame caption="AI Visibility settings: the re-ask schedule and the assistants Ryze asks">
+      <img src="/images/how-to/brandchatgpt-settings.png" alt="AI Visibility settings with 14 of 50 prompts, Re-ask automatically set to Weekly, and ChatGPT, Claude, Gemini, Perplexity and AI Overview switched on" />
+    </Frame>
+  </Step>
+  <Step title="Watch how often each assistant recommends you">
+    Back on **AI Visibility**, open the picker next to the period and choose **Recommended**. The headline turns into *N prompt runs, counted per assistant, recommend you*, and each assistant card shows its own count with the change against the previous period and a daily line. A falling card tells you which assistant stopped naming you.
+
+    In **Tracked prompts**, the icons on each row show which assistants named you in the latest answers; filter by **Named** or **Not named** to see where you're missing.
+
+    <Frame caption="Agentic → AI Visibility with Recommended picked: mentions per assistant over the last 28 days">
+      <img src="/images/how-to/brandchatgpt-recommended.png" alt="AI Visibility showing 108 prompt runs that recommend you, cards for ChatGPT 41, Gemini 33, Perplexity 22 and Claude 12, and tracked prompts with the assistants that named the brand" />
+    </Frame>
+  </Step>
+  <Step title="Read what each assistant says about you">
+    Click a prompt. Each assistant's answer opens with **Named #N** — your place in the answer — or **Not named**. Expand an answer to read the full text with your brand and domain highlighted: that's where you see how it describes you, what it praises and what it warns about. **Also named** lists the other brands and which assistants named them; **Your pages in the answers** shows which of your pages each assistant cites.
+
+    <Frame caption="A brand prompt: ChatGPT's full answer, your place in each answer and the brands named next to you">
+      <img src="/images/how-to/brandchatgpt-prompt.png" alt="Prompt page for is acme store a good place to buy running shoes: ChatGPT, Gemini and Perplexity name Acme Store, Claude does not, with Also named and the cited homepage" />
+    </Frame>
+  </Step>
+  <Step title="Get a written summary and the AI traffic report">
+    Open **Automations** in the sidebar, click **Templates** and pick the **Agentic** chip. **What ChatGPT says about us** asks the buyer questions across the tracked assistants and reports where you're named, where competitors are named instead, which sources the answers cite and the three changes most likely to get you in. **AI traffic report** pulls AI referrals by assistant from Google Analytics for the last 90 days, the trend, the top landing pages and how that traffic converts against organic. Click **Every month** on either to make it repeat, or choose **Run once** from its menu.
+
+    <RunInRyze label="Or ask in your own words" prompt="Read my tracked prompts and the latest answers from ChatGPT, Claude, Gemini and Perplexity. Summarise how each assistant describes my brand: what it praises, what it warns about, which competitors it names next to me and which sources it cites. Then compare with last month and tell me what changed." />
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+- **Nothing changes on your site.** Tracking, re-asking and the two templates only read. Changes happen only if you then ask the agent to fix something; to review each one first, set the approvals button in the message box to **Approve write & delete** — see [Tool approvals](/agent/chat#tool-approvals).
+- **The weekly refresh runs on its own.** After each scheduled refresh you get an email digest; turn it off in [Notifications](/workspaces/notifications) under **Keywords and prompts refreshed**.
+- **Monthly summaries.** Templates set to **Every month** run as [automations](/agent/schedules) and send the result by email or Slack.
+
+## What you get
+
+- A weekly count of how often ChatGPT, Claude, Gemini and Perplexity recommend you, per assistant, with the change against the previous period
+- The full text of every answer about your brand, your place in it and the brands named next to you
+- The pages each assistant cites, yours and other sites'
+- AI visits per assistant from Google Analytics, PostHog or the Ryze Pixel, and what they earned once metrics are set up
+
+## If it didn't work
+
+- **Recommended shows zero.** Mentions are counted from scheduled runs. Check that **Re-ask automatically** isn't **Off**, then wait for the next run.
+- **A prompt says Waiting.** It hasn't been asked yet; answers appear after the next run.
+- **No AI visits.** The page asks you to connect Google Analytics, PostHog or the Ryze Pixel. Connect one, then click **Check connection**.
+- **The count jumps around.** Assistants answer differently from run to run. Judge the trend over a month or more, not one week — see [share of voice](/ai-visibility/share-of-voice).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I check whether AI answers about my brand are positive?">
+    Open a brand prompt and read each assistant's answer — your brand is highlighted, so praise and warnings are easy to spot. Ryze doesn't give a sentiment score; for a written summary across all prompts, run **What ChatGPT says about us** or the prompt above.
+  </Accordion>
+  <Accordion title="Can I monitor what ChatGPT, Claude, Gemini and Perplexity say about my brand over time?">
+    Yes. With **Re-ask automatically** on, every tracked prompt is asked again each week or month and the answers are kept. **Recommended** on **AI Visibility** shows the count per assistant for the period you pick, with the change against the period before.
+  </Accordion>
+  <Accordion title="How do I see AI chatbot traffic in GA4?">
+    Connect [Google Analytics](/integrations/google-analytics) and open **AI Visibility**: Ryze groups visits by assistant from the referring site — chatgpt.com, perplexity.ai, claude.ai, gemini.google.com, copilot.microsoft.com and more — and from utm_source values such as chatgpt. To build the same view in GA4 yourself, filter **Session source** with a regex like `chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com`.
+  </Accordion>
+  <Accordion title="How much of my traffic comes from AI search?">
+    Pick **AI visits** in the picker on **AI Visibility** to see the total and each assistant's share for the period. **AI traffic report** adds the 90-day trend, landing pages and conversion rate compared with organic.
+  </Accordion>
+  <Accordion title="Does it track Google AI Overviews?">
+    Yes. With **AI Overview** on in **AI Visibility settings**, Ryze reads the AI Overview Google shows for each tracked prompt. Clicks from AI Overviews arrive as Google search traffic, which you see in [Search Console](/integrations/google-search-console).
+  </Accordion>
+  <Accordion title="Does this cost credits?">
+    Templates and any request to the agent use credits like other agent work. See [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Get recommended by ChatGPT" icon="robot" href="/how-to/get-recommended-by-chatgpt-ai-overviews">
+    Fix what blocks assistants and write pages for the questions you miss.
+  </Card>
+  <Card title="AI Visibility" icon="eye" href="/seo/ai-visibility">
+    Everything on the AI Visibility page.
+  </Card>
+</CardGroup>
