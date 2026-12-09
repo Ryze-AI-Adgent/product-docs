@@ -74,6 +74,7 @@
                 "pages": [
                   "integrations/criteo",
                   "integrations/stackadapt",
+                  "integrations/vibe",
                   "integrations/openai",
                   "integrations/thrads"
                 ]

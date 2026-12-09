@@ -1,0 +1,65 @@
+---
+title: "Connect Vibe"
+description: "Connect Vibe so Ryze can read your CTV and streaming TV campaigns, creatives and performance reports."
+---
+
+Vibe connects with **OAuth**: you sign in to Vibe and approve access, no keys to copy. Once connected, you can ask the agent how your Vibe CTV campaigns are doing and how they compare with Google, Meta and your other channels, in Ryze or through Claude and ChatGPT.
+
+## What Ryze can see
+
+Ryze **only reads** your Vibe data. It never creates, changes, pauses or deletes anything in Vibe.
+
+| Vibe permission | What Ryze reads |
+| --- | --- |
+| Advertisers (read) | Your advertisers, so you can choose which ones Ryze works with |
+| Campaigns (read) | Campaigns and strategies (Vibe's ad groups): status, dates, budgets, targeting |
+| Creatives (read) | Your video and VAST creatives and their approval status |
+| Reporting (read) | Performance reports: spend, impressions, households, frequency, completed views, conversions and ROAS, by campaign, strategy, creative, channel, show, screen, region or audience segment |
+
+Ryze also asks for offline access, so the connection keeps working without you signing in again.
+
+## Connect in Ryze
+
+<Steps>
+  <Step title="Open Integrations">
+    Go to **Workspace Settings → Integrations** and find the **Vibe** card (use the **Advertising** filter or the search box).
+  </Step>
+  <Step title="Click Connect">
+    You're sent to Vibe to sign in. Use the Vibe login that has access to the account you want Ryze to work with.
+  </Step>
+  <Step title="Approve access">
+    Review the read-only permissions listed above and approve them.
+  </Step>
+  <Step title="Choose default advertisers">
+    Back in Ryze, the card shows **Connected** with your Vibe login. To tell the agent which advertisers to use first, click **View** on the card and choose **Agent default accounts**.
+  </Step>
+  <Step title="Ask about your campaigns">
+    Open a chat and ask, for example: "How did our Vibe campaigns do last week compared with Meta?" or "Which streaming channels are spending on Vibe without driving purchases?"
+  </Step>
+</Steps>
+
+## Good to know
+
+- **Reports take a moment.** Vibe builds each report on request, which can take a few minutes. The agent waits for it and checks back when it needs longer.
+- **Recent data is still settling.** Vibe treats a day's numbers as final 12 to 24 hours after the day ends, so today and yesterday can still change.
+- **ROAS is shown the way Vibe reports it.** Vibe reports ROAS as a percentage (350% means $3.50 back for every $1 spent).
+
+## Connect more than one account
+
+Each connection is one Vibe login. To add another Vibe account, click **Connect** again and sign in with that account's login. See [Connect multiple accounts](/integrations/multiple-accounts).
+
+## Disconnect
+
+Click **Disconnect** on the Vibe card in **Workspace Settings → Integrations**. You can also remove Ryze's access from the Vibe side at any time.
+
+## Troubleshooting
+
+- **Card shows "Reconnect needed"**: Vibe expired or revoked the access, for example after a password change or after the connection went unused for 90 days. Click **Reconnect** and sign in again.
+- **An advertiser you expect isn't listed**: the Vibe login you used doesn't have access to it. Sign in with a login that does, or ask your Vibe account owner to grant access, then reconnect.
+- **A report says it failed**: ask again with a shorter date range or fewer breakdowns. Each Vibe report covers at most 45 days.
+
+<Tip>
+After connecting, start a **new chat** in Claude or ChatGPT so it picks up the new tools.
+</Tip>
+
+Still stuck? Email [support@get-ryze.ai](mailto:support@get-ryze.ai).
