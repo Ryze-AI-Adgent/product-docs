@@ -1,6 +1,6 @@
 ---
 title: "Credits & Usage"
-description: "How Ryze charges credits for chat and agent runs, what happens when they run out, and where to track what you spend."
+description: "How Ryze charges credits for chat, agent runs and MCP calls from Claude or ChatGPT, what happens when they run out, and where to track what you spend."
 ---
 
 <video
@@ -54,9 +54,23 @@ Work the agent does on its own — [automations](/agent/schedules), applying [Ap
 
 ## Through Claude or ChatGPT
 
-When you use Ryze through the [Claude](/claude/connect) or ChatGPT connector, the thinking happens in your assistant, on your Claude or ChatGPT plan. Ryze charges **no AI steps** there. Pulling data and making changes in your ad accounts through the connector is free; only the competitor ad search (Ad Library) uses credits.
+When you use Ryze through the [Claude](/claude/connect), [ChatGPT](/chatgpt/connect) or another assistant's connector, the thinking happens in your assistant, on your Claude or ChatGPT plan, so Ryze charges **no AI steps** there. That makes the connector cheaper than chat in Ryze, but not free: every time your assistant uses a Ryze tool — pulls data, changes a campaign, publishes content — that's one **MCP call**.
 
-Ad creatives, UGC videos, SEO data lookups and web search run inside the Ryze app, not through the connector.
+Your plan includes a number of MCP calls each month:
+
+| Plan | MCP calls included per month |
+| --- | --- |
+| **Paid Ads**, **SEO Starter** | 5,000 |
+| **Agency**, **Traffic Printer**, **Shopify CRO** | 20,000 |
+
+- Calls within the allowance cost nothing. Each call above it costs **0.2 credits** from your organization's balance — for example, 1,000 calls over the allowance cost 200 credits.
+- The allowance is shared by all workspaces in your organization and starts again every month on your billing day. Annual plans get the same number each month. With more than one plan, the largest allowance applies.
+- Listing your workspaces and connections, connection links and calls that fail don't count.
+- **SEO data lookups** and **competitor ad search** (Ad Library) keep their fixed cost from the table above (0.5 credits each) and don't use the allowance.
+- When the allowance is used up and your balance is at zero, your assistant answers **Out of credits** with links to buy a credit pack.
+- See how many of this month's calls you've used on **Organization Settings → Usage**, under **MCP calls included**.
+
+Automations and agent tasks you set up from your assistant run inside Ryze and are billed like any other [agent run](#agent-runs). Ad creatives, generated photos, UGC videos and web search aren't available through the connector — they run inside the Ryze app.
 
 ## See the cost of any reply
 
@@ -66,7 +80,7 @@ Hover the coin icon under any AI message to see exactly what it cost.
 
 These don't use credits:
 
-- **Tool calls** — pulling data, editing campaigns, publishing content: free. You pay for the AI steps around them, plus the fixed-cost tools above.
+- **Tool calls in Ryze** — pulling data, editing campaigns, publishing content from the Ryze chat or an agent run: free. You pay for the AI steps around them, plus the fixed-cost tools above. Through Claude or ChatGPT, tool calls count toward your plan's MCP calls — see [Through Claude or ChatGPT](#through-claude-or-chatgpt).
 - **Approvals research** — the background scanning that files proposals is on us.
 - **Managed Campaigns** — the agents that set up and manage a [Managed Campaign](/paid-ads/managed-campaigns) don't use credits.
 - **Chat on your own Anthropic key** — if you connect your own [Anthropic key](/integrations/anthropic), AI steps in chat cost nothing — only the fixed-cost tools do. Agent tasks and other work the agent does on its own always run on Ryze credits.
@@ -81,7 +95,7 @@ Click it to see:
 - **Plan credits** and a reset date — how many of this period's plan credits are left and when they reset
 - **Buy credits** — buy a credit pack (in a workspace with a cap, only the organization owner sees this button)
 - **This workspace: N of M this month** — the workspace's credit cap and how much of it is used, if a cap is set
-- **Connect to Claude** — run the AI on your Claude subscription instead of Ryze credits (see [Through Claude or ChatGPT](#through-claude-or-chatgpt))
+- **Connect to Claude** — run the AI on your Claude subscription instead of paying Ryze credits for AI steps; your plan includes a monthly number of MCP calls, and calls above it cost 0.2 credits each (see [Through Claude or ChatGPT](#through-claude-or-chatgpt))
 
 <Frame>
   <img src="/images/credits-popover.png" alt="The credits counter in the top bar opened: credits remaining, next top-up, Buy credits and Connect to Claude" />

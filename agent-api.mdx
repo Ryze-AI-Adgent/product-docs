@@ -104,7 +104,7 @@ A tool that ran but refused answers HTTP 200 with a `status`:
 |---|---|
 | `invalid_arguments` | Wrong or missing arguments, or a request that can't be done as asked (for example the platform is already connected). `message` says why. Tool arguments go inside `args`, never next to it. |
 | `subscription_required` | No active plan, or its payment failed. `message` holds the link to fix it. |
-| `out_of_credits` | The plan's credits are used up. |
+| `out_of_credits` | The organization's credits are used up. Above the plan's monthly MCP calls each call costs 0.2 credits, so this also stops calls once the allowance is spent and the balance is at zero. `message` holds links to buy credits. See [Credits](/agent/credits#through-claude-or-chatgpt). |
 | `not_allowed` | The platform refused the action. |
 | `not_found` | The object, the tool or the provider does not exist. |
 | `not_connected` | The platform is not connected. Use a connection link. |
