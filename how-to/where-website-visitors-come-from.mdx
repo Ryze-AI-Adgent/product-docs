@@ -1,0 +1,134 @@
+---
+title: "How to see where your website visitors come from with Ryze"
+sidebarTitle: "Where visitors come from"
+description: "Connect Google Analytics and Ryze shows your website traffic by source — search, ads, AI assistants, email, UTM campaigns and referral sites — and which sources bring buyers, not just visits."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan · about 5 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Google Analytics 4 and open **Website** in the sidebar: it splits your visits into **Search**, **AI assistants**, **Ads** and **Other**. For the full breakdown by source / medium, UTM campaign and referral site — with purchases and revenue next to each — run the **Where my visitors come from** template or ask the agent in plain words.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Google Analytics 4.
+  </Card>
+  <Card title="2. Look" icon="globe">
+    **Website** page, visits by source.
+  </Card>
+  <Card title="3. Dig in" icon="magnifying-glass-chart">
+    Sources, UTMs and referrers ranked by sales.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | What it adds | Required |
+|---|---|---|
+| [Google Analytics](/integrations/google-analytics) | Visits by channel, source / medium, campaign and landing page, with purchases and revenue | Yes |
+| [Ryze Pixel](/paid-ads/ryze-pixel) | First-party visits, referrers and UTMs if you don't use GA4 | Instead of GA4 |
+| [Slack](/integrations/slack) | A weekly source report in a channel instead of email | Optional |
+
+## Steps
+
+<Steps>
+  <Step title="Connect Google Analytics 4">
+    Open **Integrations** in the sidebar, find **Google Analytics 4** under **Analytics** and click **Connect**. Back in Ryze, pick the **Property** for this workspace and click **Save**. Ryze reads GA4 only — it never changes your property.
+  </Step>
+  <Step title="See your traffic at a glance on Website">
+    Click **Website** under **Channels** in the sidebar. The headline shows how many visits your site got, and the cards split them into **Search** (organic Google), **AI assistants** (ChatGPT, Perplexity, Gemini, Copilot and others), **Ads** (paid search and paid social) and **Other** — each with its change **vs the previous period**. Pick the dates with the period button; **Show in the headline** switches between **Visits**, **Revenue** and **Orders** when GA4 records purchases.
+
+    <Frame caption="Website: visits by source with the change against the previous period">
+      <img src="/images/how-to/visitors-website.png" alt="Website page: 18,420 visits to your site, cards for Search, AI assistants, Ads and Other with changes and trend lines" />
+    </Frame>
+
+    Visits from GA4 show up about two days later; with the Ryze Pixel, the same day. See [Channel pages](/analytics/channel-pages#website).
+  </Step>
+  <Step title="Rank every source by visits and sales">
+    Open **Automations** in the sidebar, click **Templates**, pick the **Website** chip and type `visitors`. On **Where my visitors come from**, click the arrow on the button and choose **Run once**. The agent ranks your traffic sources for the last 30 days by visits, engaged visits and conversions, and shows which sources bring buyers and which bring only visits.
+
+    <Frame caption="Templates → Website: Run once is in the menu of the main button">
+      <img src="/images/how-to/visitors-tpl.png" alt="Templates page, Website chip, Where my visitors come from with the Run once menu open" />
+    </Frame>
+
+    The answer opens in the agent panel: each source / medium with visits, purchases and revenue, and what stands out — for example a source that brings plenty of visits but almost no sales.
+
+    <Frame caption="The agent ranks sources by visits, purchases and revenue">
+      <img src="/images/how-to/visitors-sources.png" alt="Agent panel with a table of source / medium, visits, purchases and revenue, and notes on email, paid social and chatgpt.com" />
+    </Frame>
+  </Step>
+  <Step title="Break it down by UTM campaign and referral site">
+    Type a follow-up in the panel, or use the box under the cards on **Website** (*Ask for a fix, a test or anything about your site*). The agent can split GA4 traffic by any source dimension: source / medium, campaign name, utm_content, landing page, country or device — and list the referral sites that sent visitors.
+
+    <Frame caption="Visits and sales by source / medium and UTM campaign, with AI referrals counted">
+      <img src="/images/how-to/visitors-utm.png" alt="Agent panel: table of source / medium and campaign for Google Business Profile, TikTok, Klaviyo, chatgpt.com and copilot.microsoft.com" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Which UTM campaigns and referral sites sent visitors last month? Show my Google Business Profile and TikTok links separately, and count visits from Copilot and other AI assistants." />
+  </Step>
+  <Step title="Get it every week">
+    Back on **Templates → Website**, click **Every week** on **Where my visitors come from** — or on **Weekly site and funnel report**, which adds the top landing pages and where visitors drop off. Ryze sets each one up as an [automation](/agent/schedules) and sends the result by email or Slack; the card then shows **Active** and **Manage**.
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+Everything in this workflow only reads data: the agent queries GA4 and changes nothing in your property, so there's nothing to approve. If you then ask it to act on what it found — pause an ad set that brings empty visits, or write tagged links — the approvals button in the message box decides whether it asks first. See [Tool approvals](/agent/chat#tool-approvals).
+
+To keep it on autopilot, leave the weekly automation running. To change the day or recipients, open it in **Automations**.
+
+## What you get
+
+- Every source of traffic in one table, with visits, purchases and revenue next to each — not just sessions
+- A plain-words verdict: which sources bring buyers, which bring only visits, and what to check next
+- UTM campaigns, utm_content and referral sites broken out, including ChatGPT, Copilot and other AI assistants
+- The same breakdown in your inbox or Slack every week
+
+## If it didn't work
+
+- **Website shows "See what your site brings you".** No visit source is connected yet. Connect Google Analytics 4 and pick a property, or install the [Ryze Pixel](/paid-ads/ryze-pixel).
+- **Revenue and orders are zero.** GA4 isn't recording purchases — ecommerce tracking or the purchase event isn't set up. Run [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+- **A campaign shows up as (direct) / (none) or under the wrong source.** The link has no UTM tags or they're spelled differently from link to link. Ask the agent to write a UTM naming scheme and tagged links for each channel.
+- **Lots of visits that leave at once.** Run **Find junk traffic** from **Templates → Website**: it flags sources with signs of bots or spam and how much they skew your numbers.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I track Google Business Profile website clicks in GA4?">
+    Add UTM tags to the website link on your listing, for example `?utm_source=google&utm_medium=organic&utm_campaign=gbp_listing`. Without them those visits look like ordinary organic search. Once the tagged link is live, ask Ryze for visits and sales by campaign and the listing shows up as its own row.
+  </Accordion>
+  <Accordion title="How do I see traffic from ChatGPT, Copilot and other AI assistants?">
+    The **AI assistants** card on **Website** counts them already. Ryze recognizes referrals from ChatGPT, Perplexity, Claude, Gemini, Copilot and other assistants by their referrer and UTM source. For the trend by assistant and the pages they send people to, see [How to track what ChatGPT says about your brand with Ryze](/how-to/track-brand-in-chatgpt).
+  </Accordion>
+  <Accordion title="How do I track TikTok traffic to my website?">
+    Tag every TikTok link with UTMs — the bio link and each ad — and use utm_content to tell posts or videos apart. Then ask the agent for visits and purchases by source, campaign and content. Untagged bio links usually land in referral or direct.
+  </Accordion>
+  <Accordion title="Can Ryze create a custom channel group in GA4?">
+    No. Ryze connects to GA4 read-only: it can read the channel groups you already have and report by them, but not create or edit them. Create the group yourself in GA4 under **Admin → Data display → Channel groups**, then ask Ryze to report by it.
+  </Accordion>
+  <Accordion title="Can I see sources without Google Analytics?">
+    Yes, with the [Ryze Pixel](/paid-ads/ryze-pixel). Open **Analytics → Web Analytics**: the **Sources** card has tabs for **Channel**, **Referrer**, **UTM source**, **UTM medium** and **UTM campaign**. Revenue and orders need your analytics. See [Analytics dashboards](/analytics/performance).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Get a weekly marketing report" icon="chart-line" href="/how-to/weekly-marketing-report">
+    Traffic, spend, revenue and ROAS in your inbox every week.
+  </Card>
+  <Card title="Increase website conversion rate" icon="arrow-trend-up" href="/how-to/increase-website-conversion-rate">
+    Turn the visits you have into more sales and leads.
+  </Card>
+  <Card title="Find why organic traffic dropped" icon="magnifying-glass" href="/how-to/why-organic-traffic-dropped">
+    Pages, queries and causes behind a drop.
+  </Card>
+  <Card title="Channel pages" icon="globe" href="/analytics/channel-pages">
+    Website, Ads, SEO, Local and Social pages explained.
+  </Card>
+</CardGroup>

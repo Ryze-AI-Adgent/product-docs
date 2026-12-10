@@ -1,0 +1,138 @@
+---
+title: "How to follow up every lead automatically with Ryze"
+sidebarTitle: "Follow up every lead automatically"
+description: "Connect your form, booking tool and Instantly, let Ryze write a follow-up sequence for new and quiet leads, load it after your approval and add new leads every weekday with an automation."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan · about 15 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect the tools where leads land (Typeform, Calendly, your CRM) and the tool that sends the emails (Instantly). Run **Follow up every lead until they book** from **Automations → Templates → Services**, approve the sequence, then set up a weekday automation that adds every new lead to it and tells you who replied. Most leads that go cold were never followed up a second time.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Forms, bookings and Instantly.
+  </Card>
+  <Card title="2. Write and approve" icon="pen-to-square">
+    A sequence for new and quiet leads.
+  </Card>
+  <Card title="3. Automate" icon="clock">
+    New leads added every weekday.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Instantly](/integrations/instantly) | Sends the sequence: campaigns, leads, replies. Use an `all:all` key so the agent can create campaigns and add leads | Yes |
+| Typeform | New form responses — your leads | If your leads come from Typeform |
+| Calendly | Who already booked a call, so they get no more follow-ups | Recommended |
+| [HubSpot](/integrations/hubspot), [Zoho CRM](/integrations/zoho-crm) or Pipedrive | Leads from your CRM and their status | If your leads live in a CRM |
+| [Slack](/integrations/slack) | Where the daily list of new leads and replies goes | Optional — email works too |
+
+## Steps
+
+<Steps>
+  <Step title="Connect where leads land and Instantly">
+    Open **Integrations** in the sidebar. **Typeform** and **Calendly** are under **CRM** and connect with a token: a **Personal token** from Typeform (at least `forms:read`, `workspaces:read` and `responses:read`) and a **Personal access token** from Calendly. **Instantly** is under **Messaging**: paste a v2 key into **API key (v2)**. **HubSpot** is under **Commerce & CMS**. Pick **Connected** to check that everything shows **Connected**.
+
+    <Frame caption="Integrations → Connected: HubSpot, Calendly, Typeform, Instantly and Slack">
+      <img src="/images/how-to/followup-integrations.png" alt="Integrations page filtered to Connected with HubSpot, Calendly, Typeform, Instantly and Slack" />
+    </Frame>
+  </Step>
+  <Step title="Write the sequence">
+    Open **Automations → Templates**. In the banner at the top, find **A full calendar of booked calls** and click **Explore 18 tasks**. Under **What matters most**, on **Follow up every lead until they book**, click the arrow on **Run** and choose **Run once**.
+
+    <Frame caption="Automations → Templates → Services → What matters most">
+      <img src="/images/how-to/followup-services.png" alt="Services collection with the Run menu open on Follow up every lead until they book" />
+    </Frame>
+
+    The agent panel opens on the right. Ryze writes two sequences: one for every new lead and one for leads that went quiet — timing, subject lines and short messages in your voice, each with a reason to reply or book. It takes your booking link from your site, and the usual reasons people don't book from your reviews and quiet leads. It asks for the link only if your site has none. It's a draft: nothing is sent.
+
+    <Frame caption="Example draft: new and quiet sequences with timing and subject lines">
+      <img src="/images/how-to/followup-sequence.png" alt="AI Marketer panel with a table of follow-up steps for new and quiet leads and a question about creating them in Instantly" />
+    </Frame>
+
+    Ask for changes in the same chat — a shorter first email, a different offer, one step fewer.
+  </Step>
+  <Step title="Load it into Instantly">
+    When the draft reads right, tell the agent to create it in Instantly and which leads to add. Switch the approvals button in the message box to **Approve write & delete** first: the agent then shows every change — new campaigns, the leads it adds — and waits for **Approve all** or **Deny all**.
+
+    <Frame caption="Approve write & delete: the agent waits before creating campaigns and adding leads">
+      <img src="/images/how-to/followup-approve.png" alt="AI Marketer panel listing two Instantly campaigns and 23 leads to add, with Agent wants to run 4 tools and Approve all" />
+    </Frame>
+
+    Campaigns are created paused. Check the sending account and the emails in Instantly, then activate them there or ask the agent to.
+
+    <RunInRyze label="Or ask in your own words" prompt="Create my follow-up sequence in Instantly as a paused campaign and add the leads from my lead form of the last 14 days who haven't booked in Calendly. Show me the list before you add them." />
+  </Step>
+  <Step title="Add new leads every weekday">
+    Ask the agent to set up an automation that does the daily work: read new form responses, leave out anyone who already booked, add the rest to the sequence and send you the list. Ryze creates it as an [automation](/agent/schedules), names the time and when it first runs, and sends each result by email or Slack.
+
+    <Frame caption="An automation that adds new leads every weekday and posts the list in Slack">
+      <img src="/images/how-to/followup-daily.png" alt="AI Marketer panel confirming the automation New lead follow-up, every weekday at 8:00, with what it reads, changes and sends" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Set up a repeating automation named New lead follow-up that runs every weekday at 8:00. Each run: take new Typeform responses since the last run, skip anyone who already booked in Calendly, add the rest to my new-leads campaign in Instantly, and add leads with no reply after 14 days to my quiet-leads campaign. Send me who was added and who replied in Slack." />
+
+    To change the time or pause it, open **Automations** in the sidebar.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+Reading Typeform, Calendly, your CRM and Instantly changes nothing. Creating campaigns, adding leads and activating a campaign are changes: with **Approve write & delete** on, the agent asks before each one; with **Skip** it acts on its own. See [Tool approvals](/agent/chat#tool-approvals).
+
+An automation runs with nobody there to click Approve, so it does exactly what its task says — that's why you approve the sequence in chat first and keep the daily task to adding leads and reporting. A change that needs your sign-off lands as a card in **Home → Needs you** — see [Inbox and approvals](/agent/approvals).
+
+## What you get
+
+- A follow-up sequence for new leads and one for quiet leads, written in your voice with your booking link
+- Both sequences in Instantly, with the leads you approved
+- Every weekday: new leads added, people who booked left out, a list of who was added and who replied
+- No lead that waits days for a second message because someone forgot
+
+## If it didn't work
+
+- **Instantly rejects the campaign.** The key is `all:read`. Create a v2 key with `all:all`, disconnect Instantly in **View** and connect again.
+- **The newest form responses are missing.** Typeform can take about 30 minutes to return a fresh response. The next run picks it up.
+- **Typeform returns nothing.** The token lacks `responses:read`. Generate a new token with that scope and reconnect.
+- **People who booked still get emails.** Calendly isn't connected, or they booked with a different email address than the one on the form. Tell the agent to match by name and company as well.
+- **The run summary says nothing was added.** Check the automation's task names the right form and campaign — open it in **Automations** and edit the text.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I nurture B2B leads?">
+    Give each lead a reason to reply at every step: a confirmation with a short call offer, proof from similar companies, then a one-line ask. Keep a separate, slower sequence for leads that went quiet, and stop all emails once someone replies or books. **Follow up every lead until they book** builds both from your site, reviews and quiet leads. To sharpen who you target in the first place, run **Define who I should sell to** from the same collection.
+  </Accordion>
+  <Accordion title="Can Ryze text leads, not only email them?">
+    For a local business, **Automations → Templates → Local business → Website → Follow up every lead in minutes** writes the instant text and email for every new form and missed call, plus a next-morning message. Ryze writes the messages; it asks which tool sends them once the drafts are ready. In this workflow, emails go out through Instantly.
+  </Accordion>
+  <Accordion title="My leads land in HubSpot, not in a form tool. Does this still work?">
+    Yes. With [HubSpot](/integrations/hubspot) connected, the agent can search contacts created since the last run, add them to the sequence and update a contact property such as lead status. The same works with [Zoho CRM](/integrations/zoho-crm) or Pipedrive. Name the CRM in the automation's task.
+  </Accordion>
+  <Accordion title="Will Ryze reply to leads for me?">
+    Only when you ask. With an `all:all` key the agent can reply to an email thread in Instantly. By default the daily automation lists replies for you to handle — a person answering a warm lead usually closes better.
+  </Accordion>
+  <Accordion title="Do these tasks use credits?">
+    Yes, like any agent work, including every automation run — see [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Get more leads" icon="phone" href="/how-to/get-more-leads">
+    Lead campaigns and a weekly leads report.
+  </Card>
+  <Card title="Track cost per booked call" icon="calendar-check" href="/how-to/track-cost-per-booked-call">
+    Which sources fill the calendar, and for how much.
+  </Card>
+</CardGroup>

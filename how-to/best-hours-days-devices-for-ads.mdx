@@ -1,0 +1,143 @@
+---
+title: "How to find the best hours, days and devices for your ads with Ryze"
+sidebarTitle: "Find the best hours, days and devices"
+description: "See when and on which devices your Google and Meta ads bring customers and when they only spend, then set an ad schedule and device bids to match — with two ready-made templates in Ryze."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Google Ads, then run **Best hours and days for my ads** and **Phone versus computer** from Templates. Ryze breaks your last 60 days down by hour and day of the week, and your last 30 days by device, then proposes an ad schedule and a bid change for each device. For Meta, ask the agent for results by day of the week, device and placement.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Google Ads, Meta Ads and analytics.
+  </Card>
+  <Card title="2. Break down" icon="clock">
+    Results by hour, day and device.
+  </Card>
+  <Card title="3. Schedule" icon="calendar-check">
+    Bids and hours that match.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads) | Spend and conversions by hour, day of the week and device, plus each campaign's current ad schedule | Yes, for the templates |
+| [Meta Ads](/integrations/meta-ads) | Spend and purchases day by day, by device and by placement | Yes, if you run Meta |
+| [Google Analytics](/integrations/google-analytics) | Whether visitors on phones or computers drop off on your site | Recommended |
+| [Other ad platforms](/integrations/ad-platforms) | TikTok, Microsoft and other accounts, read day by day | Optional |
+
+Your results by hour only mean something if conversions are tracked. If you're not sure, run [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking) first.
+
+## Steps
+
+<Steps>
+  <Step title="Connect your ad accounts">
+    Open **Integrations** in the sidebar and connect Google Ads and Meta Ads, then Google Analytics. If one platform has several accounts, a template uses the one with the most activity in the last 30 days and names it in the answer; before it changes anything it asks which account to use. See [Multiple accounts](/integrations/multiple-accounts).
+  </Step>
+  <Step title="Find your best hours and days on Google Ads">
+    Open **Automations** in the sidebar and click **Templates**. Pick the **Ads** chip and type `hour` in the search. On **Best hours and days for my ads**, click the arrow on **Run** and choose **Run once**.
+
+    <Frame caption="Templates → Ads: Run once is in the menu of the main button">
+      <img src="/images/how-to/hours-tpl-hours.png" alt="Templates page, Ads chip, search 'hour', Best hours and days for my ads card with the Run menu open: Run once, Repeat every day, week or month" />
+    </Frame>
+
+    The AI Marketer panel opens on the right. Ryze reads the last 60 days by hour and by day of the week, checks whether your campaigns already have an ad schedule, and proposes one: the hours to pause, the hours and days to bid up or down, and what the change saves. Times are in your Google Ads account's time zone.
+
+    <Frame caption="Example result: days and hours ranked by cost per conversion, with a proposed schedule">
+      <img src="/images/how-to/hours-panel-hours.png" alt="AI Marketer panel with a table of weekdays and a table of hours, spend, conversions, cost each and the bid change, plus the proposed ad schedule" />
+    </Frame>
+
+    If a day or hour shows no spend at all, check the answer for an existing schedule first — the campaign may simply not run then.
+  </Step>
+  <Step title="Compare phones, computers and tablets">
+    Clear the search, type `device` and run **Phone versus computer** the same way. Ryze compares the last 30 days on each device — cost per result, conversion rate and return — and proposes a bid change per device. With Google Analytics connected, it also says whether your site loses people on one of them.
+
+    <Frame caption="Example result: Google Ads by device, with where the site loses phone visitors">
+      <img src="/images/how-to/hours-panel-device.png" alt="AI Marketer panel with a table of phones, computers and tablets, spend, conversion rate, cost each, ROAS and the bid change for each" />
+    </Frame>
+
+    When phones cost far more per sale, the cause is often the mobile site, not the ad. See [How to increase your website conversion rate with Ryze](/how-to/increase-website-conversion-rate).
+  </Step>
+  <Step title="Check days, devices and placements on Meta">
+    Meta results come day by day and by device and placement, so you can see which days of the week and which placements bring purchases. Ask the agent:
+
+    <RunInRyze label="Or ask in your own words" prompt="Show my Meta Ads results for the last 60 days by day of the week, and by device and placement. Where do I get purchases at the lowest cost, and where am I spending without sales?" />
+
+    <Frame caption="Example result: Meta by day of the week and by placement and device">
+      <img src="/images/how-to/hours-panel-meta.png" alt="AI Marketer panel with Meta spend, purchases and cost each by day of the week, and by placement and device" />
+    </Frame>
+
+    The same works for TikTok Ads and other connected platforms: ask for results by day for the last 60 days.
+  </Step>
+  <Step title="Apply the schedule and device bids">
+    Reply in the panel to accept — for example, "pause 1–6 am and lower Saturday bids, leave devices for now". The agent sets the ad schedule and bid changes on the campaigns it named.
+
+    On campaigns with automated bidding, such as Maximize conversions, Target ROAS or Performance Max, Google sets bids itself and mostly ignores hour and device bid changes. There Ryze proposes pausing the hours or excluding the device instead, and leaves the rest to Google.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+Reading your accounts never changes them. Both templates only propose a schedule and bids. When you accept, what happens depends on the approvals button in the message box: **Skip** lets the agent act on its own, **Approve write & delete** asks before every change — see [Tool approvals](/agent/chat#tool-approvals).
+
+Ryze's background checks on your ad accounts also look for hours, days and devices that only spend. Those land as proposals in **Home → Needs you**, where you approve or reject each one — see [Inbox and approvals](/agent/approvals).
+
+To keep the schedule honest as the season changes, open the menu on **Run** and choose **Every month** under **Repeat**. Ryze sets it up as an [automation](/agent/schedules), the card shows **Active** and **Manage**, and you can get the result by email or Slack.
+
+## What you get
+
+- Days of the week and hours ranked by cost per conversion, with the hours that only spend
+- A proposed Google Ads schedule with bid changes, and what it saves
+- Phones, computers and tablets side by side, with a bid change for each and where your site loses people
+- Meta purchases by day, device and placement, so budget goes where it sells
+- A monthly check that catches a new slow hour or device early
+
+## If it didn't work
+
+- **No conversions in any hour.** Conversions are not reaching Google Ads. Run **Check that tracking works** from **Just getting started** on Templates, and consider the [Ryze Pixel](/paid-ads/ryze-pixel).
+- **Too few conversions to see a pattern.** With only a handful a week, single hours are noise. Ask for days of the week only, or for a longer window such as the last 90 days.
+- **The bid changes had no effect.** The campaign uses automated bidding. Ask the agent to pause the weak hours or exclude the device instead.
+- **The agent used the wrong account.** Tell it which account to use in the panel, or set it up as described in [Multiple accounts](/integrations/multiple-accounts).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What is the best time to run Facebook ads?">
+    The one your own data shows. Ask Ryze for your Meta results by day of the week, device and placement for the last 60 days — it ranks them by cost per purchase and says where you spend without sales.
+  </Accordion>
+  <Accordion title="What are the best days to run Google Ads?">
+    Run **Best hours and days for my ads**. It ranks each day of the week by cost per conversion against your account average and proposes a bid change for the days that cost the most.
+  </Accordion>
+  <Accordion title="Should I lower bids on mobile?">
+    Only if phones cost more per sale. **Phone versus computer** shows cost per result, conversion rate and return by device. If phones convert badly, check the mobile site before cutting bids — the fix there often brings more than the bid change.
+  </Accordion>
+  <Accordion title="Do ad schedules work with Smart Bidding?">
+    Pausing hours does. Bid changes by hour or device mostly don't: automated bidding sets its own bids. Ryze leaves those campaigns out of bid changes and proposes pauses or exclusions instead.
+  </Accordion>
+  <Accordion title="What is the best time to run TikTok ads?">
+    Connect TikTok Ads and ask the agent for your results by day for the last 60 days. Ryze reads them day by day, so you see which days bring results at the lowest cost.
+  </Accordion>
+  <Accordion title="Which time zone does Ryze use?">
+    Google Ads hours and schedules are in the time zone set on your Google Ads account — the same one your Google Ads reports use.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Find which locations bring customers" icon="map-location-dot" href="/how-to/locations-that-bring-customers">
+    Cities and regions ranked by cost per result.
+  </Card>
+  <Card title="Stop wasting ad spend" icon="scissors" href="/how-to/stop-wasting-ad-spend">
+    Cut search terms, placements and ads that spend without selling.
+  </Card>
+</CardGroup>

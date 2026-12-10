@@ -1,0 +1,157 @@
+---
+title: "How to find the right Meta audiences with Ryze"
+sidebarTitle: "Find the right Meta audiences"
+description: "Ryze ranks your lookalike sources, finds interest stacks worth testing against broad, sets the exclusions and builds the audience test in your Meta account — paused, after you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 15 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Most Meta accounts don't need more audiences. They need to know which ones actually bring buyers, and to stop their own ad sets from chasing the same people. Connect Meta Ads, start the **Create audience plan** playbook and Ryze ranks your lookalike sources, proposes interest stacks to test against broad, sets the exclusions and builds the test **paused** once you approve.
+
+<CardGroup cols={3}>
+  <Card title="1. Plan" icon="users">
+    Sources ranked, tests proposed.
+  </Card>
+  <Card title="2. Build" icon="wand-magic-sparkles">
+    Audiences and ad sets, paused.
+  </Card>
+  <Card title="3. Keep clean" icon="filter">
+    A monthly overlap check.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Meta Ads](/integrations/meta-ads) | Your ad sets, their targeting and results, your custom audiences. Admin access lets Ryze create audiences and ad sets | Yes |
+| [Ryze Pixel](/paid-ads/ryze-pixel) | Sends views, add-to-carts and purchases to Meta server-side, so website audiences and lookalikes have people in them | If Meta doesn't receive your site events yet |
+| [Shopify](/integrations/shopify) or [WooCommerce](/integrations/woocommerce) | Orders and products, so the plan compares audiences on real sales | Recommended for stores |
+
+## Steps
+
+<Steps>
+  <Step title="Connect Meta Ads">
+    Open **Integrations**, pick **Advertising** and connect **Meta Ads**. If you have several ad accounts, pick the one for this site — see [Multiple accounts](/integrations/multiple-accounts).
+
+    Audiences built from your site only fill up if Meta receives your events. Not sure it does? Follow [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking) first; if events are missing, add the **Meta Ads** destination in [Ryze Pixel](/paid-ads/ryze-pixel).
+  </Step>
+  <Step title="Ask before anything is created">
+    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. The button shows **Writes**: the agent reads freely but asks before it creates an audience or an ad set. See [Tool approvals](/agent/chat#tool-approvals).
+  </Step>
+  <Step title="Start Create audience plan">
+    On **Home** (or in a **New chat**), click **Launch a campaign** under the message box. In **Campaign playbooks to start from**, click **Create audience plan** — its prompt goes into the message box. Edit it if you like, then send.
+
+    <Frame caption="Home → Launch a campaign: Create audience plan is the last playbook">
+      <img src="/images/how-to/audiences-home.png" alt="Campaign playbooks to start from, with the Create audience plan card for Meta Ads" />
+    </Frame>
+
+    Starting a new account from zero instead? **Create Meta prospecting campaign** on the same shelf plans broad vs interest stacks vs lookalikes and builds the whole cold-traffic campaign paused.
+  </Step>
+  <Step title="Review the plan">
+    The agent reads your ad sets' targeting and results, your custom audiences and their sizes, and your store orders. Then it lays out:
+
+    - **Lookalike sources, ranked** — purchasers, add-to-carts, site visitors, Instagram engagers — by how much they're worth as a seed
+    - **Interest stacks** worth testing against broad, with Meta's own audience size for each interest
+    - **Exclusions** every prospecting campaign should carry, such as recent buyers
+    - **The test order** with a daily budget per test and when to stop a loser
+
+    <Frame caption="The audience plan: sources ranked, interests, exclusions and the test order">
+      <img src="/images/how-to/audiences-plan.png" alt="Chat with a Meta audience plan: ranked lookalike sources, interest stack, exclusions and three tests with daily budgets" />
+    </Frame>
+
+    Change anything in plain words — "UK only", "skip interests, test broad against the lookalike", "$25 a day per test".
+
+    <RunInRyze label="Or ask in your own words" prompt="Which of my Meta audiences bring purchases at the lowest cost? Compare my prospecting ad sets by audience type — broad, lookalike and interests — over the last 90 days, and tell me which one to put more budget into and which to stop." />
+  </Step>
+  <Step title="Approve the build">
+    Reply "yes". Because approvals are on **Writes**, you see **Agent wants to run N tools** — click **Review** to check each call, or **Approve all**. The agent creates the lookalike, the campaign and one ad set per audience with the exclusions, all paused. It sets **Advantage+ audience** on or off explicitly on every ad set it creates, so you know which targeting is a hard limit.
+
+    <Frame caption="The agent asks before it creates anything in Meta">
+      <img src="/images/how-to/audiences-approve.png" alt="Chat listing the lookalike, campaign, three ad sets and ads to create, with Review, Deny all and Approve all" />
+    </Frame>
+
+    Look it over in Meta Ads Manager and switch it on there — or tell the agent "activate the audience test".
+  </Step>
+  <Step title="Stop your ad sets bidding against each other">
+    Open **Automations** in the sidebar and click **Templates**, pick the **Ads** chip and type `audience` in the search. On **Stop my ad sets bidding against each other**, open the menu on **Every month** and choose **Run once**.
+
+    <Frame caption="Templates → Ads, search “audience”: the overlap check repeats every month">
+      <img src="/images/how-to/audiences-tpl.png" alt="Templates page with the Ads chip and six audience templates, the Every month menu open on Stop my ad sets bidding against each other" />
+    </Frame>
+
+    The agent compares your live ad sets and shows the pairs that chase the same people — the same interests, a lookalike with no exclusion against broad, buyers not excluded from prospecting — and whether to merge them or add exclusions. It changes nothing until you approve.
+
+    <Frame caption="The overlap check: competing pairs and the fix for each">
+      <img src="/images/how-to/audiences-overlap.png" alt="Agent panel with three competing ad set pairs, the reason for each and Merge or Exclude" />
+    </Frame>
+
+    To dig into one ad set — its audience, placements, ads and frequency — run **Look inside one Meta ad set** from the same search.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- On **Writes**, every audience, ad set and change waits for your click. On **Skip**, the agent acts on its own — fine once you trust it, not for the first test.
+- Click **Every month** on **Stop my ad sets bidding against each other** to make it repeat. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack; the card then shows **Active** and **Manage**.
+- When a test has a winner, **Scale my winning campaign** in **Templates → Ads** raises its budget safely and widens the audience.
+
+## What you get
+
+- Your lookalike sources ranked by how well they bring buyers, not by size
+- One clean test — broad, lookalike and interests side by side, with the same ads and exclusions
+- Ad sets that no longer compete for the same people
+- A monthly check that catches new overlaps as you add campaigns
+
+## If it didn't work
+
+- **The audiences are tiny or empty.** Meta isn't receiving your site events. Check them with [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking) and add the Meta destination in [Ryze Pixel](/paid-ads/ryze-pixel).
+- **The agent can't create anything.** Your Meta connection needs Admin access on the ad account — see [Meta Ads](/integrations/meta-ads).
+- **You asked for a saved audience.** Ryze can't create saved audiences in Meta. The agent puts the same targeting on the ad set itself, which works the same for delivery.
+- **The agent created things without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Broad, lookalike or interests — which works best on Meta now?">
+    It depends on your account, which is why the plan tests them side by side with the same ads and budget instead of guessing. Many accounts find broad with Advantage+ audience matches or beats interests once Meta sees enough purchases; lookalikes of real buyers often win when purchase volume is low. The test tells you which is true for you.
+  </Accordion>
+  <Accordion title="What is Advantage+ audience?">
+    A Meta ad set setting. With it on, the age, interests or lookalike you add are suggestions and Meta may show ads beyond them; with it off, they're hard limits. The agent can read which setting each of your ad sets uses, and it sets it explicitly on every ad set it creates.
+  </Accordion>
+  <Accordion title="Are lookalike audiences still worth it?">
+    A lookalike is only as good as its seed. Purchasers make a far better seed than page engagers or all visitors, so the plan ranks your sources first and builds the lookalike from the best one. If a lookalike loses to broad in the test, you'll see it in the numbers and can stop it.
+  </Accordion>
+  <Accordion title="How do I create a website custom audience from the Meta pixel?">
+    Make sure Meta receives your events — product views, add-to-carts, purchases — through your pixel or [Ryze Pixel](/paid-ads/ryze-pixel). Then ask the agent: "Create a website custom audience of people who added to cart in the last 14 days." It creates the audience in your ad account after you approve.
+  </Accordion>
+  <Accordion title="How do I set up retargeting with custom audiences?">
+    Use **Create retargeting campaign** — it builds an audience per intent stage with exclusions and creates the campaign paused. See [How to set up retargeting campaigns with Ryze](/how-to/set-up-retargeting-campaigns).
+  </Accordion>
+  <Accordion title="Can I do this from Claude or ChatGPT?">
+    Yes. Connect Ryze to [Claude](/claude/connect) or [ChatGPT](/chatgpt/connect) and paste the same prompt there.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Set up retargeting campaigns" icon="rotate" href="/how-to/set-up-retargeting-campaigns">
+    Win back visitors by intent stage.
+  </Card>
+  <Card title="Fix Meta ads not converting" icon="wrench" href="/how-to/fix-meta-ads-not-converting">
+    Find why sales dropped and what to fix first.
+  </Card>
+  <Card title="Scale ad budget without raising CPA" icon="arrow-trend-up" href="/how-to/scale-ad-budget-without-raising-cpa">
+    Grow the winner of your audience test.
+  </Card>
+  <Card title="Create and refresh ad creatives" icon="image" href="/how-to/create-and-refresh-ad-creatives">
+    New ads for the audiences that work.
+  </Card>
+</CardGroup>
