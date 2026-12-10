@@ -82,7 +82,7 @@ The agent setup works in the Ryze app only, not from Slack. The manual steps bel
     ```
 
     <Note>
-      A custom app can also grant scopes our default connection never requests. Add these only if you need them: `read_markets,write_markets` for market and domain settings, and `write_online_store_navigation` for URL redirects. Proposals that depend on these stay **Blocked** on the default connection, because those scopes are not part of the standard Ryze app.
+      A custom app can also grant scopes our default connection never requests. Add these only if you need them: `read_customers` to bring your store's customers into Ryze Email as contacts, `read_markets,write_markets` for market and domain settings, and `write_online_store_navigation` for URL redirects. Without `read_customers` Ryze cannot read your customers, so Email has no Shopify contacts to send to. Proposals that depend on these scopes stay **Blocked** on the default connection, because those scopes are not part of the standard Ryze app.
     </Note>
     <Frame><img src="/images/shopify-step-7.png" alt="Add the required scopes" /></Frame>
   </Step>
