@@ -1,0 +1,148 @@
+---
+title: "How to launch ads in ChatGPT with Ryze"
+sidebarTitle: "Launch ads in ChatGPT"
+description: "Connect OpenAI Ads and Ryze plans your first ChatGPT campaign from your own site, builds the campaign, ad groups and ads paused after you approve, and then reports spend, purchases and ROAS."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 15 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Sign up at [ads.openai.com](https://ads.openai.com/), create an API key and connect **OpenAI Ads** in Ryze **Integrations**. Set the approvals button to **Writes**, ask the agent to plan a campaign, and it proposes ad groups, ads, a bid, a total budget and one conversion event. After you approve, it creates everything **paused** in your OpenAI Ads account. Two weeks later, ask for spend, purchases and ROAS by ad group.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    OpenAI Ads with an API key.
+  </Card>
+  <Card title="2. Plan and approve" icon="circle-check">
+    Ads, bid and budget, built paused.
+  </Card>
+  <Card title="3. Measure" icon="chart-line">
+    Spend, purchases and ROAS by ad group.
+  </Card>
+</CardGroup>
+
+ChatGPT ads reach people while they are asking about a product or a problem, so they behave more like search ads than social ads. The channel is new, which means there is no playbook yet: a small paused test, one clear conversion goal and a check after two weeks is the safe way in.
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [OpenAI Ads](/integrations/openai) | Campaigns, ad groups, ads, conversion events and insights for ads in ChatGPT | Yes (or Thrad) |
+| [Thrad](/integrations/thrads) | Campaigns across Thrad and ChatGPT supply, if you buy through Thrad | Optional |
+| [Shopify](/integrations/shopify) or [Google Analytics](/integrations/google-analytics) | Lets the agent check ChatGPT purchases against your store or site | Recommended |
+
+## Steps
+
+<Steps>
+  <Step title="Get an OpenAI Ads API key">
+    Go to [ads.openai.com](https://ads.openai.com/) and sign in or sign up for the Ads Manager. Open **Settings → General → Account Info**, click **Create New Key**, name it `Ryze` and copy it. The key starts with `sk-svcacct-` — a regular OpenAI platform key (`sk-proj-…`) won't work. Full walkthrough: [Connect OpenAI Ads](/integrations/openai).
+  </Step>
+  <Step title="Connect OpenAI Ads in Ryze">
+    Open **Integrations** in the sidebar and search for `OpenAI` or pick **Advertising**. Click **Connect** on **OpenAI Ads**, paste the key into **API key** and click **Continue**. The card shows **Connected**; to add another ad account, click **View** → **Add one more account**.
+
+    <Frame caption="Integrations → Connect OpenAI Ads">
+      <img src="/images/how-to/chatgptads-connect.png" alt="Connect OpenAI Ads dialog with the API key field, the hint about ads.openai.com and sk-svcacct-, and the Setup guide and Continue buttons" />
+    </Frame>
+
+    Buying ChatGPT inventory through Thrad instead? Connect **Thrad** the same way with a key from **Settings → API keys** in the Thrad Platform — see [Connect Thrad](/integrations/thrads). The rest of this workflow works the same.
+  </Step>
+  <Step title="Make the agent ask before it builds anything">
+    At the bottom of the message box on **Home**, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. The button then shows **Writes**: the agent reads OpenAI Ads freely but stops before it creates, changes or archives anything. See [Tool approvals](/agent/chat#tool-approvals).
+  </Step>
+  <Step title="Ask for a campaign plan">
+    There's no ready template for ChatGPT ads yet, so ask in your own words on **Home**. Name your goal — Purchase, Lead, Sign up, Start trial and the other goals each map to one OpenAI Ads conversion event. The agent reads your site and your ad account and proposes ad groups, three ads for each (title, text, image and link), a max bid, a total budget and the conversion event. Nothing is built yet.
+
+    <Frame caption="The campaign plan in chat">
+      <img src="/images/how-to/chatgptads-plan.png" alt="Agent reply with a plan for Acme Store: goal Purchase, $900 total budget, a table of three ad groups with lead product, link and price, and notes on ads, conversion event and bid" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Plan my first campaign in ChatGPT with OpenAI Ads. Take my best sellers and offer from my site, propose ad groups, three ads for each with title, text, image and link, the max bid, a total budget and one conversion event for my goal. Build nothing yet." />
+
+    Correct anything in plain words — "only the gift sets", "send clicks to the collection page", "keep it under $500". The agent rewrites the plan before it builds.
+  </Step>
+  <Step title="Approve the build">
+    Say "create it paused". Because the button is on **Writes**, the agent lists what it will create — the campaign, the ad groups, the ads and the product images it uploads — and stops above the message box with **Agent wants to run N tools**. Click **Review** to see each call, then **Approve all**, or **Deny all** to stop.
+
+    <Frame caption="The agent waits for your approval before it writes to OpenAI Ads">
+      <img src="/images/how-to/chatgptads-approve.png" alt="Agent reply listing a campaign with a $900 budget, three ad groups, nine ads and everything paused, with the approval bar showing Review, Deny all and Approve all" />
+    </Frame>
+
+    Check the ads in the OpenAI Ads Manager, then activate them there or tell the agent "activate it" — that is one more approval.
+  </Step>
+  <Step title="Measure after two weeks">
+    Ask how the campaign is doing. The agent pulls OpenAI Ads insights — impressions, clicks, spend, CTR, CPC, conversions, cost per conversion and, for a Purchase goal, attributed sales and ROAS — and proposes where to move budget.
+
+    <Frame caption="Spend, purchases and ROAS by ad group">
+      <img src="/images/how-to/chatgptads-results.png" alt="Agent reply with a table of three ad groups by spend, impressions, CTR, CPC, purchases, CPA and sales, the best ad, and a proposal to pause the weakest ad group" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="How are my ChatGPT ads doing over the last 14 days? Show spend, clicks, CTR, conversions, cost per conversion and attributed sales by ad group and by ad, and propose where to move budget. Change nothing yet." />
+
+    Answer in the same chat — "pause Office tumblers", "raise the bid on Travel mugs". Each change goes through the same approval bar.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **What changes:** only what you approve while the button is on **Writes**. Ask for everything to be created paused, and nothing spends until it's activated.
+- **Undo:** pause any campaign, ad group or ad in the Ads Manager or ask the agent to — pausing can be reversed. OpenAI Ads has no delete: removing something archives it, and archived objects can't be restored, so pause rather than remove.
+- **Repeat the check:** after the first results, ask the agent to run the same report every week. It becomes an [automation](/agent/schedules) that sends the result by email or Slack; changes it proposes still need your approval.
+- **See ChatGPT next to other channels:** OpenAI Ads spend, clicks and results show up on the **Ads Performance** dashboard — see [Analytics dashboards](/analytics/performance).
+
+## What you get
+
+- A ChatGPT campaign plan built from your own products and pages
+- A campaign, ad groups and ads in OpenAI Ads, created paused for you to check
+- One conversion event per campaign, so the results are readable
+- Spend, CTR, cost per conversion, attributed sales and ROAS by ad group, with a budget proposal
+
+## If it didn't work
+
+- **"That is not an OpenAI Ads API key."** The value doesn't start with `sk-svcacct-`. Copy the whole key from the OpenAI Ads dashboard.
+- **"OpenAI Ads rejected this API key."** It's usually a regular OpenAI platform key (`sk-proj-…`). Create the key in the Ads Manager under **Settings → General → Account Info**.
+- **The agent asks which ad account to use.** Several are connected. Answer in chat, or set an [agent default account](/integrations/multiple-accounts#agent-default-accounts).
+- **Conversions show zero.** The campaign has no conversion event, or the event doesn't fire on your site. Ask the agent to list your conversion events and which campaign each is attached to — and see [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+- **A Thrad campaign stays paused.** New Thrad campaigns go into review first and start only after approval; Thrad also needs a default card in its billing before a campaign can be created.
+- **It built something without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete** for next time.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What is ChatGPT advertising?">
+    Paid ads shown inside ChatGPT conversations, bought through OpenAI's own Ads Manager at ads.openai.com. Like other ad platforms, it is organised into campaigns, ad groups and ads, with a budget, a bid and conversion events for results. Ryze connects to it with an API key and works with it the same way it works with Google or Meta.
+  </Accordion>
+  <Accordion title="What do ChatGPT ads look like?">
+    In OpenAI Ads, each ad is built from a title, a short body text, an image and the link it opens. The agent writes all four from your site and uploads your product photos as images. Through Thrad, an ad can be a card (a short title, text and a link) or a poll with two to four answer options.
+  </Accordion>
+  <Accordion title="How do ChatGPT ads work with conversion tracking?">
+    OpenAI Ads counts conversions as one total per campaign, ad group or ad — it can't split them by event type. That's why the agent attaches only the event for your goal to each campaign. Revenue and ROAS come only with a Purchase goal.
+  </Accordion>
+  <Accordion title="Do I need a separate OpenAI Ads account?">
+    Yes. Sign up for the Ads Manager at ads.openai.com — a ChatGPT subscription or an OpenAI platform account isn't enough. Ryze then connects to that ad account with the API key you create there.
+  </Accordion>
+  <Accordion title="Can I do this from Claude or ChatGPT?">
+    Yes. Connect Ryze to [Claude](/claude/connect) or [ChatGPT](/chatgpt/connect) and ask the same prompts there. Approvals are then set in that app.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Get recommended by ChatGPT" icon="sparkles" href="/how-to/get-recommended-by-chatgpt-ai-overviews">
+    Show up in ChatGPT answers without paying for it.
+  </Card>
+  <Card title="Track what ChatGPT says about you" icon="comment-dots" href="/how-to/track-brand-in-chatgpt">
+    See how AI answers describe your brand.
+  </Card>
+  <Card title="Check your conversion tracking" icon="crosshairs" href="/how-to/check-conversion-tracking">
+    Make sure every platform counts real sales.
+  </Card>
+  <Card title="Get a weekly marketing report" icon="chart-line" href="/how-to/weekly-marketing-report">
+    ChatGPT ads next to Google and Meta every week.
+  </Card>
+</CardGroup>
