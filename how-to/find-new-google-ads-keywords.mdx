@@ -1,0 +1,136 @@
+---
+title: "How to find new keywords for Google Ads with Ryze"
+sidebarTitle: "Find new Google Ads keywords"
+description: "Ryze finds new keywords for your Google Ads account in the searches that already sell, in Keyword Planner and in your organic search data, and adds them to the right ad groups after you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Google Ads and run **Find searches worth their own ads** from Templates. It turns search terms that already convert into keywords. Then ask the agent for Keyword Planner ideas seeded with your pages and best keywords, approve the ones you want, and make the search-term run repeat every week.
+
+<CardGroup cols={3}>
+  <Card title="1. Mine" icon="pickaxe">
+    Searches that already sell.
+  </Card>
+  <Card title="2. Expand" icon="magnifying-glass-plus">
+    Keyword Planner ideas with bids.
+  </Card>
+  <Card title="3. Approve" icon="circle-check">
+    Added to the right ad groups.
+  </Card>
+</CardGroup>
+
+The best new keywords are usually ones people already type before they buy from you. Ryze looks there first and only then goes to Keyword Planner, so new keywords come with proof or real search volume.
+
+## What you need
+
+| Connect | What it gives Ryze | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads) | Your search terms with sales, your current keywords and negatives, Keyword Planner ideas, monthly searches and top-of-page bid ranges | Yes |
+| [Google Search Console](/integrations/google-search-console) | The searches you already show up for organically, a second source of ideas | Optional |
+
+Search terms are judged by conversions, so tracking has to work. If you're not sure, run [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking) first.
+
+## Steps
+
+<Steps>
+  <Step title="Decide what the agent may change on its own">
+    On **Home**, click the approvals button at the bottom of the message box. It shows **Skip** by default. Choose **Approve write & delete**, and the button then shows **Writes**. The agent reads your account freely but asks before it adds a single keyword. See [Tool approvals](/agent/chat#tool-approvals).
+  </Step>
+  <Step title="Mine the search terms that already sell">
+    Open **Automations** in the sidebar and click **Templates**, pick the **Ads** chip and type `keyword` in the search. On **Find searches worth their own ads**, click the arrow on the **Every week** button and choose **Run once**.
+
+    <Frame caption="Templates → Ads, search “keyword”: Run once is in the menu of the main button">
+      <img src="/images/how-to/gadskw-tpl.png" alt="Templates page with the Ads chip and four keyword templates, the Run once menu open on Find searches worth their own ads" />
+    </Frame>
+
+    The agent opens next to the page. It reads your search terms for the last 30 days, finds the ones that convert but aren't keywords yet, groups them, and suggests the ad group and ad for each group with an estimate of what they would bring. It adds nothing at this point.
+
+    <Frame caption="Find searches worth their own ads: converting search terms, the ad group for each and the expected result">
+      <img src="/images/how-to/gadskw-goldmine.png" alt="Agent panel with a table of converting search terms, sales, cost per sale, suggested ad group and match type" />
+    </Frame>
+  </Step>
+  <Step title="Expand with Keyword Planner">
+    Ask the agent for new ideas in chat on **Home**. Ryze reads Keyword Planner through your own Google Ads account, using a page of your site, a few seed keywords, or both. Each idea comes with average monthly searches, competition and the low-to-high top-of-page bid. Name the country and the agent sets the location.
+
+    <RunInRyze label="Or ask in your own words" prompt="Find new keyword ideas for my Search campaigns from Keyword Planner, using my main product page and my best keywords as seeds, in my main country. Leave out anything I already bid on or block. Show monthly searches, competition and the top-of-page bid range for each, suggest the ad group, and add nothing yet." />
+
+    <Frame caption="Keyword Planner ideas with monthly searches, competition, bid range and ad group">
+      <img src="/images/how-to/gadskw-ideas.png" alt="Chat answer with a table of new keyword ideas, searches per month, competition, top-of-page bid and ad group" />
+    </Frame>
+
+    Ask it to cut what doesn't fit: competitor brand names, "free", "wholesale", or any word your search terms already show doesn't sell. With Search Console connected, you can also ask for organic queries with many impressions that you don't bid on yet.
+  </Step>
+  <Step title="Approve the keywords you want">
+    Say which ones to add and with what match type, for example "add the top 12, phrase match". The agent tells you where each keyword goes, and whether it needs a new ad group with its own ad. Because the button is on **Writes**, it stops above the message box with **Agent wants to use …**, or **Agent wants to run N tools** when there are several changes. Click **Review** to see exactly what it will create, then **Approve all**, or **Deny all** to stop.
+
+    <Frame caption="Writes mode: the agent waits for your approval before adding keywords">
+      <img src="/images/how-to/gadskw-approve.png" alt="Agent plan to add 12 keywords and a new ad group, with the Agent wants to run 3 tools bar and Approve all" />
+    </Frame>
+  </Step>
+  <Step title="Keep finding new keywords every week">
+    Back in **Templates → Ads**, click the main **Every week** button on **Find searches worth their own ads**. Ryze sets it up as an [automation](/agent/schedules) and sends the new candidates by email or Slack. The card then shows **Active** and a **Manage** button.
+
+    <Frame caption="A scheduled template shows Active and Manage">
+      <img src="/images/how-to/gadskw-active.png" alt="Find searches worth their own ads card marked Active with a Manage button" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+- **Templates and Keyword Planner questions only read.** Both prompts end with "add nothing" until you say so.
+- **Adding keywords, ad groups or ads** is a write. On **Writes**, each one waits for **Approve** in the chat. On **Skip**, the agent acts on its own, so switch before you say "add them".
+- **Changing your mind:** ask the agent to pause the keywords it added. Pausing keeps their history, so you can turn them back on later.
+- **On schedule:** **Find searches worth their own ads** runs **Every week** and **Negative keyword sweep** blocks the opposite side, searches that spend and never convert. A scheduled run reports and suggests. To add anything, reply in chat and approve.
+
+## What you get
+
+- Search terms that already sell, turned into keywords with the ad group and ad for each
+- New Keyword Planner ideas with monthly searches, competition and bid ranges, minus everything you already bid on or block
+- Keywords added to the right ad groups with the match type you chose, only after your approval
+- A weekly list of new candidates in your inbox or Slack
+
+## If it didn't work
+
+- **"No search terms convert" or an empty list.** Either the account has little history, or conversion tracking doesn't fire. Check tracking first, then run the template over 90 days instead of 30.
+- **Keyword Planner returns few or broad ideas.** The seeds are too general. Give a specific product page and two or three exact keywords instead of your homepage.
+- **The agent asks which account to use.** Several Google Ads accounts are connected. Pick the default one for this workspace. See [Multiple accounts](/integrations/multiple-accounts).
+- **Keywords were added without asking.** The approvals button was on **Skip**. Switch it to **Approve write & delete**, and ask the agent to pause anything you don't want.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I find keywords for Google Ads?">
+    Start with your own search terms: **Find searches worth their own ads** in **Templates → Ads** lists the ones that already convert but aren't keywords. Then ask the agent for Keyword Planner ideas seeded with your product pages. Both use your connected Google Ads account, so the numbers are Google's, not estimates.
+  </Accordion>
+  <Accordion title="Do I need to open Keyword Planner myself?">
+    No. The agent reads Keyword Planner ideas and historical metrics through your connected account. You get monthly searches, competition and the top-of-page bid range in the chat, without exporting anything.
+  </Accordion>
+  <Accordion title="Which match type should new keywords use?">
+    A search term that already converts can go in as exact or phrase match. A Keyword Planner idea with no history of your own is usually safer as phrase match first. Tell the agent your choice when you approve, or ask it to suggest one per keyword.
+  </Accordion>
+  <Accordion title="Can I build a whole new campaign from the keywords?">
+    Yes. Run **Create Google Search campaign** from Templates, and the agent builds ad groups, keywords, ads and negatives, paused for your review. See [How to launch a Google Search campaign with Ryze](/how-to/launch-google-search-campaign). For a keyword plan without touching your account, see [How to do keyword research with Ryze](/how-to/keyword-research).
+  </Accordion>
+  <Accordion title="Can I do this from Claude or ChatGPT?">
+    Yes. Connect Ryze to [Claude](/claude/connect) or [ChatGPT](/chatgpt/connect) and use the same prompts there.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Clean up negative keywords" icon="filter-circle-xmark" href="/how-to/clean-up-negative-keywords">
+    Block the searches that spend and never convert.
+  </Card>
+  <Card title="Launch a Google Search campaign" icon="magnifying-glass" href="/how-to/launch-google-search-campaign">
+    Turn new keywords into a paused, ready-to-review campaign.
+  </Card>
+</CardGroup>

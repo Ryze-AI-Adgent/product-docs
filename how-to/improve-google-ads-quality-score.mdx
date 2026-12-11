@@ -1,0 +1,149 @@
+---
+title: "How to improve Google Ads Quality Score with Ryze"
+sidebarTitle: "Improve Quality Score"
+description: "Ryze finds the Google Ads keywords with the most spend and a low Quality Score, tells you which part is weak — click rate, ad relevance or landing page — and makes the ad fixes after you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 5 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Google Ads and run the **Pay less per click** template. Ryze reads the Quality Score of your keywords, starts with the ones that cost the most, names the weak part of each score and gives the exact fix. Approve the ad changes, fix the pages it flags, and let the template check again every month.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Google Ads.
+  </Card>
+  <Card title="2. Find" icon="magnifying-glass">
+    Low-score keywords, most expensive first.
+  </Card>
+  <Card title="3. Fix" icon="circle-check">
+    Approve the ad changes, recheck monthly.
+  </Card>
+</CardGroup>
+
+Quality Score is Google's 1–10 rating of how well a keyword, its ad and its landing page match what people search for. A low score raises what you pay per click and pushes your ad lower, so the cheapest fix for high costs is often the score, not the bid.
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads) | Quality Score and its three parts per keyword, spend, ads and final URLs — and the edits that fix them | Yes |
+| [Google Analytics](/integrations/google-analytics) | How each landing page converts, to choose a better page for the ad | Recommended |
+
+## What Ryze looks at
+
+Google splits every Quality Score into three parts, each rated **Above average**, **Average** or **Below average**. Ryze reads all three for every keyword and matches the fix to the weak part:
+
+- **Expected click rate** — the ad doesn't make people click. Fix: headlines with the search term, the price, the offer.
+- **Ad relevance** — the ad doesn't talk about what was searched, usually because one ad serves dozens of unrelated keywords. Fix: a tighter ad group with its own ad.
+- **Landing page experience** — the page is slow, off-topic or the homepage. Fix: a more specific final URL, or a change on the page itself.
+
+It sorts the list by spend, so the first fixes are the ones that save the most money.
+
+## Steps
+
+<Steps>
+  <Step title="Connect Google Ads">
+    Open **Integrations** in the sidebar, pick **Advertising** and connect **Google Ads**. If you manage several accounts, pick the default one for this workspace — see [Multiple accounts](/integrations/multiple-accounts).
+  </Step>
+  <Step title="Decide what the agent may change on its own">
+    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. Reads run freely, every change to your account waits for your approval. The button then shows **Writes**. See [Tool approvals](/agent/chat#tool-approvals).
+  </Step>
+  <Step title="Run the Pay less per click template">
+    Open **Automations** in the sidebar and click **Templates**, pick the **Ads** chip and type `quality` in the search. On **Pay less per click**, click the arrow on the main button and choose **Run once**.
+
+    <Frame caption="Templates → Ads: Pay less per click repeats every month, Run once is in its menu">
+      <img src="/images/how-to/qscore-tpl.png" alt="Templates page, Ads chip, Pay less per click card with the Run once and Repeat menu open" />
+    </Frame>
+  </Step>
+  <Step title="Read the list of weak keywords">
+    The agent panel opens on the right. Ryze checks your keywords and landing pages and answers with a table: each low-score keyword, its Quality Score, its spend and the weak part, then the fix for each, most expensive first.
+
+    <Frame caption="The answer: low Quality Score keywords, the weak part of each and the fix">
+      <img src="/images/how-to/qscore-panel.png" alt="Agent panel with a table of five keywords with Quality Score 3 to 5, their spend and weak part, and a list of fixes" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Which of my Google Ads keywords have a low Quality Score and cost me the most? Tell me which part is weak and how to fix each one." />
+  </Step>
+  <Step title="Approve the ad fixes">
+    Tell the agent which fixes to make. Typical ones: a new ad group for a keyword that shares an ad with dozens of others, headlines that repeat the search, a more specific final URL. With **Writes** on, a bar **Agent wants to run N tools** appears above the message box — click **Review** to see each change, then **Approve all** or **Deny all**.
+
+    <Frame caption="The agent lists the changes and waits for your approval">
+      <img src="/images/how-to/qscore-approve.png" alt="Agent panel listing new ad groups, a new final URL and new headlines, with the Agent wants to run tools bar and Approve all button" />
+    </Frame>
+
+    When a keyword moves to a new ad group, the agent adds it there and pauses the old one instead of removing it, so its history stays.
+  </Step>
+  <Step title="Fix the pages it flags">
+    When the weak part is the landing page itself — slow on mobile, thin, or not about the product in the ad — the change is on your site. Ask the agent what to change on the page, and see [How to increase website conversion rate with Ryze](/how-to/increase-website-conversion-rate) for the full page workflow.
+  </Step>
+  <Step title="Check again every month">
+    Back in **Templates → Ads**, click the main button on **Pay less per click** — it repeats **Every month**. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack. The card then shows **Active** and a **Manage** button.
+
+    <Frame caption="A scheduled template shows Active and Manage">
+      <img src="/images/how-to/qscore-manage.png" alt="Pay less per click card marked Active with a Manage button" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+- **What the agent changes:** ad groups, keywords, responsive search ad headlines and descriptions, final URLs — only after you approve when the approvals button is on **Writes**.
+- **What it won't do on its own:** remove keywords or ads. To retire one it pauses it, so you can turn it back on in one click.
+- **Undo:** paused keywords and ads can be re-enabled in Google Ads or by asking the agent. See [Inbox and approvals](/agent/approvals).
+- **Autopilot:** the monthly run sends you the new list; any change it suggests still waits for your approval.
+
+## What you get
+
+- Every expensive low-score keyword with the weak part named, not a generic "improve relevance"
+- Ad fixes made in your account after one approval
+- A monthly check, so new low scores are caught before they cost a month of clicks
+
+## If it didn't work
+
+- **The score hasn't changed yet.** Google updates Quality Score from fresh impressions, so give it a couple of weeks of traffic after the change before judging.
+- **Some keywords show no score.** Google only scores keywords with enough recent searches. Ryze skips them; they rarely cost much.
+- **The weak part is still the landing page.** Ad changes can't fix a slow or off-topic page. Change the page or point the ad to a better one.
+- **The agent changed something without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I improve Google Ads Quality Score?">
+    Find the weak part first, then fix only that. Low expected click rate — stronger headlines with the search term and offer. Low ad relevance — split the keyword into a tighter ad group with its own ad. Low landing page experience — a faster, more specific page. **Pay less per click** tells you which part is weak for each keyword.
+  </Accordion>
+  <Accordion title="How do I check my Quality Score?">
+    In Google Ads it's a column in the Keywords report that's hidden by default. In Ryze, just ask in the chat on **Home** — the agent reads the score and its three parts for every keyword, with spend next to each.
+  </Accordion>
+  <Accordion title="How do I improve landing page experience?">
+    Send the ad to the page that matches the search — a product or collection page, not the homepage — and make it fast on mobile with the offer above the fold. Ryze can change the final URL in the ad; changes on the page itself are made on your site.
+  </Accordion>
+  <Accordion title="What is Ad Rank?">
+    Ad Rank decides whether your ad shows and in what position. Google bases it on your bid, the expected click rate, ad relevance and landing page experience — the same parts as Quality Score. A better score can win a higher position for the same bid or less.
+  </Accordion>
+  <Accordion title="Does the monthly check cost credits?">
+    Yes, like any agent work — see [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Audit a Google Ads account" icon="magnifying-glass" href="/how-to/audit-google-ads-account">
+    Everything that costs you money, ranked by impact.
+  </Card>
+  <Card title="Write and rewrite ad copy" icon="pen" href="/how-to/write-ad-copy">
+    New headlines for ads with a low click rate.
+  </Card>
+  <Card title="Clean up negative keywords" icon="filter" href="/how-to/clean-up-negative-keywords">
+    Stop paying for searches that never buy.
+  </Card>
+  <Card title="Increase website conversion rate" icon="arrow-trend-up" href="/how-to/increase-website-conversion-rate">
+    Fix the page after the click.
+  </Card>
+</CardGroup>

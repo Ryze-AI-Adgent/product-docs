@@ -1,0 +1,139 @@
+---
+title: "How to find what changed in your Google Ads this week with Ryze"
+sidebarTitle: "What changed in Google Ads"
+description: "Compare this week's Google Ads with last week, see what caused each move and who changed what in the account's change history — then get the same check every week by email or Slack."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 5 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Google Ads and run the **What changed in Google Ads this week** template. Ryze compares the last 7 days with the 7 before, names the campaigns that moved most, says what caused each move and whether it's a real shift or noise. Then ask who changed what, and Ryze reads the account's change history for you.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Google Ads.
+  </Card>
+  <Card title="2. Compare" icon="chart-line">
+    This week against last week.
+  </Card>
+  <Card title="3. Trace" icon="clock-rotate-left">
+    Who changed what, and when.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads) | Campaign results and the account's change history | Yes |
+| [Google Analytics](/integrations/google-analytics) | Shows whether a drop happened on the landing page, not in the ads | Recommended |
+| [Slack](/integrations/slack) | Weekly result in a channel instead of email | Optional |
+
+## Steps
+
+<Steps>
+  <Step title="Connect Google Ads">
+    Open **Integrations** in the sidebar, pick **Advertising** and connect **Google Ads**. If you manage several accounts, choose the default one for this workspace — see [Multiple accounts](/integrations/multiple-accounts).
+  </Step>
+  <Step title="Run the weekly comparison">
+    Open **Automations** in the sidebar and click **Templates**. Pick the **Ads** chip and type `this week` in the search. On **What changed in Google Ads this week**, click the arrow on the **Every week** button and choose **Run once**.
+
+    <Frame caption="Templates → Ads: the main button repeats the task, Run once is in its menu">
+      <img src="/images/how-to/adchanges-tpl.png" alt="Templates page, Ads chip, search this week, What changed in Google Ads this week with the Run once menu open" />
+    </Frame>
+  </Step>
+  <Step title="Read what moved and why">
+    The agent opens in a side panel. For the campaigns where spend, cost per result or return moved most, it shows:
+
+    - the number last week and this week;
+    - the likely cause: more competition, a weaker ad, the landing page, pacing or one keyword;
+    - a verdict: **real shift** or **normal noise**.
+
+    Brand and non-brand campaigns are kept apart. A steady brand campaign can hide a drop everywhere else in the account total.
+
+    <Frame caption="The weekly comparison: cost per purchase, cause and verdict per campaign">
+      <img src="/images/how-to/adchanges-answer.png" alt="Agent panel comparing Google Ads campaigns week over week with the cause of each move and real shift or noise" />
+    </Frame>
+  </Step>
+  <Step title="See who changed what">
+    When a move lines up with an edit, ask for the change history. Ryze reads it from Google Ads and lists each change with the date, who made it and the value before and after. You'll see edits by your team, changes Ryze made after your approval, and recommendations Google applied on its own. Google keeps this history for the last 30 days.
+
+    <RunInRyze label="Or ask in your own words" prompt="Who changed what in my Google Ads account in the last 7 days? For each change show the date, who made it, the value before and after, and the campaign." />
+
+    <Frame caption="The change history: date, who made each change, before and after">
+      <img src="/images/how-to/adchanges-history.png" alt="Agent panel listing five Google Ads changes with date, who made them and the change" />
+    </Frame>
+  </Step>
+  <Step title="Act on the real shifts">
+    For each real shift, ask the agent to fix it in the same chat. It can roll back a budget or match-type change, add negative keywords or draft a new headline. With the approvals button on **Writes**, nothing changes until you approve it.
+
+    <RunInRyze label="Or ask in your own words" prompt="My Google Ads cost per conversion went up this week. Find the campaign that caused it, check the change history and the search terms, and propose the fix. Change nothing until I approve." />
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+The template only reads your account and changes nothing on its own. When you ask for a fix, the approvals button in the message box decides what happens. **Skip** lets the agent act on its own, while **Approve write & delete** (the button shows **Writes**) asks before every change. See [Tool approvals](/agent/chat#tool-approvals). Proposals from Ryze's background checks land in **Home → Needs you**, and applied changes there have **Revert**. See [Inbox and approvals](/agent/approvals).
+
+To get the comparison every week, click the main **Every week** button on the card instead of **Run once**. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack. The card then shows **Active** and a **Manage** menu with **Run now**, **Change schedule**, **Pause** and **Open in Automations**.
+
+<Frame caption="A scheduled template shows Active and the Manage menu">
+  <img src="/images/how-to/adchanges-manage.png" alt="What changed in Google Ads this week card marked Active with the Manage menu open" />
+</Frame>
+
+## What you get
+
+- The campaigns that moved most this week, with last week's number next to this week's
+- A cause for each move and a verdict on whether it's a real shift or normal noise
+- Brand kept apart from non-brand, so the account total doesn't hide a drop
+- On request, the change history with dates, who made each change and before → after
+- The same check every week by email or Slack, if you schedule it
+
+## If it didn't work
+
+- **The agent asks which account to use.** It only asks when you want it to change something and the workspace has several Google Ads accounts. Pick one, or set a default in **Integrations**.
+- **"No changes" in the change history.** Nobody edited the account in that window, or the window is longer than the 30 days Google keeps. Ask for a shorter period.
+- **Everything looks like noise, but sales dropped.** The problem may be after the click or in tracking. Run [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking) and connect Google Analytics.
+- **The weekly result didn't arrive.** Open the automation in **Automations** and click **Runs**. See [When a run is skipped](/agent/schedules#when-a-run-is-skipped).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why did my Google Ads performance drop?">
+    Most weekly drops come from a few causes: an edit to budget, bids, keywords or landing page; more competition on your main searches; a weaker ad; or spend running ahead or behind. The template checks each campaign for these and tells you which one fits, and the change history shows whether someone edited the campaign.
+  </Accordion>
+  <Accordion title="How do I see the Google Ads change history?">
+    Ask Ryze in chat, for example: "Who changed my campaigns in the last 7 days?" It reads the change history from your account and lists the date, who made each change and the value before and after. It goes back up to 30 days.
+  </Accordion>
+  <Accordion title="Can I tell my own changes from Ryze's and Google's?">
+    Yes. Each change shows who made it: a person's email, Ryze, or Google applying a recommendation on its own.
+  </Accordion>
+  <Accordion title="Why did my Facebook ads performance drop?">
+    Ryze can do the same for Meta. Ask "What changed in my Meta ads this week and who changed it?" — it compares results and reads the ad account's activity log. For Meta ads that stopped converting, see [How to fix Meta ads that stopped converting with Ryze](/how-to/fix-meta-ads-not-converting).
+  </Accordion>
+  <Accordion title="Does this cost credits?">
+    Each run is billed like any agent work, including scheduled runs. See [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Set up ad spend and tracking alerts" icon="bell" href="/how-to/ad-spend-and-tracking-alerts">
+    Get told the same day when spend or tracking goes wrong.
+  </Card>
+  <Card title="Get a weekly marketing report" icon="chart-line" href="/how-to/weekly-marketing-report">
+    Spend, revenue and ROAS across channels every Friday.
+  </Card>
+  <Card title="Stop wasting ad spend" icon="scissors" href="/how-to/stop-wasting-ad-spend">
+    Cut search terms, ads and hours that spend without selling.
+  </Card>
+  <Card title="Automations" icon="calendar" href="/agent/schedules">
+    Schedules, recipients and runs.
+  </Card>
+</CardGroup>
