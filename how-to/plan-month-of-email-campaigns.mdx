@@ -1,0 +1,139 @@
+---
+title: "How to plan a month of email campaigns with Ryze"
+sidebarTitle: "Plan a month of email campaigns"
+description: "Connect Klaviyo, Mailchimp or Omnisend and your store, and Ryze plans four email campaigns from what sold and how your last sends did: topic, subject lines, offer, segment and send date, with the first email written in full."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Most stores send email campaigns when someone remembers to, not on a plan. Connect your email tool and your store, then run **Plan this month's email campaigns**. Ryze looks at what sold in the last 60 days and how your last campaigns did. It plans four campaigns with the topic, two subject lines, the offer, the segment and the send date, and writes the first email in full. You change what you want, ask for the campaigns as drafts, and put the plan on repeat with **Every month**.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Klaviyo, Mailchimp or Omnisend, plus your store.
+  </Card>
+  <Card title="2. Plan" icon="calendar">
+    Four campaigns from what sold.
+  </Card>
+  <Card title="3. Repeat" icon="repeat">
+    A new plan every month.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Klaviyo](/integrations/klaviyo), [Mailchimp](/integrations/mailchimp) or [Omnisend](/integrations/omnisend) | Your lists and segments, past campaigns and their results; where the draft campaigns are created | Yes, one of them |
+| [Shopify](/integrations/shopify) | What sold, best sellers and who bought what, so each campaign has a product and a segment | Recommended |
+| [Brand](/agent/context) | Your tone of voice, so the emails sound like you | Recommended |
+
+For Klaviyo, use a **Full Access** private key. With a read-only key Ryze can still plan and write the emails, but it can't create campaigns in Klaviyo.
+
+## Steps
+
+<Steps>
+  <Step title="Connect your email tool and your store">
+    Open **Integrations** and click **Connect** on Klaviyo, Mailchimp or Omnisend. Klaviyo takes a private API key that starts with `pk_`; the card shows **Connected** when the key is accepted. Connect Shopify the same way if it isn't connected yet. Step-by-step: [Connect Klaviyo](/integrations/klaviyo).
+  </Step>
+  <Step title="Run the plan once">
+    Open **Automations** in the sidebar and click **Templates**. On the banner **Sell more, spend less on ads**, click **Explore 27 tasks**, then pick the **Website** chip. On **Plan this month's email campaigns**, click the arrow next to **Every month** and choose **Run once**, so you see a plan before anything repeats.
+
+    <Frame caption="Online store → Website: the run menu on Plan this month's email campaigns">
+      <img src="/images/how-to/emailplan-store.png" alt="Website templates for an online store with the menu open on Plan this month's email campaigns: Run once, Every day, Every week, Every month" />
+    </Frame>
+  </Step>
+  <Step title="Review the four campaigns">
+    The agent opens in a side panel. It reads your orders and your recent campaign results, then lays out the month. For each campaign you get the send date, the topic, two subject lines, the offer and the segment it goes to. The first email follows in full: subject line, preview text, body and button.
+
+    <Frame caption="The plan: four campaigns built from what sold and what your last campaigns earned">
+      <img src="/images/how-to/emailplan-plan.png" alt="Agent panel with a January plan of four campaigns, each with a send date, subject line, offer and segment" />
+    </Frame>
+
+    Change anything in the same panel: "move the sale to the 25th", "no discount in the first two", "write email 3 in full too". If you have a big sale coming, run **Plan my next sale** from the same **Website** chip. It plans the discount, the products and the email calendar around it.
+
+    <RunInRyze label="Or ask in your own words" prompt="Plan my email campaigns for next month: one a week. Use what sold in the last 60 days and which of my last campaigns earned the most per recipient. For each one give me the send date, the topic, two subject lines, the offer and the segment. Write the first two emails in full and don't create anything yet." />
+  </Step>
+  <Step title="Create the campaigns as drafts">
+    When the plan is right, ask the agent to create the campaigns as drafts in your email tool, each with its segment, subject line, preview text and send date. Creating campaigns is a change, so with **Approve write & delete** (shown as **Writes** in the message box) the agent stops with **Agent wants to run** and the **Review**, **Deny all** and **Approve all** buttons.
+
+    <Frame caption="With Writes on, creating the draft campaigns waits for your approval">
+      <img src="/images/how-to/emailplan-drafts.png" alt="Agent panel with the first email written in full, a request to create four drafts in Klaviyo and the approval bar with Review, Deny all and Approve all" />
+    </Frame>
+
+    Open each draft in your email tool, check the design, links and discount code, and send yourself a test before you schedule it.
+  </Step>
+  <Step title="Get a new plan every month">
+    Back on the template card, click **Every month**. Ryze sets the template up as an [automation](/agent/schedules) and tells you when it first runs. Open it from **Automations** in the sidebar, click the **Send** step and add **Email recipients** or **Slack channels**, up to 20 of each. Click **Save**. To change the day or the time, click the **Schedule** step.
+
+    <Frame caption="Automations → Plan this month's email campaigns: the Send step with an email and a Slack channel">
+      <img src="/images/how-to/emailplan-auto.png" alt="Automation page Plan this month's email campaigns: Schedule monthly on the 1st at 9:00 AM, Agent turn, Send to one email recipient and one Slack channel" />
+    </Frame>
+
+    <RunInRyze label="Or set your own rhythm" prompt="Create an automation that runs on the 25th of every month: plan next month's email campaigns, one a week, from what sold in the last 60 days and how my last campaigns did, with the topic, two subject lines, the offer, the segment and the send date for each. Send the plan to my email and don't create or schedule anything." />
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **The template plans and waits.** Its instructions say to show you the plan before scheduling anything, and the monthly run sends you that plan.
+- **In chat, the approvals button decides.** With **Skip all approvals**, the default, the agent creates what you ask without stopping. With **Approve write & delete** it asks before every change. See [Tool approvals](/agent/chat#tool-approvals).
+- **Klaviyo reports count as changes.** Klaviyo serves campaign results through requests Ryze treats as changes, so with **Approve write & delete** on you're also asked to approve those reads.
+- **Turning it off.** Open **Automations** in the sidebar and pause or delete the automation. See [Automations](/agent/schedules).
+
+## What you get
+
+- A month of campaigns with a date, a topic, an offer and a segment each, built on your own sales and campaign results
+- Two subject lines per campaign to test, and the first email written in your brand voice
+- Draft campaigns in Klaviyo, Mailchimp or Omnisend when you ask for them, not sent until you schedule them
+- A fresh plan on the same day every month, by email or Slack
+
+## If it didn't work
+
+- **The plan is generic, with no products or numbers.** Ryze didn't find order data. Connect [Shopify](/integrations/shopify) in this workspace and run it again.
+- **The agent says it can't create campaigns in Klaviyo.** The key is read-only, or a custom key without write access. Create a **Full Access** key and reconnect Klaviyo.
+- **The plan uses the wrong account.** With several accounts on one platform, the agent uses the busiest one of the last 30 days and names it. Tell it which one to use.
+- **The monthly plan didn't arrive.** Open the automation in **Automations** and click **Runs**. Runs are skipped when the plan is paused, the payment failed or credits ran out. See [When a run is skipped](/agent/schedules#when-a-run-is-skipped).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I start email marketing for my Shopify store?">
+    Set up the emails that send themselves first: welcome, abandoned cart, after-purchase. [How to set up Klaviyo email flows with Ryze](/how-to/set-up-klaviyo-email-flows) covers those. Then add a regular campaign rhythm with **Plan this month's email campaigns**, so your list hears from you every week.
+  </Accordion>
+  <Accordion title="How do I use email marketing to get repeat customers?">
+    Plan campaigns around what people already bought. The plan sends follow-up products to past buyers, for example a kit to people who bought a mug and not the kit. For customers who went quiet, run **Win back customers who stopped buying** from the same **Website** chip.
+  </Accordion>
+  <Accordion title="Can Ryze create the campaigns in Klaviyo for me?">
+    Yes. Ask the agent to create the planned campaigns as drafts. Each gets its segment, subject line, preview text and send date. You check the design and send a test in Klaviyo before you schedule it.
+  </Accordion>
+  <Accordion title="Will Ryze send emails to my customers without asking?">
+    Not from this template: it plans and shows you the plan. In chat, set the approvals button to **Approve write & delete** to confirm every change before it happens, including creating or scheduling a campaign.
+  </Accordion>
+  <Accordion title="Does planning campaigns cost credits?">
+    Each run is billed like any agent work, and a monthly automation is one run a month. See [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Set up Klaviyo email flows" icon="envelope" href="/how-to/set-up-klaviyo-email-flows">
+    Welcome, after-purchase and win-back flows built as drafts.
+  </Card>
+  <Card title="Recover abandoned carts" icon="cart-shopping" href="/how-to/recover-abandoned-carts">
+    Cart and browse flows plus retargeting for shoppers who left.
+  </Card>
+  <Card title="Plan a month of social posts" icon="share-nodes" href="/how-to/plan-month-of-social-posts">
+    The same month, planned for Instagram and Facebook.
+  </Card>
+  <Card title="Increase Shopify sales" icon="store" href="/how-to/increase-shopify-sales">
+    Funnel fixes, product pages, emails and your next sale.
+  </Card>
+</CardGroup>
