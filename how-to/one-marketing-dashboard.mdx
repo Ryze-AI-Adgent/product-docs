@@ -1,0 +1,137 @@
+---
+title: "How to build one marketing dashboard with Ryze"
+sidebarTitle: "One marketing dashboard"
+description: "Put Google Ads, Meta, Search Console, site visits and Shopify orders on one live dashboard in Ryze — ask the agent to build it or assemble it from ready widgets, then pin it to the sidebar."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · ad cards need the Paid Ads or Agency plan, Search Console and Google Analytics cards need an SEO plan; site pixel, store and lead cards work on any plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect your ad, search, analytics and store accounts, then ask the agent for one dashboard with a tab per channel and your key numbers on top. It builds it under **Analytics** from live data, and you pin it to the sidebar so it opens in one click.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Ads, Search Console, analytics, your store.
+  </Card>
+  <Card title="2. Ask" icon="sparkles">
+    One dashboard, a tab per channel.
+  </Card>
+  <Card title="3. Pin" icon="thumbtack">
+    **Pin to sidebar** — one click away.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | What it adds to the dashboard | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads), [Meta Ads](/integrations/meta-ads), [other ad platforms](/integrations/ad-platforms) | Spend, clicks, CPC, CTR, conversions by platform, account and campaign | For ad cards |
+| [Search Console](/integrations/google-search-console) | Clicks, impressions, positions, branded vs non-branded | For search cards |
+| [Google Analytics](/integrations/google-analytics), [PostHog](/integrations/posthog) or the [Ryze Pixel](/paid-ads/ryze-pixel) | Sessions, landing pages and conversions by channel | For site cards |
+| [Shopify](/integrations/shopify) or [WooCommerce](/integrations/woocommerce) | Orders and revenue by channel | For stores |
+| [CallRail](/integrations/callrail) or [HubSpot](/integrations/hubspot) | Calls, forms and contacts by channel | For lead businesses |
+
+## Steps
+
+<Steps>
+  <Step title="Connect your sources">
+    Open **Integrations** in the sidebar and connect what you use from the table above. If a connected account isn't syncing yet, a dashboard says so and offers **Choose accounts**. A card only shows a source that is connected; otherwise it tells you what to connect.
+  </Step>
+  <Step title="Look at the built-in dashboards first">
+    Open **Analytics** in the sidebar. Under **Built-in** you already have **Ads Performance** (every connected ad platform side by side), **Search Performance** and **Web Analytics**. They can't be changed, but they are the quickest answer for one channel and a source of ready widgets for your own dashboard.
+
+    <Frame caption="Analytics → Dashboards: built-in dashboards and your own">
+      <img src="/images/how-to/dash-analytics.png" alt="Analytics page with Ads Performance, Search Performance and Web Analytics under Built-in, and Marketing overview plus a New dashboard tile under Your dashboards" />
+    </Frame>
+  </Step>
+  <Step title="Ask the agent to build your dashboard">
+    In **New chat**, say which numbers you check every week and from where. The agent places Ryze's built-in widgets where they already answer the question, writes new widgets for the rest, tests each one on your data and saves the dashboard with a tab per channel. It replies with a link and says what is missing, for example a source that isn't connected.
+
+    <RunInRyze label="Or ask in your own words" prompt="Build one dashboard with everything I check on Monday: ad spend and results across Google and Meta, Search Console clicks, site visits by channel, and Shopify orders and revenue. One tab per channel, the key numbers on top. Pin it to the sidebar." />
+
+    <Frame caption="The agent builds the dashboard and tells you what is on each tab">
+      <img src="/images/how-to/dash-chat.png" alt="Chat where the agent created 6 widgets and the dashboard Marketing overview, listing the Overview, Ads, Search and Site and store tabs" />
+    </Frame>
+
+    Not sure what to track? On **Home**, click **Design a dashboard** under the message box and pick **Design a dashboard with me** — the agent asks you questions one at a time and then builds it.
+  </Step>
+  <Step title="Read it and change the period">
+    Open the dashboard. Pick the period at the top — **Last 7 days**, **Last 14 days**, **Last 28 days**, **Last 90 days**, **This month**, **Last month** or your own dates — and every card follows it, compared with the same span before. The sync button shows when data was last pulled; click it for fresh numbers.
+
+    <Frame caption="Your dashboard: numbers on top, then the trend, the split and the detail">
+      <img src="/images/how-to/dash-board.png" alt="Marketing overview dashboard with tabs Overview, Ads, Search, Site and store; ad spend, ad conversions, search clicks and Shopify orders; spend by platform per day; orders by channel; Channels table" />
+    </Frame>
+  </Step>
+  <Step title="Adjust it yourself or with the agent">
+    Click **Customize**. Drag a widget in from the **Widgets** panel on the right, move and resize cards, rename tabs or click **Add tab**, then **Save**. The box at the bottom changes to *Ask for a widget, a chart or a change to this dashboard* — type something like "add CPC by campaign to the Ads tab" and the agent edits this dashboard.
+
+    <Frame caption="Customize: Widgets panel on the right, the agent box at the bottom">
+      <img src="/images/how-to/dash-customize.png" alt="Dashboard in Customize mode with Discard and Save, Add tab, a selected card, and the Widgets panel listing Search performance, Pages, Visitors by country and New widget" />
+    </Frame>
+  </Step>
+  <Step title="Pin it to the sidebar">
+    Open the **⋯** menu next to **Customize** and click **Pin to sidebar**. The dashboard appears under **Analytics** in the sidebar for everyone in the workspace. Up to 8 dashboards can be pinned, and the three built-in ones count until you unpin them.
+
+    <Frame caption="Dashboard menu: Duplicate, Pin to sidebar, Edit details, Delete">
+      <img src="/images/how-to/dash-pin.png" alt="Dashboard actions menu open with Duplicate, Pin to sidebar, Edit details and Delete" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+A dashboard only reads data — nothing changes in your ad accounts, Search Console or store. Creating or editing a dashboard or a widget is a change inside Ryze, so with **Approve write & delete** selected in the message box the agent asks before saving it. See [Tool approvals](/agent/chat#tool-approvals).
+
+Undoing is simple: in **Customize**, **Discard** drops unsaved changes, and removing a card never deletes its widget. **Delete** in the dashboard menu removes the dashboard and keeps its widgets.
+
+A dashboard keeps itself current, so there is nothing to schedule. If you also want the numbers delivered with conclusions every week, set up the [weekly marketing report](/how-to/weekly-marketing-report).
+
+## What you get
+
+- One page with ads, search, site and store numbers for the same period, instead of five tabs
+- A tab per channel with the numbers on top and the detail underneath
+- Cards that stay live: pick another period and everything recalculates
+- One click from the sidebar for you and your team
+
+## If it didn't work
+
+- **A card says "Connect Search Console" or "Connect Google Analytics".** That source isn't connected in this workspace, or no site or property is chosen. Connect it in **Integrations**; the card fills in after the first sync.
+- **A card says "Not synced yet" or the numbers look short.** History is still loading after a new connection. Wait, or click the sync button at the top.
+- **Customize is greyed out.** It's a built-in dashboard. Open its **⋯** menu, click **Duplicate** and change the copy.
+- **The agent left a channel out.** Ad cards need the Paid Ads or Agency plan, search and Google Analytics cards an SEO plan. The agent says which part it couldn't add and why.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can I combine Google Ads and Facebook Ads reporting on one dashboard?">
+    Yes. Ad cards read every connected ad platform together, so **Channels** and **By platform, per day** show Google Ads and Meta side by side. Each card reads one kind of source, so ad spend and Shopify revenue sit on separate cards next to each other.
+  </Accordion>
+  <Accordion title="Which ecommerce marketing KPIs should go on the dashboard?">
+    A good start: ad spend, conversions and CPC by platform; search clicks; sessions by channel; Shopify orders and revenue by channel. Add landing pages that sell and top campaigns underneath. Keep one row of numbers per tab — anything more belongs on its own tab.
+  </Accordion>
+  <Accordion title="Can I ask questions about my data in plain English?">
+    Yes. On any dashboard, the box at the bottom already has the dashboard attached — ask "why did Meta spend jump last week?" and the agent answers from the live accounts. See [Chat with the AI Marketer](/agent/chat).
+  </Accordion>
+  <Accordion title="Do I still need to build a marketing dashboard in Excel?">
+    No. Ryze reads your accounts directly, so there is nothing to export or paste and the numbers update on their own. You can still attach an XLSX or CSV file in the chat when you want the agent to look at data Ryze doesn't connect to.
+  </Accordion>
+  <Accordion title="How is this different from a Reports dashboard?">
+    **Analytics** dashboards are live and editable card by card. A deck from **Reports** is a snapshot you share or send as a PDF — see [Reports](/agent/reports) and [client-ready marketing deck](/how-to/client-ready-marketing-deck).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Weekly marketing report" icon="envelope" href="/how-to/weekly-marketing-report">
+    The same numbers by email or Slack, with what to fix next week.
+  </Card>
+  <Card title="Analytics dashboards" icon="chart-column" href="/analytics/performance">
+    Built-in dashboards, widgets, tabs and pinning in detail.
+  </Card>
+</CardGroup>

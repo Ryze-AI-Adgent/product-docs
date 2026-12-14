@@ -1,0 +1,137 @@
+---
+title: "How to set up Local Services Ads with Ryze"
+sidebarTitle: "Set up Local Services Ads"
+description: "Check eligibility, prepare for Google's verification and pick service types, area, budget and lead types step by step — then let Ryze review your Local Services leads, answer messages and rate the bad ones."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 15 minutes to set up, plus Google's verification · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Local Services Ads put you above the regular Google ads with the Google Guaranteed badge, and you pay per lead instead of per click. In Ryze, run the **Set up Local Services Ads** template: the agent checks whether your category and area qualify, lists what Google will verify, and proposes service types, area, budget and lead types one step at a time. Once leads come in, it reviews them, drafts replies and rates the ones that don't fit — after you approve.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Google Ads, plus your Business Profile.
+  </Card>
+  <Card title="2. Set up" icon="list-check">
+    One template, step by step.
+  </Card>
+  <Card title="3. Work the leads" icon="phone">
+    Replies and ratings, after you approve.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads) | The account your Local Services leads belong to: calls, messages, bookings, charges and ratings | Yes |
+| [Google Business Profile](/integrations/google-business-profile) | Your category, address, phone and service area, so the agent checks eligibility against real data | Recommended |
+| [CallRail](/integrations/callrail) | Which calls turned into booked jobs, next to the other channels | Optional |
+
+## Steps
+
+<Steps>
+  <Step title="Connect Google Ads">
+    Open **Integrations** in the sidebar and connect **Google Ads** under **Advertising**, and **Google Business Profile** if you have a listing. If you run several Google Ads accounts, pick the one that will hold Local Services Ads — see [Multiple accounts](/integrations/multiple-accounts).
+  </Step>
+  <Step title="Find the template">
+    Open **Automations** in the sidebar and click **Templates**. In the **Local business** collection (**More calls from people nearby** in the banner), click **Explore 27 tasks** and pick the **Ads** chip. On **Set up Local Services Ads**, click the arrow on **Run** and choose **Run once**.
+
+    <Frame caption="Templates → Local business → Ads: Run once is in the Run menu">
+      <img src="/images/how-to/lsa-template.png" alt="Local business collection, Ads chip, Run menu open on Set up Local Services Ads" />
+    </Frame>
+  </Step>
+  <Step title="Go through the setup with the agent">
+    The agent opens in a side panel and starts with eligibility: it reads your category and area and tells you whether Local Services Ads is open for them. Then it lists what Google will check — business license, insurance and a background check — so you have the documents ready before you apply.
+
+    After each step it stops and waits for you. Next come the **service types** you want leads for (and the ones to leave off), the **service area**, the **weekly budget** and the **lead types** — calls, messages and bookings.
+
+    <Frame caption="Step one: eligibility and what Google will ask for">
+      <img src="/images/how-to/lsa-setup.png" alt="Agent panel with the eligibility check for a plumber in Austin and a table of license, insurance, background check and business details" />
+    </Frame>
+
+    You submit the application and pass the verification in your Local Services Ads account with Google; the agent prepares everything you enter there.
+  </Step>
+  <Step title="Review your leads">
+    Once the campaign runs, ask the agent about your leads. It reads every Local Services lead in the connected Google Ads account — type, date, whether you were charged and whether it's already rated — and the calls and messages behind it. It flags messages nobody answered and charged leads that don't fit: wrong job type, outside your area, spam or a duplicate.
+
+    <Frame caption="Leads by type, charged leads, unanswered messages and leads that look wrong">
+      <img src="/images/how-to/lsa-leads.png" alt="Agent answer with 40 leads by type, 33 charged, 2 unanswered messages and 4 charged leads to rate" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Go through my Local Services Ads leads from the last 30 days. How many calls, messages and bookings, how many were charged, which messages are still unanswered, and which charged leads look wrong for my business?" />
+  </Step>
+  <Step title="Rate bad leads and answer messages">
+    Tell the agent which leads to rate and what to reply. It rates each lead in Google with a reason — for example wrong job type, outside your area, spam or duplicate — and adds your reply to the lead's conversation. Google decides whether to credit a lead; the agent shows you the decision Google returns.
+
+    <Frame caption="Ratings and a reply waiting for approval">
+      <img src="/images/how-to/lsa-rate.png" alt="Agent panel listing four lead ratings and one reply, with Review, Deny all and Approve all above the message box" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Rate my charged Local Services Ads leads from last week that were spam, duplicates, outside my area or the wrong job type, and show me the list before you send anything." />
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+A rating or a reply goes straight to Google and **can't be undone**, so keep approvals on. At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**; it then shows **Writes**. Every rating and reply now waits behind **Agent wants to run N tools** with **Review**, **Deny all** and **Approve all**. Reading leads needs no approval. See [Tool approvals](/agent/chat#tool-approvals).
+
+To make it a habit, ask the agent to check your Local Services leads every Monday. It sets this up as an [automation](/agent/schedules) and sends the summary by email or Slack; ratings and replies still wait for you in chat.
+
+## What you get
+
+- A clear yes or no on eligibility before you spend time on the application
+- The documents for Google's checks listed up front
+- Service types, area, budget and lead types proposed for your business, one decision at a time
+- A lead review with charges, unanswered messages and leads worth rating
+- Ratings and replies sent only after you approve them
+
+## If it didn't work
+
+- **Local Services Ads isn't available for you.** Google offers it only in certain categories and areas. Run **Launch a campaign for calls** from the same **Ads** chip instead.
+- **The agent finds no leads.** Lead data exists only in a Google Ads account with a Local Services campaign. Connect that account, or pick it as the default in [Multiple accounts](/integrations/multiple-accounts).
+- **Contact details are empty.** Google removes them from wiped-out leads, and never returns leads in healthcare categories.
+- **The agent rated a lead without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete**; a sent rating stays.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I set up Google Local Services Ads?">
+    Check eligibility for your category and area, prepare your license and insurance, pass Google's background check, then choose service types, service area, weekly budget and lead types. **Set up Local Services Ads** walks you through each step and waits for you; the application itself you submit with Google.
+  </Accordion>
+  <Accordion title="How do I dispute a bad Local Services lead?">
+    Rate it with a reason. Ask the agent which charged leads look wrong; it rates the ones you approve as wrong job type, outside your area, spam, duplicate or another reason. Google decides on the credit.
+  </Accordion>
+  <Accordion title="How do I rank higher with Google Guaranteed?">
+    Answer leads fast, keep your hours and service area accurate, and keep reviews coming. Ryze flags unanswered messages in the lead review, and [How to get more Google reviews with Ryze](/how-to/get-more-google-reviews) covers reviews.
+  </Accordion>
+  <Accordion title="Can Ryze create the Local Services campaign for me?">
+    No. Google runs the application and verification in your Local Services Ads account. Ryze prepares every answer, then works with the leads once the campaign is live.
+  </Accordion>
+  <Accordion title="Does this cost credits?">
+    Running the template and asking about leads is regular agent work, billed in credits — see [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Get real estate and home-service leads" icon="house" href="/how-to/real-estate-home-service-leads">
+    Calls from Google, Local Services Ads and Meta leads from your area.
+  </Card>
+  <Card title="Track cost per booked call" icon="phone" href="/how-to/track-cost-per-booked-call">
+    Which ads bring calls that become jobs.
+  </Card>
+  <Card title="Rank higher on Google Maps" icon="map-pin" href="/how-to/rank-higher-google-maps">
+    Your Business Profile and map rankings.
+  </Card>
+  <Card title="Follow up every lead automatically" icon="bolt" href="/how-to/follow-up-leads-automatically">
+    No lead waits for a reply.
+  </Card>
+</CardGroup>

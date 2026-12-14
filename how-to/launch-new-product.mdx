@@ -1,0 +1,143 @@
+---
+title: "How to launch a new product with Ryze"
+sidebarTitle: "Launch a new product"
+description: "Connect your store, Meta Ads, Instagram and Klaviyo, and Ryze plans the launch in three phases — teaser, launch day, follow-through — then builds the ads, posts and emails for your approval."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan (Instagram posts on the Calendar: Social package) · about 15 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+A product launch usually fails on timing, not on the product: no one hears about it before the day, and no one is reminded after. Run the **Launch a new product** template and Ryze builds a launch strategy in three phases — teaser, launch day and follow-through — with the audience, creatives, copy and budget for each. When you approve, it makes the creatives, creates the Meta campaigns paused, puts the Instagram posts on your Calendar and the emails in Klaviyo as drafts.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Store, Meta Ads, Instagram, Klaviyo.
+  </Card>
+  <Card title="2. Plan" icon="list-check">
+    Teaser, launch day, follow-through.
+  </Card>
+  <Card title="3. Approve" icon="circle-check">
+    Ads paused, posts and emails as drafts.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Meta Ads](/integrations/meta-ads) | Audiences from past buyers and visitors, and where the launch campaigns are created | Yes |
+| [Shopify](/integrations/shopify) | The new product, its price and photos, and who bought from you before | Recommended |
+| [Instagram](/social/overview#connect-your-social-accounts) | Teaser and launch posts, Reels and Stories on your Calendar | Recommended |
+| [Klaviyo](/integrations/klaviyo), [Mailchimp](/integrations/mailchimp) or [Omnisend](/integrations/omnisend) | Early-access, launch and reminder emails as draft campaigns | Recommended |
+| [Media](/workspaces/media) and [Brand](/agent/context) | Product photos for the creatives, and your tone of voice for the copy | Recommended |
+
+## Steps
+
+<Steps>
+  <Step title="Connect your channels and add product photos">
+    Open **Integrations** and connect Meta Ads, your store and your email tool. For Klaviyo, use a **Full Access** private key, or Ryze can plan the emails but not create them. Instagram connects from the Social page — it needs a Business or Creator account. Upload photos and short videos of the new product to **Media**: the agent builds the creatives from them.
+  </Step>
+  <Step title="Run the launch template">
+    Open **Automations** in the sidebar and click **Templates**. Type `product launch` in the search: **Launch a new product** is on the **Across channels** shelf, because one task covers ads, social and your site. Click **Run** — a launch happens once, so there's no need to pick a repeat from the menu.
+
+    <Frame caption="Templates → Across channels: Launch a new product with its run menu">
+      <img src="/images/how-to/launch-tpl.png" alt="Templates page filtered by product launch, with the Launch a new product card and the menu Run once, Every day, Every week, Every month" />
+    </Frame>
+  </Step>
+  <Step title="Check the launch plan">
+    The agent opens in a side panel. It looks at your store, your ad account and your Instagram, names the product and the account it uses, and proposes a launch date and a total budget — correct either in one line. Then you get the plan by phase:
+
+    - **Teaser** — past buyers and people who engage with you, Reels and Stories, an early-access email
+    - **Launch day** — a new audience plus everyone from the teaser, image and video ads, the launch post and email
+    - **Follow-through** — people who viewed the product or added it to cart and didn't buy, an ad with the first reviews, a reminder email
+
+    Each phase has its dates and budget, and the copy for every ad, post and email follows.
+
+    <Frame caption="The launch plan: three phases with dates, budget, audiences and content">
+      <img src="/images/how-to/launch-plan.png" alt="Agent panel with a launch plan for Travel Press 16 oz: teaser, launch day and follow-through with dates and budgets" />
+    </Frame>
+
+    Change anything in the same panel: "move the launch to Thursday", "shorter teaser posts", "add a waitlist email". No template fits exactly? Describe the launch yourself.
+
+    <RunInRyze label="Or ask in your own words" prompt="I'm launching a new product on [date] with a total budget of [amount]. Plan the launch in three phases — teaser, launch day and follow-through — with the audience, the ads, the Instagram posts and the emails for each phase, and the copy for all of them. Show me the plan before you create anything." />
+  </Step>
+  <Step title="Approve what gets created">
+    When the plan is right, say so. The agent makes the creatives in **Ad Creatives**, then lists what it will create: the Meta campaigns with their ad sets and ads, all paused; the posts on your Social **Calendar**; the emails as draft campaigns in your email tool. With **Approve write & delete** (shown as **Writes** in the message box) it stops with **Agent wants to run** and the **Review**, **Deny all** and **Approve all** buttons.
+
+    <Frame caption="With Writes on, creating campaigns, posts and emails waits for your approval">
+      <img src="/images/how-to/launch-approve.png" alt="Agent panel listing three paused Meta campaigns, six Instagram posts and three Klaviyo drafts, with Review, Deny all and Approve all" />
+    </Frame>
+  </Step>
+  <Step title="Go live on launch day">
+    Check the campaigns in Meta Ads Manager and switch them on when each phase starts — or ask the agent to turn on the teaser campaign on the day. Check the posts on the **Calendar** and the emails in your email tool, send yourself a test, and schedule them.
+  </Step>
+  <Step title="Launching on social only">
+    No ad budget for this one? In **Templates**, click **Explore 27 tasks** on the **Sell more, spend less on ads** banner, pick the **Social** chip and run **Launch a new product on social**. It takes the newest product on your site, a launch two weeks out and a budget it proposes, and shows you the calendar of teaser, launch-day and follow-up posts, Stories and ads first.
+
+    <Frame caption="Online store → Social: Launch a new product on social">
+      <img src="/images/how-to/launch-social.png" alt="Online store templates, Social chip, with the run menu open on Launch a new product on social" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **Nothing spends by itself.** The template asks the agent to show the plan first, and the campaigns are created paused. Budget starts only when a campaign is switched on.
+- **The approvals button decides in chat.** With **Skip all approvals**, the default, the agent creates what you agreed to without stopping. With **Approve write & delete** it asks before every change. See [Tool approvals](/agent/chat#tool-approvals).
+- **Two accounts on one platform.** The agent asks which one to use before it creates anything there.
+- **After the launch.** For the weeks after, put a regular check on repeat — for example **Catch tired ads before they waste money** in **Templates → Ads**: click its main button, **Every week**. Ryze sets it up as an [automation](/agent/schedules) and sends you the result by email or Slack.
+
+## What you get
+
+- A launch plan with dates, audiences, creatives, copy and budget for each of the three phases, built on your own store and ad account
+- Ready creatives in **Ad Creatives** made from your product photos
+- Paused Meta campaigns, posts on your Calendar and draft emails — reviewed by you before anything goes out
+
+## If it didn't work
+
+- **The plan picked the wrong product.** If you don't name the product, the agent picks one from your store. Tell it which product and the plan is rebuilt.
+- **No ads were created.** Meta Ads isn't connected in this workspace, or the agent asked which ad account to use and is waiting for your answer.
+- **Emails weren't created in Klaviyo.** The key is read-only. Create a **Full Access** key and reconnect Klaviyo.
+- **No posts on the Calendar.** Instagram isn't connected, or the workspace has no Social package — the Social pages then show **Unlock Social**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I launch a new product?">
+    In three phases. Build interest a week before with a teaser to your past buyers and followers, go wide on launch day with ads, a post and an email, then follow up with people who viewed the product and didn't buy. **Launch a new product** plans all three for you from your own data.
+  </Accordion>
+  <Accordion title="How do you market a new product with no sales history?">
+    Start with the people who already know you: past buyers, email subscribers, Instagram followers and site visitors. Meta audiences built from them convert better than cold traffic on day one. The follow-through phase then uses the first reviews as proof.
+  </Accordion>
+  <Accordion title="How much budget does a product launch need?">
+    The agent proposes a total and splits it by phase, with the biggest share on launch day. You can name your own number, and it rebuilds the plan around it.
+  </Accordion>
+  <Accordion title="Will Ryze launch ads or send emails without asking?">
+    No. The campaigns are created paused and the emails as drafts. With **Approve write & delete** on, you also confirm each change before it's made.
+  </Accordion>
+  <Accordion title="Does running the launch template cost credits?">
+    Yes, it's billed like any agent work, including the creatives it makes. See [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Create and refresh ad creatives" icon="image" href="/how-to/create-and-refresh-ad-creatives">
+    More creatives for the launch, and fresh ones when they tire.
+  </Card>
+  <Card title="Set up retargeting campaigns" icon="arrows-rotate" href="/how-to/set-up-retargeting-campaigns">
+    Bring back people who viewed the product and left.
+  </Card>
+  <Card title="Plan a month of email campaigns" icon="envelope" href="/how-to/plan-month-of-email-campaigns">
+    Keep the list warm after the launch.
+  </Card>
+  <Card title="Plan a month of social posts" icon="share-nodes" href="/how-to/plan-month-of-social-posts">
+    A full calendar of posts around the new product.
+  </Card>
+</CardGroup>
