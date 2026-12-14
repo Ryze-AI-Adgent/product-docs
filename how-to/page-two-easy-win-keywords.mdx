@@ -1,0 +1,135 @@
+---
+title: "How to find easy-win keywords on page two with Ryze"
+sidebarTitle: "Easy-win keywords on page two"
+description: "Connect Search Console and Ryze lists the queries you already rank for on positions 5–15, with one on-page change for each that can push it into the top 3."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan with Search Console connected · about 5 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Search Console and run the **Easy-win queries (pos 5-15)** template once. Ryze pulls the last 90 days, keeps the queries ranking 5–15 with more than 500 impressions and a click rate above 1%, and gives one on-page change per query: the title tag, the H1, internal links or a missing section. Approve the changes you agree with, then set the template to **Every week**.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Search Console, plus your site.
+  </Card>
+  <Card title="2. Find" icon="magnifying-glass">
+    Queries on positions 5–15.
+  </Card>
+  <Card title="3. Push" icon="arrow-trend-up">
+    One change per page, every week.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Search Console](/integrations/google-search-console) | Your real queries, pages, impressions, click rate and average position | Yes |
+| [Shopify](/integrations/shopify), [WordPress](/integrations/wordpress), [Webflow](/integrations/webflow) or [Wix](/integrations/wix) | Lets the agent make the title, heading and link changes for you | To apply changes from Ryze |
+| [Slack](/integrations/slack) | Delivers the weekly list to a channel | Optional |
+
+## Why page two is the cheapest traffic you have
+
+A query on position 8–15 already has Google's attention: it gets impressions, so the page is relevant. It just doesn't get clicks, because most clicks go to the top few results. Moving an existing page up a few spots is usually far less work than ranking a new one from zero.
+
+## Steps
+
+<Steps>
+  <Step title="Connect Search Console">
+    Open **Integrations** in the sidebar and connect **Google Search Console**. If you want the agent to make the changes too, connect your website platform as well. With several Search Console properties, the agent picks the one with the most activity, names it, and asks before it changes anything.
+  </Step>
+  <Step title="Run Easy-win queries once">
+    Open **Automations** in the sidebar, click **Templates**, pick the **SEO** chip and type `easy` in the search. On **Easy-win queries (pos 5-15)**, click the arrow on the main button and choose **Run once**.
+
+    <Frame caption="Templates → SEO: the main button repeats the task, Run once is in its menu">
+      <img src="/images/how-to/pagetwo-template.png" alt="Templates page, SEO chip, Easy-win queries card with the Run once menu open" />
+    </Frame>
+
+    The agent opens in a side panel and reads Search Console for the last 90 days. It leaves out branded queries, keeps the ones on positions 5–15 with more than 500 impressions and a click rate above 1%, and sorts them by the clicks a top-3 spot would add.
+  </Step>
+  <Step title="Read the list">
+    For each query you get the ranking URL, current position, impressions, click rate and **one** on-page recommendation: rework the title tag, align the H1 with the query, add internal links from related pages, or fill a content gap the page doesn't cover yet.
+
+    <Frame caption="Easy-win queries: the page-two queries worth pushing and one change for each">
+      <img src="/images/how-to/pagetwo-results.png" alt="Agent panel with a table of five queries on positions 8 to 14 and one recommended change per page" />
+    </Frame>
+
+    Ask follow-ups in the same panel, for example "show me the queries between 11 and 20 too" or "which of these pages compete with each other?".
+
+    <RunInRyze label="Or ask in your own words" prompt="Find my Search Console queries ranking on positions 8-20 over the last 3 months with the most impressions, excluding brand searches. For the top 10, tell me which page ranks and the one change most likely to move it into the top 3." />
+  </Step>
+  <Step title="Approve the changes">
+    Tell the agent which recommendations to make. With your site connected, it writes the exact before and after for each page and asks for approval before it touches anything.
+
+    <Frame caption="The agent shows the exact changes and waits for Approve all">
+      <img src="/images/how-to/pagetwo-approve.png" alt="Agent panel listing a new SEO title, heading and two internal links, with Review, Deny all and Approve all" />
+    </Frame>
+
+    Click **Review** to check each action, then **Approve all** or **Deny all**. Without a connected site, copy the recommendations and make them yourself.
+  </Step>
+  <Step title="Put it on a weekly schedule">
+    Back in **Templates → SEO**, click **Every week** on **Easy-win queries (pos 5-15)**. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack. The card then shows **Active** and a **Manage** button.
+
+    <Frame caption="Easy-win queries running every week">
+      <img src="/images/how-to/pagetwo-weekly.png" alt="Easy-win queries card marked Active with a Manage button" />
+    </Frame>
+
+    Next to it in the same chip, **Searches that want you higher** finds queries with a strong click rate below the top 3, and **Keyword cannibalization** finds queries where two of your pages split the ranking.
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+- **Reading Search Console** never changes anything, so the analysis runs without asking.
+- **Changes to your site** depend on the approvals button in the message box. **Writes** (**Approve write & delete**) asks before every change; **Skip** (**Skip all approvals**, the default) lets the agent act on its own. For page edits, switch to **Writes**. See [Tool approvals](/agent/chat#tool-approvals).
+- **Autopilot:** the weekly automation sends you the new list. It doesn't edit your pages on its own schedule. You decide which changes to make.
+
+## What you get
+
+- A short list of queries where you're already close, ranked by the clicks you'd gain
+- One concrete change per page instead of a generic audit
+- A weekly check that shows which pages moved up after your changes and which new queries reached page two
+
+## If it didn't work
+
+- **The list is empty.** A small or new site may have no query with 500+ impressions on positions 5–15 yet. Ask the agent to lower the threshold to 100 impressions, or to widen the range to 5–20.
+- **No data at all.** Check that the property in [Google Search Console](/integrations/google-search-console) is the same site as your workspace, including `www` and `https`.
+- **Branded searches in the list.** Name your brand spellings in the chat ("Acme, AcmeStore, acme-store") and ask the agent to run it again without them.
+- **Positions haven't moved.** Google needs a few weeks to re-crawl and re-rank a page. Compare in the next weekly runs, not the next day.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What does average position in Search Console mean?">
+    It's the average of your highest position each time your page showed for a query. Position 1 is the top result, so 11.4 usually means the top of page two. A low impression count makes the number jumpy. That's why the template ignores queries with 500 impressions or fewer.
+  </Accordion>
+  <Accordion title="How do I read the Search Console performance report?">
+    Four numbers: clicks, impressions, click rate (clicks divided by impressions) and average position, per query or per page. Page-two queries show up as high impressions with few clicks. Ryze reads the same report through the connection, so you don't need to export or filter anything by hand.
+  </Accordion>
+  <Accordion title="How do I find content to update with Search Console?">
+    Look for pages with many impressions on positions 5–15: Google already sees them as relevant. **Easy-win queries (pos 5-15)** gives you exactly that list. For pages that are slipping rather than stuck, run **Pages losing traffic** — see [How to find why organic traffic dropped with Ryze](/how-to/why-organic-traffic-dropped).
+  </Accordion>
+  <Accordion title="Does Search Console show AI Overviews data?">
+    Not separately. Clicks and impressions from AI Overviews and AI Mode are counted inside the regular Web totals, and there is no filter for them. To see how AI assistants mention you, use [AI visibility](/seo/ai-visibility).
+  </Accordion>
+  <Accordion title="Can I track the keywords I push?">
+    On SEO Starter and Traffic Printer, add them in **SEO → Keywords**. The page shows the Search Console **Position** and a **Trend** line for each one. See [Keywords](/seo/keywords).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Do keyword research" icon="magnifying-glass" href="/how-to/keyword-research">
+    Find new keywords worth a page.
+  </Card>
+  <Card title="Grow organic traffic" icon="arrow-trend-up" href="/how-to/grow-organic-traffic">
+    Articles, technical fixes and weekly SEO checks.
+  </Card>
+</CardGroup>

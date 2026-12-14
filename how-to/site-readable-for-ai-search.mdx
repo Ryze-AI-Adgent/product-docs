@@ -1,0 +1,140 @@
+---
+title: "How to make your site readable for AI search engines with Ryze"
+sidebarTitle: "Make your site readable for AI"
+description: "Find out whether ChatGPT, Claude, Perplexity and Gemini crawlers can read your site, then let the Ryze agent fix robots.txt, llms.txt and structured data on your platform — and confirm it on the next scan."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Technical Audit is on every plan; weekly re-scans come with SEO Starter or Traffic Printer, the AI readiness card with those plans or the Agentic package · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Run the Technical Audit in Ryze, look at the **LLM Optimization Score**, and click **Fix** on the site-wide checks: the agent unblocks AI crawlers in robots.txt, adds llms.txt where your platform allows it and writes the structured data that tells assistants who you are. The next scan confirms each fix.
+
+<CardGroup cols={3}>
+  <Card title="1. Scan" icon="magnifying-glass">
+    robots.txt, llms.txt and schema.
+  </Card>
+  <Card title="2. Fix" icon="wand-magic-sparkles">
+    The agent edits your site.
+  </Card>
+  <Card title="3. Confirm" icon="rotate">
+    The next scan re-checks it.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | What it gives Ryze | Required |
+|---|---|---|
+| [Google Search Console](/integrations/google-search-console) | Picks your top pages by search impressions for the audit; without it, pages come from your sitemap | Recommended |
+| [Shopify](/integrations/shopify) with a [Shopify custom app](/integrations/shopify-custom-app) | Theme files — robots.txt and structured data live there | To fix a Shopify store |
+| [WordPress](/integrations/wordpress), [Webflow](/integrations/webflow) or [GitHub](/integrations/github) | Where the agent applies fixes on other sites | To fix those sites |
+| [Google Analytics](/integrations/google-analytics), [PostHog](/integrations/posthog) or the [Ryze Pixel](/paid-ads/ryze-pixel) | Visits each AI assistant sends you, so you see the effect | Optional |
+
+Without a connected site, the agent can't change anything — it gives you the exact rule, file or markup and where to put it.
+
+## Steps
+
+<Steps>
+  <Step title="Run the audit and read the LLM Optimization Score">
+    Open **Website → Technical Audit** and click **Run Scan**. The audit checks up to 300 of your top pages and gives four scores. The one for AI search is **LLM Optimization Score** — *llms.txt, AI crawlers, structured data*.
+
+    Switch to **By issue**. The issues behind that score are **AI crawler blocked in robots.txt**, **llms.txt missing** and **Organization + WebSite schema on homepage** for the whole site, plus **Product schema incomplete**, **FAQPage schema missing** and **Article schema incomplete** on single pages. Expand a row to see the fix and the evidence — for robots.txt, exactly which crawlers are disallowed.
+
+    <Frame caption="Website → Technical Audit → By issue, with the blocked crawlers listed">
+      <img src="/images/how-to/aiready-audit.png" alt="Technical Audit with LLM Optimization Score 38 and the AI crawler blocked in robots.txt issue expanded: robots.txt disallows GPTBot, ClaudeBot, CCBot" />
+    </Frame>
+  </Step>
+  <Step title="Check which AI crawlers the audit looks for">
+    Click the **?** icon in the tab bar to open **What we check**. For robots.txt, Ryze reads your live file and tests whether these crawlers may open your homepage: **GPTBot**, **OAI-SearchBot**, **ClaudeBot**, **anthropic-ai**, **PerplexityBot**, **Google-Extended** and **CCBot**. Blocking any of them is a **Warning**; blocking Googlebot or a robots.txt that returns a server error is **Critical**.
+
+    For llms.txt, the audit opens `yourdomain.com/llms.txt` and expects a plain-text file with content. An HTML page at that address doesn't count.
+
+    <Frame caption="What we check: llms.txt, JSON-LD schema and robots.txt">
+      <img src="/images/how-to/aiready-what-we-check.png" alt="What we check dialog listing LLMs.txt, JSON-LD Schema, Robots.txt, Sitemap and SSL checks" />
+    </Frame>
+  </Step>
+  <Step title="Fix all site-wide checks at once">
+    Switch to **By page**. The first row, **Site-wide checks**, holds robots.txt, llms.txt, homepage schema, sitemap and HTTPS. Expand it to see what failed and what passed, then click **Fix**.
+
+    <Frame caption="By page → Site-wide checks: three AI checks fail, sitemap and HTTPS pass">
+      <img src="/images/how-to/aiready-sitewide.png" alt="Site-wide checks row expanded with AI crawler blocked, llms.txt missing and Organization schema warnings, Sitemap and SSL passed" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Check my live robots.txt, llms.txt and homepage schema. Tell me which AI crawlers are blocked, what's missing, and fix what you can on my site." />
+  </Step>
+  <Step title="Let the agent fix it on your platform">
+    The agent panel opens with the task filled in. The agent first checks what your connection lets it change, says so in one line, fixes what it can and checks the live site. What it can do depends on the platform:
+
+    - **Shopify:** robots.txt is edited in the theme (`robots.txt.liquid`) — the agent removes only the rule that blocks AI crawlers. Organization and WebSite schema go into a new theme snippet, after checking the theme doesn't already output them. Both need theme access, which comes with the [Shopify custom app](/integrations/shopify-custom-app). A Shopify theme can't serve a file at `/llms.txt`, and the agent tells you so instead of faking it.
+    - **WordPress (self-hosted):** robots rules live in plugin settings, so you get the exact rule to remove. For llms.txt the agent proposes a plugin and installs it only after you say yes. If Yoast or Rank Math already outputs schema, the agent checks that before adding anything.
+    - **Webflow and WordPress.com:** robots.txt, llms.txt and head code aren't reachable through their APIs — you get step-by-step instructions.
+    - **GitHub-built sites:** the agent edits robots.txt, adds llms.txt and the schema as files in your repo; they go live with your next deploy.
+
+    <Frame caption="The agent's report: what it fixed on Shopify and what is left to you">
+      <img src="/images/how-to/aiready-fix.png" alt="Agent panel: robots.txt rule removed, Organization and WebSite schema added, llms.txt not possible on a Shopify theme" />
+    </Frame>
+  </Step>
+  <Step title="Add schema to products, articles and FAQs">
+    Back on **By issue**, click **Fix** on **Product schema incomplete** (name, image, brand and offers), **Article schema incomplete** (author and publish date) and **FAQPage schema missing**. The agent works only on the pages listed in the issue. Background: [structured data for AI search](/ai-visibility/structured-data-for-ai).
+  </Step>
+  <Step title="Confirm it worked">
+    Click **Run Scan** again, or wait for the weekly scan on SEO Starter and Traffic Printer. Fixed issues disappear; an issue that still fails after the agent marked it delivered is reopened.
+
+    With **Agentic** in your plan, the **AI readiness** card on the **AI Visibility** page shows the same three site checks — **Lets every AI in**, **Introduces your business** and **Describes your business** — each as **Yes**, **Missing** or **Blocked**, with **Fix with the agent** when one fails.
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+- **What the agent changes.** Fixes touch your live site: theme files, plugin settings or repo files. On Webflow it asks before publishing, because a publish republishes the whole site.
+- **Blocking on purpose.** If you block a crawler deliberately — for example, a training crawler — open the issue's **⋯** menu and choose **Acknowledge**. It stops counting against you and shows as **Acknowledged**; **Reopen** brings it back.
+- **Keep it checked.** On SEO Starter and Traffic Printer the audit re-scans every week, so a theme update that brings a block back shows up again. To watch the result, schedule **AI traffic report** from **Automations → Templates → Agentic** with **Every month** — AI visits by assistant, top landing pages and conversions over 90 days. See [Automations](/agent/schedules).
+
+## What you get
+
+- The exact AI crawlers your robots.txt blocks, unblocked without touching your Google rules
+- An llms.txt at your site root where your platform can serve one, and an honest answer where it can't
+- Organization, WebSite, Product, Article and FAQPage structured data on the pages that need it
+- A weekly check that catches new blocks
+
+## If it didn't work
+
+- **The scan finds no pages or fails.** Check the **Domain** in **Workspace Settings → Workspace**, and whether bot protection (Cloudflare, Wordfence, a firewall) blocks automated requests. See [Crawl errors](/troubleshooting/crawl-errors).
+- **robots.txt still shows as blocked after the fix.** Caching or a CDN can keep serving the old file for a while. Open `yourdomain.com/robots.txt` yourself, then run the scan again.
+- **The agent only gave instructions.** No site is connected, or the connection can't reach that setting. On Shopify, add the [custom app](/integrations/shopify-custom-app) for theme access.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How long does it take AI chatbots to pick up new or changed pages?">
+    There's no fixed time, and no tool can speed it up on the assistants' side; unblocked crawlers and a valid sitemap make sure they can read the page when they come. To see when it happens, track the questions your buyers ask on **AI Visibility**: each prompt shows **Your pages in the answers** — which of your pages each assistant cites.
+  </Accordion>
+  <Accordion title="Should I allow OAI-SearchBot in robots.txt?">
+    Yes, if you want to appear in ChatGPT search answers. OpenAI uses OAI-SearchBot for search and GPTBot for model training, and you can allow one while blocking the other. Ryze flags a block on either; if you block GPTBot on purpose, **Acknowledge** that issue.
+  </Accordion>
+  <Accordion title="Does Perplexity need anything different?">
+    The same basics: PerplexityBot must be allowed in robots.txt, and pages should be readable and well-structured. The audit checks PerplexityBot together with the other AI crawlers.
+  </Accordion>
+  <Accordion title="Does llms.txt actually help?">
+    No major AI provider has confirmed it reads llms.txt, so treat it as cheap insurance, not a ranking factor. Crawler access and structured data matter more. See [llms.txt: what it is and whether it helps](/ai-visibility/llms-txt).
+  </Accordion>
+  <Accordion title="How do I optimize a WordPress site for AI search?">
+    Connect [WordPress](/integrations/wordpress) with an application password, run the audit and click **Fix**. On self-hosted WordPress the agent can install an llms.txt plugin with your OK and add schema to posts; robots rules come as instructions.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Get recommended by ChatGPT" icon="comments" href="/how-to/get-recommended-by-chatgpt-ai-overviews">
+    Track buyer questions and write pages for the ones you miss.
+  </Card>
+  <Card title="Fix technical SEO errors" icon="screwdriver-wrench" href="/how-to/fix-technical-seo-errors">
+    The rest of the audit, from broken pages to canonicals.
+  </Card>
+</CardGroup>
