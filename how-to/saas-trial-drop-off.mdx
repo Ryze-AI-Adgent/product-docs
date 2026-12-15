@@ -1,0 +1,143 @@
+---
+title: "How to find where SaaS trials drop off with Ryze"
+sidebarTitle: "Find where trials drop off"
+description: "Connect PostHog and Stripe, run the Where trials drop off template, and see which step between signup, first value and paid loses the most people — with the fix and how to measure it, every month."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan (the ad steps need Paid Ads or Agency) · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect your product analytics and Stripe, then run **Where trials drop off** from the SaaS templates. Ryze builds the funnel from signup to first value to paid, names the step that loses the most people, shows what the users who pay do differently, and ends with one fix and how to measure it. Set it to **Every month** to see whether the fix worked.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    PostHog and Stripe.
+  </Card>
+  <Card title="2. Find the leak" icon="filter">
+    Where trials drop off, once.
+  </Card>
+  <Card title="3. Fix and repeat" icon="rotate">
+    One fix, checked every month.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [PostHog](/integrations/posthog) | Signups and what people do in your product — the funnel steps | Yes, or Mixpanel / Amplitude |
+| Stripe (see [Integrations](/integrations/overview)) | Which trials became paying subscriptions | Yes |
+| [Mixpanel](/integrations/mixpanel) or [Amplitude](/integrations/amplitude) | The same product events, if you don't use PostHog | Instead of PostHog |
+| [Google Ads](/integrations/google-ads) and [Meta Ads](/integrations/meta-ads) | Which campaigns bring trials, and retargeting people who went quiet | For the ad steps |
+
+Trials leak inside the product, so Google Analytics alone isn't enough here: it sees visits and signups, not what happens after login.
+
+## Steps
+
+<Steps>
+  <Step title="Connect product analytics and Stripe">
+    Open **Integrations** in the sidebar. **PostHog** is under **Analytics** — paste a personal API key that starts with `phx_`, pick your host and the **Project**. **Stripe** is under **Commerce & CMS** and accepts only a **Restricted API key** (`rk_live_…` or `rk_test_…`) with **Read** access, so Ryze can read subscriptions, invoices and customers but can't change anything in Stripe. Pick **Connected** to check both show **Connected**.
+
+    <Frame caption="Integrations → Connected: PostHog, Stripe and the ad accounts">
+      <img src="/images/how-to/trials-integrations.png" alt="Integrations page filtered to Connected with PostHog, Stripe, Google Ads and Meta Ads" />
+    </Frame>
+  </Step>
+  <Step title="Check the events the funnel needs">
+    Ryze needs three things: a signup event, at least one event that means "got value" — a first report, a first project, an invited teammate — and an email or user ID that also appears on the Stripe customer, so a trial can be matched to a payment. If you don't know which event marks first value, leave it to the template: it picks the event that best predicts paying and tells you which one it chose.
+  </Step>
+  <Step title="Run Where trials drop off">
+    Open **Automations** in the sidebar and click **Templates**. A workspace set up as SaaS sees **Pipeline that turns into revenue** first in the banner; otherwise use the arrows. Click **Explore 21 tasks**. **Where trials drop off** is in **What matters most** at the top. Click the arrow on its **Every month** button and choose **Run once** to see the result now.
+
+    <Frame caption="Templates → SaaS: Run once is in the button's menu">
+      <img src="/images/how-to/trials-saas.png" alt="SaaS templates page, What matters most, Where trials drop off card with the Run once menu open" />
+    </Frame>
+
+    The agent panel opens on the right. Ryze takes the last 60 days and builds the funnel from signup to first value to paid, finds the step that loses the most people, and compares what converted users did in their first session with everyone else. It finishes with the fix for the worst step and the number to watch.
+
+    <Frame caption="Example result: the trial funnel, the biggest drop and the fix">
+      <img src="/images/how-to/trials-panel.png" alt="Agent panel with a funnel table from signup to paid, the biggest drop between connecting a data source and the first report, and a proposed fix" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Build my trial funnel for the last 60 days from PostHog and Stripe: signup, connected a data source, created the first report, paid. Show how many people each step loses, how fast the ones who paid reached the first report, and the one change most likely to raise trial-to-paid." />
+  </Step>
+  <Step title="Fix the step that leaks">
+    In the same SaaS collection, pick the **Website** chip. Use the template that matches where your funnel breaks:
+
+    - **Fix my onboarding** — the first five minutes in your product: where new users stall, how long each step takes and the three changes most likely to raise activation.
+    - **Make my pricing page convert** — when people reach the pricing page and don't start paying: plans, wording and proof checked against what visitors do.
+    - **Win back cancelled customers** — when people pay once and cancel: cancellations from Stripe grouped by cause and a three-email win-back sequence. It sends nothing; you get the groups and the emails to review.
+
+    <Frame caption="Templates → SaaS → Website">
+      <img src="/images/how-to/trials-website.png" alt="Website shelf of the SaaS collection with Fix my onboarding, Make my pricing page convert and Win back cancelled customers" />
+    </Frame>
+  </Step>
+  <Step title="Bring back trial users who went quiet">
+    With Meta Ads connected, pick the **Ads** chip and run **Retarget trial users who went quiet**. Ryze sizes the audience of people who signed up and stopped coming back, excludes paying customers and writes three ads — the main job your product does, a customer result and a help offer — with a budget and frequency cap. It builds the campaign as a draft. More in [How to set up retargeting campaigns](/how-to/set-up-retargeting-campaigns).
+  </Step>
+  <Step title="Check every month that the fix worked">
+    Back on **Where trials drop off**, click the main button **Every month**. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack; the card then shows **Active** and **Manage**. Each run rebuilds the funnel, so you see whether the step you fixed now keeps more people — and which step is the new worst one.
+
+    <RunInRyze label="Or ask in your own words" prompt="Compare my trial funnel for the last 30 days with the 30 days before. Did the share of trials that reach first value within 24 hours go up, and did trial-to-paid in Stripe follow?" />
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+Building the funnel only reads PostHog and Stripe; Stripe stays read-only because of the restricted key. PostHog can be changed — for example, saving the funnel as an insight — only when you ask. New ad campaigns are drafts, and win-back emails are only shown to you. Whether the agent asks before a change depends on the approvals button in the message box: **Skip** lets it act on its own, **Approve write & delete** asks first — see [Tool approvals](/agent/chat#tool-approvals). Automations run without an approval step; changes they propose land in **Home → Needs you** — see [Inbox and approvals](/agent/approvals).
+
+## What you get
+
+- Your trial funnel from signup to first value to paid, with how many people each step loses
+- The event that best predicts paying, if you didn't have a clear "first value" yet
+- What paying users do in their first session that others don't
+- One fix for the worst step and the number that shows whether it worked
+- A monthly check that tells you where trials leak now
+
+## If it didn't work
+
+- **"Paid" is empty or tiny.** Trials and Stripe customers aren't matched. Make sure the email or user ID you send to PostHog is also on the Stripe customer, then run again.
+- **The funnel stops after signup.** PostHog has no events from inside your product, only page views. Add events for the key actions — first project, first report, invite — and wait a week for data.
+- **Stripe doesn't connect.** Ryze accepts only restricted keys that start with `rk_live_` or `rk_test_`; secret (`sk_`) and publishable (`pk_`) keys are refused. Create a restricted key with **Read** on the listed resources.
+- **PostHog shows no projects.** Give the personal API key read access to the project, including the **Query** and **Insight** scopes, and reconnect.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I improve free trial conversion?">
+    Find the one step that loses the most people before you change anything. For most products the leak is between signup and first value, not at the paywall. **Where trials drop off** names that step, and **Fix my onboarding** gives the changes most likely to move it.
+  </Accordion>
+  <Accordion title="How do I track trial signups as conversions in Google Ads?">
+    Make the trial start a conversion action and send it once per signup. Run **Check that tracking works** from **Just getting started** to see what Google Ads counts today. If the trial starts in your app, send `start_trial` — and later `subscribe` — from your backend through the [Ryze Pixel](/paid-ads/ryze-pixel) server API. More in [How to check your conversion tracking](/how-to/check-conversion-tracking).
+  </Accordion>
+  <Accordion title="Which campaigns bring trials that actually pay?">
+    Run **Cost per paying customer** from the SaaS collection. It matches ad spend by campaign to the accounts that paid, not to signups — see [How to get B2B leads and track cost per customer](/how-to/b2b-leads-cost-per-customer). **Find spend with no signups** lists campaigns and keywords that spend without bringing a single trial.
+  </Accordion>
+  <Accordion title="What if I use Mixpanel or Amplitude instead of PostHog?">
+    Connect it instead. The template card shows PostHog, but the agent reads funnels and events from Mixpanel and Amplitude too — run the template or ask in your own words and name the tool.
+  </Accordion>
+  <Accordion title="Does this use my credits?">
+    Yes, templates and automations are billed like any agent work — see [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="B2B leads and cost per customer" icon="users" href="/how-to/b2b-leads-cost-per-customer">
+    What each paying customer cost, by campaign.
+  </Card>
+  <Card title="Set up retargeting campaigns" icon="arrows-rotate" href="/how-to/set-up-retargeting-campaigns">
+    Bring back people who left without converting.
+  </Card>
+  <Card title="Increase website conversion rate" icon="arrow-trend-up" href="/how-to/increase-website-conversion-rate">
+    Fix the pages people leave before signing up.
+  </Card>
+  <Card title="Check your conversion tracking" icon="crosshairs" href="/how-to/check-conversion-tracking">
+    Make sure every trial is counted once.
+  </Card>
+</CardGroup>

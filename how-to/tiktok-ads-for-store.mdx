@@ -1,0 +1,150 @@
+---
+title: "How to run TikTok ads for a store with Ryze"
+sidebarTitle: "Run TikTok ads for a store"
+description: "Connect TikTok Ads and Shopify, get creator-style scripts for your best seller, and Ryze checks your pixel, uploads the videos and builds the campaign, ad group and ads after you approve — then reports purchases and ROAS per ad."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 20 minutes to set up, plus filming · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect TikTok Ads and Shopify, run **Creator-style ads for TikTok** from the **Online store** templates and film the scripts you like. Then ask the agent to launch them: it checks that your TikTok pixel records purchases, uploads the videos from **Media** and builds the campaign, ad group and ads switched off — only after you approve. Two weeks later, ask for purchases and ROAS per ad and keep the winners.
+
+<CardGroup cols={3}>
+  <Card title="1. Scripts" icon="clapperboard">
+    Five creator-style scripts for your best seller.
+  </Card>
+  <Card title="2. Build and approve" icon="circle-check">
+    Pixel checked, campaign built switched off.
+  </Card>
+  <Card title="3. Measure" icon="chart-line">
+    Purchases and ROAS per ad, next to Shopify orders.
+  </Card>
+</CardGroup>
+
+On TikTok the video does the targeting: an ad that looks like a creator's post and shows the product in the first two seconds usually beats a polished brand spot. So this workflow spends its effort on the scripts and the purchase tracking.
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [TikTok Ads](/integrations/ad-platforms#tiktok-ads) | Advertiser accounts, pixels, campaigns, ad groups, ads, video uploads and reports | Yes |
+| [Shopify](/integrations/shopify) or [WooCommerce](/integrations/woocommerce) | Your best sellers, reviews and orders to compare with TikTok's numbers | Recommended |
+| [Media](/workspaces/media) | The videos you filmed, so the agent can upload them to TikTok | To launch your own videos |
+
+## Steps
+
+<Steps>
+  <Step title="Connect TikTok Ads">
+    Open **Integrations** in the sidebar, pick **Advertising** and click **Connect** on **TikTok Ads**. Sign in with your TikTok for Business login and approve every permission. Ryze sees every advertiser account that login can reach — choose the one the agent uses by default under [Agent default accounts](/integrations/multiple-accounts#agent-default-accounts), or name it in your message.
+  </Step>
+  <Step title="Make the agent ask before it changes anything">
+    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. The button then shows **Writes**: the agent reads TikTok Ads freely but stops before it uploads, creates, edits or deletes anything. See [Tool approvals](/agent/chat#tool-approvals).
+  </Step>
+  <Step title="Get creator-style scripts">
+    Open **Automations** in the sidebar and click **Templates**, then open the **Online store** collection and pick the **Social** chip. On **Creator-style ads for TikTok**, open the **Run** button and choose **Run once**.
+
+    <Frame caption="Templates → Online store → Social: Run once on Creator-style ads for TikTok">
+      <img src="/images/how-to/tiktok-store.png" alt="Online store templates, Social chip, Run menu open on Creator-style ads for TikTok with Run once and Repeat options" />
+    </Frame>
+
+    The agent names your best seller and the buyer your site and reviews describe, then writes five scripts of 15 to 30 seconds: the hook in the first two seconds, the demo, the proof and the call to action, with notes on framing and what the creator should say in their own words.
+
+    <Frame caption="Scripts in the agent panel">
+      <img src="/images/how-to/tiktok-scripts.png" alt="Agent panel naming the travel mug and its buyer, with two scripts broken into hook, demo, proof and call to action" />
+    </Frame>
+  </Step>
+  <Step title="Film the videos and put them in Media">
+    Film two or three scripts on a phone, vertical. Then open **Media** in the sidebar and click **Upload** — MP4, MOV and WebM are accepted.
+
+    No one to film? Ryze can render UGC-style 9:16 videos where an AI presenter holds your real product — see [How to make video ads from your product photos with Ryze](/how-to/video-ads-from-product-photos). Those land in **Ads → Ad Creatives** and launch the same way.
+  </Step>
+  <Step title="Ask the agent to build the campaign">
+    Tell the agent which videos to use, the country, the daily budget and the product page. Before it builds, it checks that a TikTok pixel on your ad account records **Purchase** events, so the campaign can optimize for sales rather than clicks.
+
+    <RunInRyze label="Or ask in your own words" prompt="Launch my two newest videos in Media as TikTok ads for my best seller. Check first that my TikTok pixel records purchases. United States, $40 a day, send people to the product page. Create the campaign, ad group and ads switched off and show me the plan before you change anything." />
+
+    Because the button is on **Writes**, the agent lists what it will create — the video uploads, the campaign, the ad group and the ads — and stops above the message box with **Agent wants to run N tools**. Click **Review** to see each change, then **Approve all**, or **Deny all** to stop.
+
+    <Frame caption="The agent waits for your approval before it writes to TikTok Ads">
+      <img src="/images/how-to/tiktok-approve.png" alt="Agent reply confirming the pixel records purchases and listing two video uploads, a campaign, an ad group and two video ads, with the approval bar showing Review, Deny all and Approve all" />
+    </Frame>
+
+    Check the result in TikTok Ads Manager and switch it on there, or tell the agent "turn it on".
+  </Step>
+  <Step title="Measure after two weeks">
+    Ask how the ads are doing. The agent runs TikTok's own reports for spend, CTR, CPC, purchases and ROAS by ad, and compares them with the orders in your store for the same days.
+
+    <Frame caption="Purchases and ROAS per ad, next to Shopify orders">
+      <img src="/images/how-to/tiktok-results.png" alt="Agent reply with a table of two TikTok ads by spend, CTR, CPC, purchases and ROAS, Shopify orders for the same period and a proposal to pause the weaker ad" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="How are my TikTok ads doing over the last 14 days? Show spend, CTR, CPC, purchases and ROAS for each ad, compare with my store's orders for the same days, and propose which ads to pause and which script to test next. Change nothing yet." />
+
+    Answer in the same chat — "pause Receipt" — and each change goes through the same approval bar.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **What changes:** only what you approve while the button is on **Writes**. Ask for new campaigns, ad groups and ads to be created switched off, as in the prompt above.
+- **Undo:** pause anything in TikTok Ads Manager, or ask the agent to pause it. Deleting on TikTok is permanent, so pause rather than delete.
+- **Repeat the check:** ask the agent to send the same report every Monday. It becomes an [automation](/agent/schedules) that sends the result by email or Slack; changes it proposes still need your approval.
+- **Fresh scripts every month:** on **Creator-style ads for TikTok**, open the **Run** button and pick **Every month** under **Repeat**.
+- **See TikTok next to other channels:** spend, clicks and CPC appear on the **Ads Performance** dashboard — see [Analytics dashboards](/analytics/performance).
+
+## What you get
+
+- Five creator-style scripts built on your real best seller and what buyers say in reviews
+- A confirmed answer on whether your TikTok pixel records purchases, before you spend
+- A campaign, ad group and video ads in TikTok Ads Manager, switched off until you're ready
+- Purchases and ROAS per ad, checked against your store's orders
+
+## If it didn't work
+
+- **The agent says no pixel records purchases.** Add the TikTok pixel to your store with the Purchase event, or send purchases from Ryze's servers: [Ryze Pixel](/paid-ads/ryze-pixel#add-destinations) → **Destinations** → **Add destination** → **TikTok Ads**, with an access token from TikTok Ads Manager → Tools → Events → Data sources → your pixel → Settings → Generate Access Token. If your store already sends purchases to TikTok server-side, don't add both — purchases would count twice.
+- **The agent can't create the ad because there's no identity.** TikTok ads post as a TikTok account. Link your brand's TikTok account to the ad account in TikTok Ads Manager, then ask again.
+- **The agent asks which ad account to use.** Several are connected. Answer in chat, or set an [agent default account](/integrations/multiple-accounts#agent-default-accounts).
+- **An advertiser account is missing.** The login you connected can't reach it. Ask the owner to add you in TikTok Business Center, or connect another login — see [Connect other ad platforms](/integrations/ad-platforms#troubleshooting-all-platforms).
+- **It built something without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete** for next time.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Are TikTok ads worth it for an online store?">
+    Usually when the product shows well on video in a few seconds and the price suits an impulse buy. The honest answer comes from a two-week test with purchase tracking working: ask the agent for ROAS per ad and compare it with your store's orders for the same days.
+  </Accordion>
+  <Accordion title="What are the TikTok ads campaign setup steps?">
+    TikTok has three levels: a campaign with the goal, an ad group with the country, audience, placement and budget, and ads with the video, the TikTok account they post as and the link. The agent builds all three for you and lists them before anything is created.
+  </Accordion>
+  <Accordion title="How much budget should a small store start with on TikTok?">
+    TikTok sets its own minimum daily budgets and changes them, so check them in TikTok Ads Manager. In practice the budget has to buy enough purchases in two weeks to compare two or three videos. Tell the agent your limit — it plans within it and states the budget before it builds.
+  </Accordion>
+  <Accordion title="Do I need to use TikTok Ads Manager at all?">
+    Only to switch the campaign on if you prefer to do that yourself, and to link your TikTok account as the identity ads post from. Building, reading reports and pausing ads can all be done by asking the agent.
+  </Accordion>
+  <Accordion title="Does this work for TikTok Shop and Shopify?">
+    Yes for Shopify: connect it and the agent picks your best seller and reads the orders. For TikTok Shop, the agent can read GMV Max campaign results separately — TikTok keeps them out of its regular reports, so ask for them by name.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Make video ads from product photos" icon="video" href="/how-to/video-ads-from-product-photos">
+    UGC-style 9:16 videos with your real product.
+  </Card>
+  <Card title="Check your conversion tracking" icon="crosshairs" href="/how-to/check-conversion-tracking">
+    Make sure every platform counts real purchases.
+  </Card>
+  <Card title="Create and refresh ad creatives" icon="images" href="/how-to/create-and-refresh-ad-creatives">
+    New angles before the old ads wear out.
+  </Card>
+  <Card title="Best hours and days for your ads" icon="clock" href="/how-to/best-hours-days-devices-for-ads">
+    When your TikTok and other ads sell best.
+  </Card>
+</CardGroup>

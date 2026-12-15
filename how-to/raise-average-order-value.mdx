@@ -1,0 +1,140 @@
+---
+title: "How to raise average order value with Ryze"
+sidebarTitle: "Raise average order value"
+description: "Connect Shopify and Ryze reads your orders, finds what customers buy together and proposes bundles, a free-shipping threshold and add-ons with the expected lift — then sets up only what you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Average order value is revenue divided by orders, and it grows when more orders carry a second item. Connect Shopify, run **Raise my average order** from the **Online store** collection in Templates, approve the bundles and add-ons you like, and track the result with the **Weekly store report**.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Your Shopify store.
+  </Card>
+  <Card title="2. Run" icon="play">
+    **Raise my average order**, once.
+  </Card>
+  <Card title="3. Approve and track" icon="circle-check">
+    Only the ideas you like, then a weekly report.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Shopify](/integrations/shopify) | Orders, products and what sells together; writes approved changes to your store | Yes |
+| [Shopify Custom App](/integrations/shopify-custom-app) | Extra access you choose yourself — for example discounts — and theme file edits | Only if you want Ryze to set those up for you |
+| [Google Analytics](/integrations/google-analytics) | Average order value and revenue by channel from your analytics | Optional |
+
+## Steps
+
+<Steps>
+  <Step title="Connect Shopify">
+    Open **Integrations** in the sidebar and connect **Shopify** with your `.myshopify.com` domain. The standard connection lets Ryze read orders and edit products, collections and pages — enough for bundles and add-ons. See [Connect Shopify](/integrations/shopify).
+  </Step>
+  <Step title="Open the Online store collection">
+    Open **Automations** in the sidebar and click **Templates**. On the **Online store** banner — it reads **Sell more, spend less on ads**; use the arrows if another slide is showing — click **Explore 27 tasks**, then pick the **Website** chip.
+
+    **Raise my average order** lives only in this collection, so you won't find it by searching the main Templates page.
+
+    <Frame caption="Online store → Website: Raise my average order with the Run menu open">
+      <img src="/images/how-to/aov-store.png" alt="Online store collection, Website chip, Raise my average order card with Run once and Repeat options" />
+    </Frame>
+  </Step>
+  <Step title="Run Raise my average order">
+    Click **Run** on the card and choose **Run once**. The agent opens in a side panel and looks at three things in your store:
+
+    - **Where your average order sits** and how many orders have a single item
+    - **What customers buy together** — the pairs worth turning into a bundle or an add-on
+    - **What shipping costs you**, to see where a free-shipping threshold pays for itself
+
+    It comes back with bundles, a free-shipping threshold and add-ons that fit your catalogue, each with the expected lift per order.
+
+    <Frame caption="The agent's answer: average order, products bought together and three proposals with expected lift">
+      <img src="/images/how-to/aov-panel.png" alt="Agent panel with the Raise my average order prompt, a bought-together table and proposals for a bundle, a free-shipping threshold and an add-on" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="What's my average order value for the last 90 days, and which products do customers most often buy together? Suggest two bundles and a free-shipping threshold just above my typical order, with the expected lift of each." />
+  </Step>
+  <Step title="Approve what goes into your store">
+    Reply with the ideas you want. Before writing anything, the agent lists exactly what it will change — for example, a new bundle product and a "Complete the set" line on product pages. With the approvals button in the message box on **Writes**, you then click **Approve all**, or **Review** to go through each change.
+
+    <Frame caption="The agent lists the store changes and waits for approval">
+      <img src="/images/how-to/aov-approve.png" alt="Agent panel listing a new bundle product and an add-on line on mug pages, with Agent wants to run 2 tools and Approve all" />
+    </Frame>
+
+    Discounts and shipping rules are different. The standard Shopify connection has no access to discounts, so Ryze tells you which access is missing and either gives you the exact settings to enter in your Shopify admin or sets the rule up after you add that access through a [custom app](/integrations/shopify-custom-app). The same goes for adding blocks to cart or product templates in your theme. Shopify's checkout itself can't be edited by Ryze.
+  </Step>
+  <Step title="Track the average order every week">
+    On **Templates**, pick the **Website** chip, type `store` in the search and click **Every week** on **Weekly store report**. Every week you get revenue, orders, average order value and refunds against the week before, plus the products that moved — so you can see whether the bundle and the threshold are doing their job.
+
+    <Frame caption="Templates → Website: Weekly store report on a schedule">
+      <img src="/images/how-to/aov-report.png" alt="Weekly store report card marked Active with a Manage button" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+Nothing changes in your store until you say so. The template ends with "Set up in the store only what I approve", and in chat the approvals button decides the rest: **Skip** lets the agent act on its own, **Writes** (**Approve write & delete**) asks before every change. See [Tool approvals](/agent/chat#tool-approvals).
+
+**Raise my average order** is a one-off task. To revisit it regularly, open its **Run** menu and pick **Every month** under **Repeat** — each run looks at your latest orders and proposes what to try next. The **Weekly store report** arrives by email or Slack; recipients are set on the automation, see [Automations](/agent/schedules).
+
+## What you get
+
+- Your current average order value and the share of single-item orders
+- Bundles, a free-shipping threshold and add-ons built from what your customers already buy together, each with an expected lift
+- Bundle products and add-on lines written into Shopify only after you approve
+- A weekly number that shows whether the average order is moving
+
+## If it didn't work
+
+- **The agent says it can't read orders.** Shopify isn't connected in this workspace, or it was connected in another one. Reconnect it under **Integrations** — see [Connect Shopify](/integrations/shopify).
+- **"Access denied" or a missing scope when setting up a discount or editing the theme.** The standard connection doesn't include that access. Add it through a [custom app](/integrations/shopify-custom-app), or make the change in your Shopify admin with the settings the agent gave you.
+- **The proposals are thin.** A young store with few orders has few products bought together. Ask the agent to work from your catalogue and prices instead, and run the template again once you have a couple of months of orders.
+- **The average order didn't move.** Give each change a few weeks and enough orders, and check that a bigger order didn't cost you conversion rate — the **Weekly store report** shows both orders and average order.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I increase average order value?">
+    Give shoppers a reason to add one more item: a bundle priced below the items bought separately, a free-shipping threshold set just above your typical order, and a relevant add-on next to the product they're already buying. **Raise my average order** picks these from your own order history, so the ideas match what your customers actually combine.
+  </Accordion>
+  <Accordion title="How do I find average order value in GA4?">
+    Ask Ryze in chat — for example, "What's my average order value in Google Analytics for the last 30 days, by channel?" With [Google Analytics](/integrations/google-analytics) connected, the agent pulls it from your property and compares channels. For store revenue, the **Weekly store report** reads it straight from Shopify.
+  </Accordion>
+  <Accordion title="Can Ryze create the bundles in Shopify?">
+    Yes, after you approve. The agent can create a bundle as a product and add lines to product pages through your Shopify connection. Discounts and shipping rules need discount access, which you can grant through a [custom app](/integrations/shopify-custom-app) — otherwise Ryze gives you the exact settings to enter yourself.
+  </Accordion>
+  <Accordion title="Will a free-shipping threshold hurt my conversion rate?">
+    It can if it's set too high. That's why the agent sets the threshold from your real order spread and shipping cost rather than a round number. Watch orders and average order together in the **Weekly store report** for a few weeks after the change. On the **Shopify CRO** plan, Ryze can also run done-for-you [A/B tests](/cro/ab-testing) on your store.
+  </Accordion>
+  <Accordion title="Does this use credits?">
+    Yes, like any agent task — see [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Increase Shopify sales" icon="store" href="/how-to/increase-shopify-sales">
+    Fix the funnel, product pages and emails.
+  </Card>
+  <Card title="Profit per product after ad spend" icon="coins" href="/how-to/profit-per-product-after-ad-spend">
+    Push the products that actually earn.
+  </Card>
+  <Card title="Recover abandoned carts" icon="cart-shopping" href="/how-to/recover-abandoned-carts">
+    Bring back people who almost bought.
+  </Card>
+  <Card title="Get a weekly marketing report" icon="envelope" href="/how-to/weekly-marketing-report">
+    All channels in one recap every week.
+  </Card>
+</CardGroup>
