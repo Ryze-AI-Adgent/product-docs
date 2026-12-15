@@ -16,9 +16,9 @@ You pay for the AI's thinking, not its plumbing. Every time the model reasons �
 
 ## How a message is charged
 
-Every AI step costs **0.5 credits**.
+An AI step costs **1 credit** on Ryze's main model. Simple, well-defined replies run on a lighter model at **0.5 credits** a step; deep work — audits, "why did sales drop", budget and strategy plans — runs on the strongest model at **1.5 credits** a step.
 
-There is no model to pick. Ryze chooses the right model for each reply, and the step price is the same whichever one it uses.
+There is no model to pick. Ryze chooses the model for each reply, and the coin icon under the reply shows what it cost.
 
 A simple reply is one step. When the AI pulls data or edits a campaign, it takes an extra step per round of tool results it reads — most tool calls are free.
 
@@ -37,10 +37,10 @@ Everything else the agent calls is free: Google Ads, Meta, GA4, Search Console, 
 
 ### Examples
 
-- **"Hey agent!"** → one step. **0.5 credits.**
-- **"What's my Google Ads spend this week?"** → pull data, then answer: two steps. **1 credit.**
-- **"Compare ROAS across my Meta and Google campaigns."** → a few rounds of reports, then the comparison: ~4 steps. **~2 credits.**
-- **"Generate 3 ad creatives for our spring launch."** → three creatives (7.5), a few steps, and 1.5 for each photo the agent generates. **Usually 10–15 credits.**
+- **"Hey agent!"** → one step on the lighter model. **0.5 credits.**
+- **"What's my Google Ads spend this week?"** → pull data, then answer: two steps. **1–2 credits.**
+- **"Compare ROAS across my Meta and Google campaigns."** → a few rounds of reports, then the comparison: ~4 steps. **~4 credits.**
+- **"Generate 3 ad creatives for our spring launch."** → three creatives (7.5), a few steps, and 1.5 for each photo the agent generates. **Usually 12–18 credits.**
 
 <Frame>
   <img src="/images/credits-used-breakdown.png" alt="Hovering the coin icon under an AI reply shows how many credits it used" />
@@ -48,7 +48,7 @@ Everything else the agent calls is free: Google Ads, Meta, GA4, Search Console, 
 
 ## Agent runs
 
-Work the agent does on its own — [automations](/agent/schedules), applying [Approvals](/agent/approvals), and agent tasks you start with **Fix with agent** — is billed the same way: 0.5 credits per AI step, plus the fixed-cost tools above. To see what an automation run cost, open the automation, click **Runs** and open the run — **Credits** shows the total.
+Work the agent does on its own — [automations](/agent/schedules), applying [Approvals](/agent/approvals), and agent tasks you start with **Fix with agent** — is billed at 0.5 credits per AI step, plus the fixed-cost tools above. To see what an automation run cost, open the automation, click **Runs** and open the run — **Credits** shows the total.
 
 **Background research for Approvals is free.** The agent scanning your accounts for opportunities costs nothing — you only pay when you approve a fix and the agent goes to apply it. Research does pause while your organization's credit balance is at zero, so if proposals stop arriving, check your balance first.
 
@@ -107,6 +107,8 @@ The Usage page shows:
 - **Credits by day** — daily consumption trend.
 - **By workspace and by user** — who and what is spending.
 - **Credit caps** — a monthly credit limit per workspace, counted from your billing day. Leave it empty for no limit.
+- **Low balance alert** — on paid plans, the owner gets an email when credits drop below a number you set (100 by default). Switch off **Low balance email** to stop it.
+- **Auto top-up** — adds a credit pack automatically when the balance drops below a number you set, with a monthly limit.
 
 <Frame>
   <img src="/images/usage.png" alt="Usage page with credit balance, credits spent this period, credits by day, breakdown by workspace and user, and credit caps" />

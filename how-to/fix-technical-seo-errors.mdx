@@ -32,7 +32,7 @@ New to the audit? [How to grow organic traffic with Ryze](/how-to/grow-organic-t
 
 | Connect | What it gives Ryze | Required |
 |---|---|---|
-| [Google Search Console](/integrations/google-search-console) | Which pages get search traffic, so the audit checks the ones that matter | Yes |
+| [Google Search Console](/integrations/google-search-console) | Which pages get search traffic, so the audit checks the ones that matter | Recommended — without it, pages come from your sitemap |
 | [Shopify](/integrations/shopify) | Titles, meta descriptions and image alt text on products, collections, pages and articles | To fix a Shopify store |
 | [Shopify custom app](/integrations/shopify-custom-app) | Theme files (canonical tags, structured data, robots.txt) and 301 redirects | For theme and redirect fixes |
 | [WordPress](/integrations/wordpress), [Webflow](/integrations/webflow) or [GitHub](/integrations/github) | Where the agent applies fixes on other sites | To fix those sites |
@@ -111,7 +111,7 @@ New to the audit? [How to grow organic traffic with Ryze](/how-to/grow-organic-t
 - **The agent says it needs access.** Shopify theme files and redirects need the [Shopify custom app](/integrations/shopify-custom-app); WordPress SEO fields need an Administrator connection. Connect, then click **Fix** again.
 - **An issue reopened after the fix.** The live page still fails the check, often because a theme or app overwrites the change. Ask the agent to compare the live page with what it changed.
 - **Speed issues don't go away.** Page speed comes from real Chrome users over several weeks, so it moves slowly after a fix. Slow server response depends on your host.
-- **The audit is empty or asks for Search Console.** Connect [Search Console](/integrations/google-search-console) and click **Run Scan**.
+- **The audit is empty.** Check the workspace **Domain** and bot protection (see [Crawl errors](/troubleshooting/crawl-errors)), then click **Run Scan**.
 
 ## FAQ
 
