@@ -1,0 +1,145 @@
+---
+title: "How to plan a holiday sale with Ryze"
+sidebarTitle: "Plan a holiday sale"
+description: "Connect your store, ad accounts and email tool, and Ryze reviews your last sale, then plans Black Friday or your next holiday sale: discount, products, email and SMS calendar, ad budget per phase and site changes, with dates and owners."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan (the store and email steps work on any plan) · about 15 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Most holiday sales are planned the week before, so ads are still learning when the sale starts and emails go out late. Start with **How did my last sale go** to see what last year's sale actually earned. Then run **Plan my next sale**: Ryze builds one plan from your sales history, current stock and ad accounts, covering the discount, the products in and out, the email and SMS calendar, ads with a budget for each phase and the site changes. Then approve the drafts and let daily checks watch spend while it runs.
+
+<CardGroup cols={3}>
+  <Card title="1. Look back" icon="clock-rotate-left">
+    What last year's sale earned.
+  </Card>
+  <Card title="2. Plan" icon="calendar">
+    Offer, products, emails, ads, site.
+  </Card>
+  <Card title="3. Run" icon="circle-check">
+    Drafts you approve, checks every day.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Shopify](/integrations/shopify) | Orders, best sellers and stock, so the plan picks products you can actually ship | Yes |
+| [Meta Ads](/integrations/meta-ads) and [Google Ads](/integrations/google-ads) | Last sale's spend and results, and where the sale campaigns are created | Yes, for the ads phases |
+| [Klaviyo](/integrations/klaviyo), [Mailchimp](/integrations/mailchimp) or [Omnisend](/integrations/omnisend) | Past campaign results, and where the sale emails are created as drafts | Recommended |
+| [Brand](/agent/context) | Your tone of voice for emails and ad copy | Recommended |
+
+For Klaviyo, use a **Full Access** private key. With a read-only key Ryze can plan and write the emails but can't create them.
+
+## Steps
+
+<Steps>
+  <Step title="See how your last sale went">
+    Open **Automations** in the sidebar and click **Templates**. Type `last sale` in the search and click **Run** on **How did my last sale go**. The agent compares the promo with normal weeks: spend, orders, revenue, new customers and cost per result. If you don't give dates, it finds the sale from the jump in orders or discounts and states the dates in one line. You get what worked, what didn't and what to repeat.
+
+    <Frame caption="Templates → How did my last sale go: last year's sale against normal weeks">
+      <img src="/images/how-to/holiday-lastsale.png" alt="Templates page searched for last sale, with the agent panel comparing a Black Friday to Cyber Monday sale with normal weeks: spend, orders, revenue, new customers and cost per purchase" />
+    </Frame>
+  </Step>
+  <Step title="Run Plan my next sale">
+    On the **Templates** page, click **Explore 27 tasks** on the **Sell more, spend less on ads** banner and pick the **Website** chip. On **Plan my next sale**, click **Run**.
+
+    <Frame caption="Online store → Website: Plan my next sale with its run menu">
+      <img src="/images/how-to/holiday-store.png" alt="Online store templates, Website chip, with the run menu open on Plan my next sale: Run once, Every day, Every week, Every month" />
+    </Frame>
+  </Step>
+  <Step title="Check the sale plan">
+    The agent opens in a side panel. It plans for the next big sale date on the calendar, or your own recurring sale if your history shows one, and names the sale and dates in one line. Then you get one plan with dates and owners:
+
+    - **Discount**: the offer, checked against what last year's discount did to margin
+    - **Products in and out**: best sellers with enough stock, and items to keep at full price
+    - **Email and SMS calendar**: what goes out in the warm-up, on sale days and in the last call
+    - **Ads by phase**: budget per phase, with prospecting early enough to finish learning before the sale
+    - **Site changes**: banner, gift guide, free-shipping threshold and anything else needed before day one
+
+    <Frame caption="The sale plan: phases, budgets, offer, products and site changes">
+      <img src="/images/how-to/holiday-plan.png" alt="Agent panel with a Black Friday to Cyber Monday plan: warm-up, sale and last call with dates, ad budgets and emails, plus discount, products, ads and site changes" />
+    </Frame>
+
+    Correct anything in the same panel: "make it 15% off", "no SMS".
+
+    <RunInRyze label="Or ask in your own words" prompt="Plan my holiday sale for [dates]. Use last year's results and current stock to propose the discount, the products in and out, the email and SMS calendar, the ads with a budget for each phase and the site changes needed. Give me one plan with dates and owners and don't create anything yet." />
+  </Step>
+  <Step title="Keep the sale in one project">
+    Open **AI Marketer → Projects** and click **New project**. Name it, add the sale rules under **Context** (dates, discount, budget, what never goes on sale), pick a cover such as **Holiday campaign** and click **Create project**. The agent reads the context on every message in the project, and the reports, creatives and automations you make for the sale stay in one place. See [Projects](/agent/projects).
+
+    <Frame caption="Projects → New project: the sale rules go in Context">
+      <img src="/images/how-to/holiday-project.png" alt="New project sheet named Black Friday – Cyber Monday with sale rules in Context and the gift cover selected" />
+    </Frame>
+  </Step>
+  <Step title="Build the emails and ads as drafts">
+    In the project, ask the agent to build what the plan needs: the sale emails as drafts in your email tool, the Meta and Google Ads campaigns paused, and creatives in **Ad Creatives**. With **Approve write & delete** on (the approvals button in the message box shows **Writes**), every change stops at **Agent wants to run** with **Review**, **Deny all** and **Approve all**.
+
+    Set the discount code itself in Shopify and send yourself a test of every email before you schedule it. Switch the campaigns on when each phase starts.
+
+    <RunInRyze label="Or ask in your own words" prompt="Build my sale from the plan: create the warm-up, sale and last-call emails as drafts in Klaviyo, and the Meta and Google Ads campaigns for each phase, paused. Show me the list before you create anything." />
+  </Step>
+  <Step title="Watch it while the sale runs">
+    In **Templates → Ads**, click the main button on **Keep ad spend on budget** (**Every day**) to catch campaigns running ahead or behind, and on **Catch rejected ads the same day** so a disapproved sale ad doesn't sit dark for the weekend. Ryze sets each one up as an [automation](/agent/schedules) and sends the result by email or Slack. Inside the project, the **Automations** tab and **New automation** do the same. After the sale, run **How did my last sale go** again and keep the answer for next year.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **The templates only read.** **How did my last sale go** and **Plan my next sale** analyze and plan; nothing is created until you ask for it.
+- **The approvals button decides in chat.** With **Skip all approvals**, the default, the agent creates what you ask for without stopping. With **Approve write & delete** it asks before every change. See [Tool approvals](/agent/chat#tool-approvals).
+- **Nothing spends or sends on its own.** Ask for campaigns paused and emails as drafts; budget starts when you switch a campaign on, and an email goes out when you schedule it.
+- **Turning checks off.** After the sale, open **Automations** and pause or delete the daily checks. See [Automations](/agent/schedules).
+
+## What you get
+
+- Last sale's real numbers against normal weeks, with what to repeat
+- One sale plan with dates, owners, offer, products, email and SMS calendar, ad budget per phase and site changes
+- A project that holds the sale's rules, results and automations
+- Draft emails and paused campaigns you review before anything goes out, and daily checks while the sale runs
+
+## If it didn't work
+
+- **The plan has no numbers from last year.** Shopify gives apps only the last 60 days of orders unless the app has access to all orders. Connect Google Ads and Meta Ads, whose history goes back further, or give the agent last year's sale dates and results. On a [custom Shopify app](/integrations/shopify-custom-app), you can add the `read_all_orders` scope.
+- **It planned the wrong sale.** The agent picks the next big date on the calendar. Name the sale and the dates and it rebuilds the plan.
+- **Emails weren't created in Klaviyo.** The key is read-only. Create a **Full Access** key and reconnect Klaviyo.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What's a good holiday ads strategy for an online store?">
+    Split the sale into phases: a warm-up that builds audiences, the sale days with retargeting and higher budgets, and a last call. Put the money behind products that have stock and margin. **Plan my next sale** builds these phases from your own results instead of a generic calendar.
+  </Accordion>
+  <Accordion title="How early should I start Google and Meta ads for Q4?">
+    Early enough for new campaigns to finish learning before the sale, often one to two weeks. Raise budgets on sale days, especially on Search, where demand peaks. **How did my last sale go** shows if last year's campaigns started too late or ran out of budget.
+  </Accordion>
+  <Accordion title="What are good Black Friday marketing ideas for a Shopify store?">
+    Early access for subscribers, gift sets with a deeper discount, a gift guide, a free-shipping threshold and a last-call email. **Raise my average order** in the same **Website** chip proposes bundles and the threshold from what customers buy together.
+  </Accordion>
+  <Accordion title="Does planning the sale cost credits?">
+    Each run is billed like any agent work, including creatives and the daily checks. See [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Plan a month of email campaigns" icon="envelope" href="/how-to/plan-month-of-email-campaigns">
+    Keep the list warm before and after the sale.
+  </Card>
+  <Card title="Set up retargeting campaigns" icon="arrows-rotate" href="/how-to/set-up-retargeting-campaigns">
+    Bring back visitors who didn't buy during the sale.
+  </Card>
+  <Card title="Create and refresh ad creatives" icon="image" href="/how-to/create-and-refresh-ad-creatives">
+    Sale creatives from your product photos.
+  </Card>
+  <Card title="Increase Shopify sales" icon="store" href="/how-to/increase-shopify-sales">
+    Funnel fixes, product pages and emails between sales.
+  </Card>
+</CardGroup>
