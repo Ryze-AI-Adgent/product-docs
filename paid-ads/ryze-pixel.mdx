@@ -99,17 +99,17 @@ Every event needs an `event_id`, an `order_id` or a `timestamp` (epoch milliseco
 
 ## Add destinations
 
-Destinations are where events go. Ryze uses the ad accounts already connected under **Integrations**, so connect Meta, Google Ads, TikTok or GA4 there first.
+Destinations are where events go. Ryze uses the ad accounts already connected under **Integrations**, so connect Meta, Google Ads, TikTok, X Ads or GA4 there first.
 
 1. On the **Destinations** tab, click **Add destination** and pick a platform.
-2. Choose the account and, for Meta and TikTok, the dataset or pixel. **Create new "Ryze Pixel"** lets Ryze create one through the API so you do not touch Events Manager.
+2. Choose the account and, for Meta, TikTok and X, the dataset or pixel. **Create new "Ryze Pixel"** lets Ryze create one through the API so you do not touch Events Manager.
 3. Events are mapped to the platform's standard events by default. Click **Customize** to change a mapping, send a custom name, or stop sending a specific event.
 4. Click **Enable destination**, then **Send test event**. Meta and TikTok accept a test event code so the test never counts as real.
 
 Platforms you've connected but haven't added show **Not set up** with a **Set up** button.
 
 <Note>
-Nothing is forwarded until you add a destination — Ryze never turns one on by itself. If your store already sends the same events to that platform server-side (for example Shopify's Facebook & Instagram or Google & YouTube app, or another Conversions API setup), adding it here too will count purchases twice. Use Ryze as a destination only where nothing else sends server-side events, or switch the other source off.
+Nothing is forwarded until you add a destination — Ryze never turns one on by itself. Without an active plan, the pixel pauses collecting and forwarding; both resume on their own within 20 minutes of a plan becoming active. If your store already sends the same events to that platform server-side (for example Shopify's Facebook & Instagram or Google & YouTube app, or another Conversions API setup), adding it here too will count purchases twice. Use Ryze as a destination only where nothing else sends server-side events, or switch the other source off.
 </Note>
 
 Per platform:
@@ -118,6 +118,7 @@ Per platform:
 - **Google Ads** — conversion upload with gclid, gbraid and wbraid plus enhanced conversions. Ryze creates the conversion actions it needs. Google only accepts a conversion once its click is six hours old, so uploads run six hours after each event. Click-id uploads work right away. Enhanced conversions (hashed email) stay off until you accept Google's customer data terms once in Google Ads → Goals → Conversions → Settings; until then the destination shows **Customer data terms not accepted**. To send conversions that have no click id, also turn on enhanced conversions for leads in the same place.
 - **TikTok Ads** — Events API. Paste the access token generated on the pixel (TikTok Ads Manager → Tools → Events → Data sources → your pixel → Settings → Generate Access Token). One token covers every pixel of the ad account.
 - **Google Analytics 4** — Measurement Protocol into your data stream. Paste the API secret from Admin → Data streams → Measurement Protocol API secrets. GA4 sends no delivery receipts, so a sent event means Google accepted the request.
+- **X Ads** — Conversions API into the X Pixel of your ad account. If the account has no X Pixel or lacks a standard event, Ryze can create them.
 
 ## Reading the tabs
 
