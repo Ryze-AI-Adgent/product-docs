@@ -1,0 +1,137 @@
+---
+title: "How to define your ideal customer with Ryze"
+sidebarTitle: "Define your ideal customer"
+description: "Connect your CRM, run the Define who I should sell to template, and get a one-page ideal customer profile built from the clients who paid the most and stayed the longest — with ad targeting and an outreach opening line."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan (the ad steps need Paid Ads or Agency) · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+A useful ideal customer profile comes from the customers you already have, not from a guess. Connect your CRM and run **Define who I should sell to** from the Services templates. Ryze turns your best past clients — industry, size, buyer role, problem, what they paid — into a one-page profile with ad targeting and an outreach opening line.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Your CRM, plus Stripe if you bill there.
+  </Card>
+  <Card title="2. Run" icon="user-check">
+    Define who I should sell to.
+  </Card>
+  <Card title="3. Use it" icon="bullseye">
+    Pin the profile, then target it.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [HubSpot](/integrations/hubspot) | Contacts, companies and deals: who bought, their industry and size, who signed | Yes, or another CRM |
+| Salesforce, Pipedrive or [Zoho CRM](/integrations/zoho-crm) | The same records | Instead of HubSpot |
+| Stripe (see [Integrations](/integrations/overview)) | What each customer paid and how long they stayed | Recommended |
+| [Meta Ads](/integrations/meta-ads) or [LinkedIn Ads](/integrations/ad-platforms#linkedin-ads) | To turn the profile into a campaign | For the ad steps |
+
+## Steps
+
+<Steps>
+  <Step title="Connect your CRM">
+    Open **Integrations** in the sidebar. **HubSpot** and **Stripe** are under **Commerce & CMS**; **Salesforce**, **Pipedrive** and **Zoho CRM** are under **CRM**. Stripe accepts only a **Restricted API key** with **Read** access, so Ryze can't change anything there. Pick **Connected** to check everything shows **Connected**.
+
+    <Frame caption="Integrations → Connected: the CRM, Stripe and the ad accounts">
+      <img src="/images/how-to/icp-integrations.png" alt="Integrations page filtered to Connected with Google Analytics, HubSpot, Stripe, Meta Ads and LinkedIn Ads" />
+    </Frame>
+
+    Make sure closed deals in the CRM have an amount and a company — that is what "best client" is measured on.
+  </Step>
+  <Step title="Run Define who I should sell to">
+    Open **Automations** in the sidebar and click **Templates**. In the banner, find **A full calendar of booked calls** — use the arrows if another collection shows first. Click **Explore 18 tasks**. **Define who I should sell to** is the first card under **What matters most**. Click its **Run** button and choose **Run once**.
+
+    <Frame caption="Templates → Services → What matters most: Run once is in the button's menu">
+      <img src="/images/how-to/icp-services.png" alt="Services templates page with the Define who I should sell to card and its Run menu open" />
+    </Frame>
+  </Step>
+  <Step title="Read the profile and push back">
+    The agent panel opens on the right. Ryze groups your past clients, treats the ones who paid the most and stayed the longest as the ones you want more of — and says which they are — then writes the profile.
+
+    <Frame caption="Example result: clients grouped by value, the profile, ad targeting and an opening line">
+      <img src="/images/how-to/icp-panel.png" alt="Agent panel with client segments by average paid and how long they stayed, then who to sell to, ad targeting and an opening line" />
+    </Frame>
+
+    Correct it in plain words: "ignore deals under $2,000", "split it by country".
+
+    <RunInRyze label="Or ask in your own words" prompt="Write my ideal customer profile from my CRM. Group closed-won customers by industry, company size and the buyer's job title, and rank the groups by what they paid and how long they stayed. Tell me which group to go after, which to stop chasing, and give me the ad targeting and an outreach opening line." />
+  </Step>
+  <Step title="Pin the profile so every task uses it">
+    Open **Brand** in the sidebar and pick the **Memory** tab. Click **Add memory**, write the profile as one short fact — "Ideal customer: boutique hotels, 10–200 staff, buyer is the Operations Manager" — and tick **Pin to agent context**. Pinned memories are read on every turn, so ads and content are written for that customer. Or tell the agent "remember this as our ideal customer". More in [Brand](/agent/context).
+  </Step>
+  <Step title="Turn the profile into targeting">
+    Back in the Services collection, pick the **Ads** chip:
+
+    - **Reach decision makers on LinkedIn** — targeting by title, seniority, industry and company size, with three ads. See [How to launch LinkedIn ads](/how-to/launch-linkedin-ads).
+    - **Create a Meta lead campaign** — an offer, the audience, three ads and a lead form.
+
+    Both are built as drafts.
+
+    <Frame caption="Templates → Services → Ads">
+      <img src="/images/how-to/icp-ads.png" alt="Ads shelf of the Services collection with Create a Google Search campaign, Create a Meta lead campaign and Reach decision makers on LinkedIn" />
+    </Frame>
+  </Step>
+  <Step title="Refresh it as your customers change">
+    The template has no default repeat. To add one, open the **Run** menu and pick **Every month** under **Repeat** — Ryze sets it up as an [automation](/agent/schedules), and the card shows **Active** and **Manage**. Or rerun it with **Run once** after a pricing change or a new product.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+Writing the profile only reads your CRM and Stripe. HubSpot access includes editing, so to be asked before any change, click the approvals button in the message box — **Skip** by default — and choose **Approve write & delete**; see [Tool approvals](/agent/chat#tool-approvals). Campaigns are built as drafts. Automations run without an approval step; changes they propose land in **Home → Needs you** — see [Inbox and approvals](/agent/approvals).
+
+## What you get
+
+- Past clients grouped by industry, size and buyer role, ranked by what they paid and how long they stayed
+- A one-page profile: who to sell to, and who to stop chasing
+- Ad targeting and an opening line for outreach
+- The profile pinned in Brand memory, plus draft campaigns if you run the ad steps
+
+## If it didn't work
+
+- **The profile is generic.** Too few closed deals have amounts, or companies have no industry or size. Fill them in, or connect Stripe so "what they paid" comes from real payments.
+- **Stripe doesn't connect.** Ryze accepts only restricted keys (`rk_live_…` or `rk_test_…`) with **Read** access.
+- **Salesforce refuses the sign-in.** A Salesforce admin has to install the connector app for your org first.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I define my ideal customer profile if I have few customers?">
+    Run the template anyway and treat the result as a hypothesis: test that group with a small campaign and rerun once more deals close.
+  </Accordion>
+  <Accordion title="How do I target this audience on Facebook ads?">
+    Follow [How to find the right Meta audiences](/how-to/find-right-meta-audiences): Ryze ranks lookalike sources, proposes what to test against broad and builds the test paused.
+  </Accordion>
+  <Accordion title="Can I do this for an online store with no CRM?">
+    Yes — ask in your own words with [Shopify](/integrations/shopify) or [WooCommerce](/integrations/woocommerce) connected: "group my customers by first product bought, order value and repeat purchases, and tell me which group to find more of". For email by group, see [How to plan a month of email campaigns](/how-to/plan-month-of-email-campaigns).
+  </Accordion>
+  <Accordion title="Does this use my credits?">
+    Yes, templates and automations are billed like any agent work — see [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Get more leads" icon="user-plus" href="/how-to/get-more-leads">
+    Campaigns, follow-up, cost per booked call.
+  </Card>
+  <Card title="Launch LinkedIn ads" icon="linkedin" href="/how-to/launch-linkedin-ads">
+    Reach the job titles in your profile.
+  </Card>
+  <Card title="Find the right Meta audiences" icon="users" href="/how-to/find-right-meta-audiences">
+    Lookalikes, interests and exclusions, tested.
+  </Card>
+  <Card title="B2B leads and cost per customer" icon="chart-line" href="/how-to/b2b-leads-cost-per-customer">
+    What each paying customer cost, by campaign.
+  </Card>
+</CardGroup>

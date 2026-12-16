@@ -1,0 +1,144 @@
+---
+title: "How to get a marketing plan for next month with Ryze"
+sidebarTitle: "Marketing plan for next month"
+description: "Ryze reads your ad accounts, store, analytics and Search Console and writes one plan for next month: the goal, a budget per channel, the biggest opportunities and what happens each week."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan (the ad steps need Paid Ads or Agency) · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect your accounts, run **My ads month by month** to see the trend and seasons, then ask Ryze on **Home** for next month's plan with your budget. You get a goal, a budget per channel, the three biggest opportunities and a week-by-week list, built on your own numbers. Make it a monthly automation and the next plan arrives by itself.
+
+<CardGroup cols={3}>
+  <Card title="1. Look back" icon="chart-line">
+    Twelve months, the trend, the seasons.
+  </Card>
+  <Card title="2. Ask for the plan" icon="list-check">
+    Goal, budget per channel, weeks.
+  </Card>
+  <Card title="3. Repeat" icon="calendar">
+    A new plan before each month starts.
+  </Card>
+</CardGroup>
+
+## What you need
+
+The plan only covers what is connected.
+
+| Connect | What it adds to the plan | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads), [Meta Ads](/integrations/meta-ads) | Spend, results and budgets per campaign | For the ad budget |
+| [Shopify](/integrations/shopify) or [Google Analytics](/integrations/google-analytics) | Real revenue and orders, so the goal isn't built on what ad platforms claim | Recommended |
+| [Search Console](/integrations/google-search-console) | Queries and pages close to the top | For the SEO part |
+| [Klaviyo](/integrations/klaviyo), [social accounts](/social/overview#connect-your-social-accounts) | Past email campaigns and posts, and what they brought | Optional |
+
+## Steps
+
+<Steps>
+  <Step title="Connect your accounts">
+    Open **Integrations** in the sidebar and connect the sources from the table.
+  </Step>
+  <Step title="See the trend and the seasons">
+    Open **Automations** in the sidebar and click **Templates**. Pick the **Ads** chip and type `month` in the search. On **My ads month by month**, click the arrow on the **Every month** button and choose **Run once**.
+
+    <Frame caption="Templates → Ads, search “month”: Run once is in the button's menu">
+      <img src="/images/how-to/plan-tpl.png" alt="Templates page with Monthly client report, Ten ways to get more from my ads and My ads month by month, the menu Run once, Every day, Every week, Every month open" />
+    </Frame>
+
+    The agent panel opens on the right with the last 12 months of spend, results, cost per result and return, the trend, the seasonal months and what to plan for the next 3 months.
+
+    <Frame caption="Example result: twelve months of ads, the seasons and what to plan next">
+      <img src="/images/how-to/plan-trend.png" alt="Agent panel with a table of spend, orders, cost per order and ROAS by month, the seasonal months and what to plan for January to March" />
+    </Frame>
+
+    Next to it, **Ten ways to get more from my ads** lists ten changes ranked by the money each could bring or save this month, with the evidence and the exact step.
+  </Step>
+  <Step title="Ask for next month's plan">
+    Open **Home** and ask in the message box. Give your ad budget and say what the plan must contain; "change nothing yet" keeps the agent to planning.
+
+    <RunInRyze label="Ask for the plan" prompt="Build my marketing plan for next month. Look at the last 90 days in every connected account and at the same month last year, then give me one plan: the goal, a budget per channel, the three biggest opportunities with the numbers behind them, and what happens each week. My ad budget is $9,000. Change nothing yet." />
+
+    <Frame caption="A plan for January: the goal, budget per channel, opportunities and weeks">
+      <img src="/images/how-to/plan-plan.png" alt="Chat answer with a January plan: revenue goal, a table of Google Ads, Meta Ads, email, SEO and social with budgets and main moves, three opportunities and a week-by-week list" />
+    </Frame>
+
+    Correct it in the same chat: "keep Meta at $3,500", "no sale in January".
+  </Step>
+  <Step title="Turn each part into work">
+    Each part of the plan has its own workflow for the details:
+
+    - **Ad budget by campaign** — [How to split budget between Google and Meta](/how-to/split-budget-google-meta)
+    - **Emails** — [How to plan a month of email campaigns](/how-to/plan-month-of-email-campaigns)
+    - **Posts** — [How to plan a month of social posts](/how-to/plan-month-of-social-posts)
+    - **A sale or a launch inside the month** — [How to plan a holiday sale](/how-to/plan-holiday-sale), [How to launch a new product](/how-to/launch-new-product)
+
+    To keep the month in one place, open **AI Marketer → Projects**, click **New project** and paste the goal and budgets under **Context** — the agent reads it on every message in the project. See [Projects](/agent/projects).
+  </Step>
+  <Step title="Get the plan every month">
+    In the chat with the plan, ask the agent to repeat it. It creates the automation after you say yes.
+
+    <RunInRyze label="Make it monthly" prompt="Send me this plan for the following month on the 25th of every month at 9am, by email. Start each one with what worked and what didn't in the current month's plan." />
+
+    Open it in **Automations**: the **Schedule** step holds the day of the month and the time, the **Send** step the **Slack channels** and **Email recipients**.
+
+    <Frame caption="Automations → the monthly plan: Schedule, Agent turn and Send">
+      <img src="/images/how-to/plan-auto.png" alt="Automation page Next month's marketing plan: Schedule monthly on the 25th at 9:00 AM, Agent turn, Send to one email recipient and one Slack channel, with the Send panel open" />
+    </Frame>
+
+    During the month, **Keep ad spend on budget** in **Templates → Ads** (**Every day**) checks that each ad account spends to its monthly budget.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+Planning only reads your accounts. Changes start when you ask — "apply the Google budgets from the plan" — and depend on the approvals button in the message box: **Skip all approvals** lets the agent act on its own, **Approve write & delete** makes it ask before every change. See [Tool approvals](/agent/chat#tool-approvals).
+
+The monthly automation runs without an approval step, so keep "change nothing" in its task. Pause or delete it in [Automations](/agent/schedules).
+
+## What you get
+
+- A goal with the numbers it comes from, and a budget for each paid channel
+- The three biggest opportunities, each with its evidence
+- A week-by-week list, and a fresh plan before every month
+
+## If it didn't work
+
+- **A channel is missing from the plan.** It isn't connected in this workspace. Connect it in **Integrations** and ask again.
+- **The plan is too general.** Ask for evidence: "for every item, show the number it is based on and the campaign, page or email it refers to".
+- **The monthly plan didn't arrive.** Open the automation and click **Runs** — see [When a run is skipped](/agent/schedules#when-a-run-is-skipped).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I create a marketing plan for next month?">
+    Start from results: what each channel brought in the last 90 days, what the same month did last year and where money is lost now. Set one goal, give each channel a budget and two or three moves, and spread them over the weeks. In Ryze that is one request on **Home**.
+  </Accordion>
+  <Accordion title="How do I calculate the budget for a marketing plan?">
+    Work back from the goal: divide the revenue you want from paid channels by the return your ads really deliver on store orders. If that is more than you can spend, lower the goal or fix the weakest campaigns first. The split by campaign is in [How to split budget between Google and Meta](/how-to/split-budget-google-meta).
+  </Accordion>
+  <Accordion title="Can Ryze find growth opportunities in my data by itself?">
+    Yes. **Ten ways to get more from my ads** ranks ten changes by money, and the plan request adds the other connected channels, such as pages close to the top in Search Console. Each opportunity comes with the number behind it.
+  </Accordion>
+  <Accordion title="Can I send the plan to a client or my team?">
+    Add their addresses or a Slack channel to the automation's **Send** step. For clients, **Monthly client report** on **Templates** covers last month's results and ends with the plan for the next one; for a deck, see [How to make a client-ready marketing deck](/how-to/client-ready-marketing-deck).
+  </Accordion>
+  <Accordion title="Does this use my credits?">
+    Yes, chats, templates and automation runs are billed like any agent work — see [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Split budget: Google vs Meta" icon="scale-balanced" href="/how-to/split-budget-google-meta">
+    Turn the plan's ad budget into budgets per campaign.
+  </Card>
+  <Card title="Weekly marketing report" icon="envelope" href="/how-to/weekly-marketing-report">
+    Check every Friday how the month is going.
+  </Card>
+</CardGroup>

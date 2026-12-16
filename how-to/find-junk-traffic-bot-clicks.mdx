@@ -1,0 +1,133 @@
+---
+title: "How to find junk traffic and bot clicks with Ryze"
+sidebarTitle: "Find junk traffic and bot clicks"
+description: "Connect Google Analytics 4 and Ryze finds the traffic sources that look like bots or spam, shows how much they skew your numbers, and traces paid clicks that leave at once back to Google Ads."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan (the Google Ads step needs Paid Ads or Agency) · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Google Analytics 4 and run the **Find junk traffic** template: Ryze lists the sources with very short visits, no engagement, odd locations or sudden spikes, and shows how far they skew your numbers. For paid junk, connect Google Ads: the agent finds where those clicks came from and proposes what to exclude — you approve each change.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Google Analytics 4, plus Google Ads if you advertise.
+  </Card>
+  <Card title="2. Find" icon="magnifying-glass">
+    **Find junk traffic**, once.
+  </Card>
+  <Card title="3. Clean up" icon="filter">
+    Filter reports, exclude the paid junk, re-check monthly.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | What it adds | Required |
+|---|---|---|
+| [Google Analytics](/integrations/google-analytics) | Sessions, engagement, locations and purchases by source — where junk shows up | Yes |
+| [Google Ads](/integrations/google-ads) | Which placements, networks and search terms the empty paid clicks came from, and the exclusions | If you run Google Ads |
+| [Ryze Pixel](/paid-ads/ryze-pixel) | First-party visits with bots flagged; the built-in **Web Analytics** dashboard leaves them out | Optional |
+
+## Steps
+
+<Steps>
+  <Step title="Connect Google Analytics 4">
+    Open **Integrations** in the sidebar, find **Google Analytics 4** under **Analytics** and click **Connect**. Back in Ryze, pick the **Property** for this workspace. If you advertise on Google, also connect **Google Ads** under **Advertising**.
+  </Step>
+  <Step title="Run Find junk traffic">
+    Open **Automations** in the sidebar and click **Templates**. Pick the **Website** chip and type `junk` in the search. On **Find junk traffic**, click the arrow on the main button and choose **Run once**.
+
+    <Frame caption="Templates → Website: Run once is in the menu of the main button">
+      <img src="/images/how-to/junk-tpl.png" alt="Templates page, Website chip, Find junk traffic card with the Run once menu open" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Find traffic sources in Google Analytics that look like bots or spam in the last 30 days: very short visits, no engagement, odd locations or spikes. Show how much they skew my conversion rate and what to filter." />
+  </Step>
+  <Step title="Read what the agent found">
+    The answer opens in the agent panel: each suspicious source with its sessions, engagement and sales, why it looks like junk, and what your numbers look like without it. A bounce alone isn't junk — the agent looks for several signs at once.
+
+    <Frame caption="Junk sources, why they look like junk and how far they skew your numbers">
+      <img src="/images/how-to/junk-panel.png" alt="Agent panel: table of four junk sources with sessions, engagement and sales, the reasons, the corrected conversion rate and what to filter" />
+    </Frame>
+  </Step>
+  <Step title="Trace the paid junk back to Google Ads">
+    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**, so the button shows **Writes** and every change waits for you. Then ask:
+
+    <RunInRyze label="Prompt" prompt="Which Google Ads placements, networks and search terms send clicks that leave at once and never convert? Show clicks and cost for each, and propose what to exclude." />
+
+    The agent reads Google Ads below campaign level — placements, networks, locations, search terms — and can show the clicks Google itself already marked as invalid, which you aren't charged for.
+
+    <Frame caption="Empty paid clicks by placement, with the exclusions waiting for approval">
+      <img src="/images/how-to/junk-ads.png" alt="Agent panel: Google Ads clicks, cost and purchases by placement, the proposed exclusions and the Approve all button" />
+    </Frame>
+
+    Click **Review** to see each change, then **Approve all** or **Deny all**. For irrelevant search terms, see [How to clean up search terms and negative keywords with Ryze](/how-to/clean-up-negative-keywords).
+  </Step>
+  <Step title="Clean up your GA4 reports">
+    The agent can't change GA4, so these fixes are yours:
+
+    - **Your own team's visits.** In GA4: **Admin → Data streams →** your stream **→ Configure tag settings → Define internal traffic**, add your IP addresses, then activate the internal traffic filter under **Admin → Data filters**.
+    - **Spam sources and odd locations.** GA4 can't delete them from history. Ask Ryze for "the same report without these sources", and use a filter or segment in your own GA4 reports.
+  </Step>
+  <Step title="Re-check every month">
+    Back on **Templates → Website**, click **Every month** on **Find junk traffic**. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack; the card then shows **Active** and **Manage**.
+
+    <Frame caption="A scheduled template shows Active and Manage">
+      <img src="/images/how-to/junk-active.png" alt="Find junk traffic card marked Active with a Manage button" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+The GA4 part only reads data: the connection is read-only, so Ryze can't create data filters or internal traffic rules, and there's nothing to approve. Google Ads changes follow the approvals button in the message box: on **Writes** the agent asks before every change, on **Skip** it acts on its own. See [Tool approvals](/agent/chat#tool-approvals).
+
+## What you get
+
+- Junk sources with sessions, engagement and sales, and the reason each is on the list
+- Your real conversion and engagement rates with the junk taken out
+- The placements and networks behind empty paid clicks, with exclusions you approve in one click
+- A monthly check that catches a new spam source or spike
+
+## If it didn't work
+
+- **"No junk found", but numbers still look off.** Ask for a narrower cut: one landing page, one country or the days of the spike. If conversions look odd, run [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+- **The agent can't match paid clicks to sessions.** Google Ads and GA4 aren't linked, or auto-tagging is off, so paid visits arrive without a campaign. Link them in GA4 under **Admin → Product links**.
+- **The agent changed a campaign without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I filter out bot traffic in GA4?">
+    GA4 removes known bots automatically. For the rest it has no general bot filter, so: find the sources with **Find junk traffic**, then leave them out of reports with a filter or segment. Ryze does the same when you ask for numbers "without junk".
+  </Accordion>
+  <Accordion title="How do I exclude internal traffic in GA4?">
+    Define your IP addresses in the data stream's tag settings and activate the internal traffic filter under **Admin → Data filters** (step 5 above). It applies from then on, not to past data. Ryze can't create the filter for you.
+  </Accordion>
+  <Accordion title="How do I see chatbot and AI assistant traffic in GA4?">
+    That's not junk: visits from ChatGPT, Perplexity, Gemini and Copilot are real people. Ryze counts them on the **AI assistants** card of the **Website** page — see [How to see where your website visitors come from with Ryze](/how-to/where-website-visitors-come-from).
+  </Accordion>
+  <Accordion title="Does Ryze stop click fraud on my ads?">
+    No. Google filters invalid clicks itself and doesn't charge for them; Ryze doesn't block visitors in real time. It finds the placements, networks and search terms that keep sending empty clicks and excludes them after you approve.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={3}>
+  <Card title="See where your website visitors come from" icon="globe" href="/how-to/where-website-visitors-come-from">
+    Every source ranked by visits and sales.
+  </Card>
+  <Card title="Stop wasting ad spend" icon="broom" href="/how-to/stop-wasting-ad-spend">
+    Search terms, placements and hours that spend without selling.
+  </Card>
+  <Card title="Clean up negative keywords" icon="filter" href="/how-to/clean-up-negative-keywords">
+    Block the searches that bring irrelevant clicks.
+  </Card>
+</CardGroup>
