@@ -1,0 +1,70 @@
+---
+title: "Email Campaigns"
+description: "Send email campaigns to your own customers from your own domain: pick a segment, let the agent write the email, send or schedule it, and see opens, clicks and your goal — free on any paid Ryze plan."
+---
+
+Email is where you send campaigns to the people who already know you — customers, leads and subscribers from your store, CRM and pixel. The agent writes the email; you review it and send.
+
+Click **Email** in the sidebar. It opens the **Email** page with your numbers (**Emails sent**, **Opened**, **Clicked**), and shows two more items:
+
+| Item | What it's for |
+|---|---|
+| **Campaigns** | Every campaign with its status, and where you create and send one |
+| **Segments** | The lists of people a campaign goes to |
+
+## Plan
+
+Email is free: no card, no trial and no charge per email. It needs an active paid Ryze plan — if your plan ends, Email closes and opens again when a plan is active.
+
+Until you turn it on, the Email pages are locked. Click **Start for free** — it turns Email on for this workspace, and each workspace turns it on separately. If you aren't an admin, the button reads **Ask to unlock**.
+
+Email doesn't add credits: what you ask the agent to write uses your plan's credits. See [Credits & Usage](/agent/credits).
+
+## Add a sending domain
+
+Email goes out from a domain. Until you have one, **Campaigns** shows **Add a sending domain** — click **Add domain** and pick one:
+
+- **Ryze domain** — ready at once, Ryze runs the DNS for you. You only choose a subdomain name. It sends at most 5,000 emails a day per brand.
+- **Your domain** — send from a subdomain you own, like `mail.yourbrand.com`. You add a few DNS records (DKIM, SPF, DMARC and one for bounces) at your DNS provider, then click **Check now**. The domain shows **Waiting for DNS** until the records are found, then **Verified**.
+
+A new domain starts with a daily limit that grows as you send.
+
+## Create and send a campaign
+
+<Steps>
+  <Step title="Create the campaign">
+    On **Campaigns**, click **New campaign**, give it a **Name** and click **Create**. To start from a ready design instead, click **Email templates**, pick one and click **Use template** — it opens as a draft.
+  </Step>
+  <Step title="Ask the agent to write it">
+    Use the box on the campaign page to say what the email is about, or to ask for a change: shorter, another product, a discount code. A template's sample photos and links have to be replaced with yours before it can be sent — ask the agent to swap in your logo, colours, products and links.
+  </Step>
+  <Step title="Fill in who it goes to">
+    Pick the segment in **To**, then check **Subject**, **Preview text**, **From name**, **From address** and **Reply-to**. In **Don't send to** you can leave out other segments or people who got an earlier campaign. Unsubscribed and bounced addresses are left out automatically.
+  </Step>
+  <Step title="Send a test">
+    Click **Send test** to get the email in your own inbox first — up to 5 team addresses.
+  </Step>
+  <Step title="Send or schedule">
+    Click **Send** and choose **Send now** or **Schedule**. Before your first campaign Ryze asks for your postal address: it goes in the footer of every email, next to the **Unsubscribe** link Ryze adds for you.
+  </Step>
+</Steps>
+
+A campaign is **Draft**, **Scheduled**, **Sending**, **Paused**, **Sent** or **Cancelled**. While it is going out you can **Pause**, **Resume** or **Cancel send**; **Cancel schedule** returns a scheduled campaign to a draft.
+
+## Segments
+
+A segment is the list of people an email goes to. On **Segments**, click **New segment** and choose **With AI** to describe the people in the chat, or **Manually**, to pick an existing analytics widget that returns email addresses.
+
+Segments are built from the data you have connected: your store (Shopify), your CRM (HubSpot), your [Ryze Pixel](/paid-ads/ryze-pixel), or a CSV list you upload (up to 25 MB, 200,000 rows and 100 columns). Columns of the segment, such as first name, can be used in the email as merge tags like `{{first_name}}`.
+
+<Note>
+To bring contacts from Shopify, the store has to be connected with a [custom app](/integrations/shopify-custom-app) that has the `read_customers` scope.
+</Note>
+
+## See what a campaign brought
+
+Open a sent campaign to see **Sent**, **Delivered**, **Opened**, **Clicked**, **Unsubscribed**, **Bounced** and **Marked as spam**, the clicks per link, and your **Campaign goal**. The **Recipients** tab lists every person and can be exported with **Export CSV**. Opens are an estimate — opens by Apple Mail's privacy feature are left out.
+
+## If sending stops
+
+Ryze watches bounces and spam complaints to protect your domain. If too many emails bounce or are marked as spam, sending is **Paused** or **Blocked** and the campaign page says why. Write to [support](mailto:support@get-ryze.ai) and we will go through it with you.
