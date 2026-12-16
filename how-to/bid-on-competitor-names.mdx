@@ -1,0 +1,139 @@
+---
+title: "How to bid on competitor names with Ryze"
+sidebarTitle: "Bid on competitor names"
+description: "Connect Google Ads, run the Bid on competitor names template, and Ryze plans a Search campaign for people searching your competitors — keywords, ads without their trademark, a comparison page outline, bids and budget — then builds it paused."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 15 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Google Ads and run **Bid on competitor names** from Templates. Ryze lists your competitors, proposes the keywords for each, writes ads that compare without putting their name in the copy, outlines a comparison landing page and recommends bids and a budget. Approve the plan and it builds the campaign **paused** in your account.
+
+People searching a competitor by name are already shopping in your category, but their clicks cost more and convert less than your own keywords — so keep this a small, separate campaign with its own page.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Google Ads.
+  </Card>
+  <Card title="2. Plan" icon="list-check">
+    One template, one plan to review.
+  </Card>
+  <Card title="3. Build paused" icon="circle-pause">
+    Approve, publish the page, go live.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads) | The account the campaign is built in; monthly searches and top-of-page bid ranges for each competitor keyword | Yes |
+| [Google Analytics](/integrations/google-analytics) | Checks which conversion the campaign should be judged on | Recommended |
+
+Competitor clicks are expensive, so make sure conversions are counted first: [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+
+## Steps
+
+<Steps>
+  <Step title="Connect Google Ads">
+    Open **Integrations** in the sidebar, pick **Advertising** and connect **Google Ads**. If several ad accounts are connected, the agent asks which one to use before it creates anything — see [Multiple accounts](/integrations/multiple-accounts).
+
+    Then, at the bottom of the message box, click the approvals button — **Skip** by default — and choose **Approve write & delete**. The button shows **Writes**: the agent reads your account freely but stops before it creates anything. See [Tool approvals](/agent/chat#tool-approvals).
+  </Step>
+  <Step title="Decide who you're bidding on">
+    Two or three direct competitors are enough to start. The template uses the competitors saved in your workspace or, if there are none, the top ones in the live search results, and names them in one line before it goes on. To be sure, name them yourself in the chat. **Ads → Competitor Ads** shows how they advertise today — see [How to turn competitors' ads into better creatives](/how-to/competitor-ads-into-better-creatives).
+  </Step>
+  <Step title="Run Bid on competitor names">
+    Open **Automations** in the sidebar and click **Templates**. The template lives in the **SaaS** collection, but it works for any business: in the banner, use the arrows to reach **Pipeline that turns into revenue** and click **Explore 21 tasks**. Pick the **Ads** chip. On **Bid on competitor names**, click **Run** and choose **Run once**. The agent opens in a side panel.
+
+    <Frame caption="Templates → SaaS → Ads: Run once is in the Run menu">
+      <img src="/images/how-to/compbid-tpl.png" alt="SaaS templates page, Ads chip, Bid on competitor names card with the Run menu open" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Build a Google Search campaign for people searching Northwind Goods and Bolt & Brim by name. Propose exact and phrase keywords for each, ads that compare us without using their names in the copy, and the outline of a comparison page. Recommend bids and a daily budget, show me the plan first, then create it paused." />
+  </Step>
+  <Step title="Review the plan">
+    Before anything is built you get the plan: the keywords for each competitor with monthly searches and top-of-page bid range, the ads, the outline of the comparison page, and the bids and budget. Check three things:
+
+    - **Ads.** The competitor's name belongs in the keywords, not in headlines or descriptions. The copy says why to pick you.
+    - **Keywords.** Exact and phrase match keep you on the brand itself; drop anything broad.
+    - **Budget.** Small and separate, so competitor clicks never eat the budget of keywords that already sell.
+
+    Ask for changes in plain words — "drop Bolt & Brim", "$15 a day", "lead with free returns".
+
+    <Frame caption="Example plan in the agent panel">
+      <img src="/images/how-to/compbid-plan.png" alt="Agent panel with two competitor ad groups, keywords, searches per month, top-of-page bids, ads, landing page outline, negatives, bids and budget" />
+    </Frame>
+  </Step>
+  <Step title="Approve the build">
+    Say yes and the agent prepares the budget, campaign, ad groups, keywords and ads. Because the button is on **Writes**, it stops above the message box with **Agent wants to use …** (or **Agent wants to run N tools**). Click **Review** to see what will be created, then **Approve all** — or **Deny all** to stop.
+
+    <Frame caption="The agent waits for your approval before it writes to Google Ads">
+      <img src="/images/how-to/compbid-approve.png" alt="Approval bar with Review, Deny all and Approve all above the message box" />
+    </Frame>
+  </Step>
+  <Step title="Publish the comparison page, then go live">
+    The campaign is now in your Google Ads account, **paused**. Don't enable it yet: someone who searched for another brand and lands on your homepage leaves. Turn the outline into a real page first — ask in the same chat, or run **Build comparison pages** from the **Agentic** chip on Templates: an honest page per competitor with where each side wins, a feature and price table and who should pick which. Point the ads at that page, then enable the campaign in Google Ads or tell the agent "enable it".
+
+    <Frame caption="The campaign is built and paused">
+      <img src="/images/how-to/compbid-created.png" alt="Agent reply: competitor campaign created paused with ad groups, keywords, ads, negatives and budget" />
+    </Frame>
+
+    <RunInRyze label="Two weeks after launch" prompt="Review my competitor campaign: cost per conversion against my other Search campaigns and search terms that spent without converting. Tell me which competitor to keep, which to pause and which negatives to add. Change nothing until I approve." />
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **What changes:** only what you approve. The template builds a new campaign, paused; your existing campaigns are not edited.
+- **Undo:** pause or remove the campaign in Google Ads, or ask the agent to pause it.
+- **Keep it clean:** in **Templates → Ads**, click the main button on **Negative keyword sweep** (**Every week**) and **Catch rejected ads the same day** (**Every day**). Each becomes an [automation](/agent/schedules) that sends results by email or Slack; cuts it proposes land in **Home → Needs you**.
+
+## What you get
+
+- A separate, paused Search campaign on your competitors' names, with recommended bids and budget
+- Ad copy that compares without using the competitor's trademark
+- The outline of a comparison landing page for the ads to point at
+
+## If it didn't work
+
+- **It picked the wrong competitors.** Name the right ones in the chat and the agent redoes the plan.
+- **You can't find the template.** It isn't on the main Templates list or in its search — open the **SaaS** collection from the banner, then the **Ads** chip.
+- **An ad was disapproved.** Ask the agent which ad and why, and let it rewrite the copy. More in [How to fix disapproved Google ads](/how-to/fix-disapproved-google-ads).
+- **Clicks, but no conversions.** The ads should land on the comparison page, not the homepage. Then pause the competitor whose searchers never convert.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Is bidding on competitor keywords allowed? What is Google's trademark policy?">
+    In general Google lets you use another company's brand name as a keyword. Using their trademark in the ad text is restricted, and the rules differ by country — which is why the template writes ads without the competitor's name. This isn't legal advice: read Google's trademark policy before you launch.
+  </Accordion>
+  <Accordion title="How do I find competitor keywords for Google Ads?">
+    Start with the brand name, then "*brand* alternative", "*brand* vs" and "*brand* pricing". The agent checks monthly searches and the top-of-page bid range for each in your Google Ads account. For non-brand ideas, see [How to find new keywords for Google Ads](/how-to/find-new-google-ads-keywords).
+  </Accordion>
+  <Accordion title="Can Ryze show who is bidding on my brand name?">
+    Not directly. The agent reads your own campaigns and search terms, but not the Auction insights report that names other advertisers. Export it from Google Ads as a CSV and attach it to the chat — the agent reads it with the rest of your data.
+  </Accordion>
+  <Accordion title="How do I do a competitor keyword gap analysis?">
+    That's a different job — comparing the keywords competitors rank for with yours — and not part of this workflow, which only covers the paid campaign on competitor brand names. For the keywords your own site should go after, see [How to do keyword research](/how-to/keyword-research).
+  </Accordion>
+  <Accordion title="Can I run the same campaign on Microsoft Ads?">
+    Yes. Connect Microsoft Ads and ask the agent to copy the campaign there, paused — see [How to run Microsoft (Bing) Ads](/how-to/run-microsoft-bing-ads).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Launch a Google Search campaign" icon="magnifying-glass" href="/how-to/launch-google-search-campaign">
+    The main campaign on your own keywords.
+  </Card>
+  <Card title="Turn competitor ads into better creatives" icon="copy" href="/how-to/competitor-ads-into-better-creatives">
+    See what competitors keep paying for and answer it.
+  </Card>
+</CardGroup>

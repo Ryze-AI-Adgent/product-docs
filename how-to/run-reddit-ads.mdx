@@ -1,0 +1,145 @@
+---
+title: "How to run Reddit ads with Ryze"
+sidebarTitle: "Run Reddit ads"
+description: "Connect Reddit Ads and Ryze proposes the communities worth testing, writes ads in the tone each one accepts, builds the campaign, ad groups and ads paused after you approve, and then reports cost per purchase by community."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 15 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Reddit Ads in **Integrations**, set the approvals button to **Writes**, and run the **Ads where developers and buyers hang out** template from **Automations → Templates → SaaS**. The agent reads your site, proposes the subreddits worth testing with an ad angle and a small budget for each, and builds nothing until you approve the plan. Then it creates the campaign, ad groups and ads **paused** in Reddit Ads. Two weeks later, ask for results by community and keep the ones that pay.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Reddit Ads, with the login that can reach your ad account.
+  </Card>
+  <Card title="2. Plan and approve" icon="circle-check">
+    Communities, ads and budgets, built paused.
+  </Card>
+  <Card title="3. Measure" icon="chart-line">
+    Spend, clicks and purchases by community.
+  </Card>
+</CardGroup>
+
+Reddit is organized by interest, so you pay to reach people who chose to read about your topic — and who downvote anything that sounds like a slogan. The work is in picking the right communities and writing ads that read like a member's post, so that's where this workflow spends its time.
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Reddit Ads](/integrations/ad-platforms#reddit-ads) | Ad accounts, campaigns, ad groups, ads and performance reports | Yes |
+| [Shopify](/integrations/shopify) or [WooCommerce](/integrations/woocommerce) | Orders to compare with the purchases Reddit reports | Recommended |
+| [Google Analytics](/integrations/google-analytics) | Shows what Reddit visitors do on your site | Recommended |
+
+You also need a Reddit ad account with a payment method. For purchase or signup campaigns, the Reddit Pixel has to be on your site — the agent can't install it for you, but it tells you whether your reports show conversions.
+
+## Steps
+
+<Steps>
+  <Step title="Connect Reddit Ads">
+    Open **Integrations** in the sidebar, pick **Advertising** and click **Connect** on **Reddit Ads**. Sign in with the Reddit login that has access to your ad accounts and approve every permission. Ryze sees the ad accounts inside the Reddit **Businesses** that login is a member of — choose the one the agent uses by default under [Agent default accounts](/integrations/multiple-accounts#agent-default-accounts), or name it in your message.
+  </Step>
+  <Step title="Make the agent ask before it builds anything">
+    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. The button then shows **Writes**: the agent reads Reddit Ads freely but stops before it creates, edits or removes anything. See [Tool approvals](/agent/chat#tool-approvals).
+  </Step>
+  <Step title="Run the communities template">
+    Open **Automations** in the sidebar and click **Templates**. In the banner at the top, find **Pipeline that turns into revenue** and click **Explore 21 tasks** — that's the **SaaS** collection. Pick the **Ads** chip, click the arrow on **Run** on **Ads where developers and buyers hang out** and choose **Run once**.
+
+    <Frame caption="Automations → Templates → SaaS, Ads chip">
+      <img src="/images/how-to/reddit-saas.png" alt="SaaS templates collection with the Ads chip selected and the Run menu open on Ads where developers and buyers hang out, showing Run once and Repeat options" />
+    </Frame>
+
+    The template isn't only for software: it takes the buyer from your site, whatever you sell. It plans Reddit and LinkedIn together — if you only want Reddit, say so in the next step.
+  </Step>
+  <Step title="Check the plan">
+    The agent opens in a side panel. It states who buys and who uses your product in one line, then proposes the subreddits to test, an ad written for each community, a small test budget and the result that would justify scaling. Nothing is built yet.
+
+    <Frame caption="The plan in the agent panel">
+      <img src="/images/how-to/reddit-plan.png" alt="Agent reply with the buyer in one line, a table of three subreddits and one LinkedIn audience with an ad angle and daily test budget for each, and the result that would justify scaling" />
+    </Frame>
+
+    Correct anything in plain words — "drop r/Coffee", "Reddit only", "use the kettle, not the grinder". The agent rewrites the plan before it builds.
+
+    <RunInRyze label="Or ask in your own words" prompt="Plan a Reddit Ads test for my product. Take the buyer from my site, propose three to five subreddits worth testing, write one ad for each in the tone that community accepts, and set a small daily budget with the result that would justify scaling. Build nothing until I approve the plan." />
+  </Step>
+  <Step title="Approve the build">
+    Tell the agent what to build — the country, the daily budget, the page clicks should land on — and add "create it paused". Because the button is on **Writes**, the agent lists what it will create — the campaign, an ad group per community, the ads — and stops above the message box with **Agent wants to run N tools**. Click **Review** to see each change, then **Approve all**, or **Deny all** to stop.
+
+    <Frame caption="The agent waits for your approval before it writes to Reddit Ads">
+      <img src="/images/how-to/reddit-approve.png" alt="Agent reply listing a campaign, three ad groups by subreddit with daily budgets and three ads, with the approval bar showing Review, Deny all and Approve all" />
+    </Frame>
+
+    Check the paused campaign in Reddit Ads Manager and switch it on there, or tell the agent "switch it on" — that goes through the same approval bar.
+  </Step>
+  <Step title="Measure after two weeks">
+    Ask the agent how the ads are doing. It runs Reddit's own performance report — impressions, clicks, spend, CTR, CPC and conversions such as purchases, signups or leads — and can break it down by campaign, ad group, ad, country, placement or community.
+
+    <RunInRyze label="Or ask in your own words" prompt="How are my Reddit Ads doing over the last 14 days? Show spend, CTR, CPC, purchases and cost per purchase by community, tell me which communities to keep, and propose where to move budget. Change nothing yet." />
+
+    <Frame caption="Results by community, with a proposal">
+      <img src="/images/how-to/reddit-results.png" alt="Agent reply with a table of three subreddits by spend, CPC, purchases and cost per purchase, and a proposal to pause one ad group and move its budget" />
+    </Frame>
+
+    Answer in the same chat — "pause r/Coffee", "move $10 a day to r/espresso". Each change waits for your approval.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **What changes:** only what you approve while the button is on **Writes**. The agent can create campaigns, ad groups and ads, change budgets and other settings, and pause or resume any of them.
+- **Undo:** pausing and resuming are reversible at any time. Reddit has no instant delete for campaigns, ad groups and ads — the agent archives them first, and they can be deleted a few hours later.
+- **Repeat the check:** after the first results, ask the agent to run the same report every week. It becomes an [automation](/agent/schedules) that sends the result by email or Slack; changes it proposes still need your approval.
+
+## What you get
+
+- A Reddit plan built from your own site: communities, an ad for each and a test budget
+- A campaign, ad groups and ads in Reddit Ads, paused until you're ready
+- Spend, CPC and cost per purchase by community, so you know which subreddits to keep paying for
+- A weekly report by email or Slack, if you put the check on a schedule
+
+## If it didn't work
+
+- **Reddit Ads is connected but no ad account appears.** That login has no ad account under a Reddit Business. Connect the login that has access, or add this one to the Business in Reddit Ads — see [Reddit Ads](/integrations/ad-platforms#reddit-ads).
+- **The agent says Reddit rejected the refresh token.** Reddit ended Ryze's access. Click **Reconnect** on the Reddit Ads card and sign in again.
+- **The agent asks which ad account to use.** Several are connected. Answer in chat, or set an [agent default account](/integrations/multiple-accounts#agent-default-accounts).
+- **Reddit refuses the ad group without a pixel.** Reddit asks for a conversion pixel on new ad groups. Install the Reddit Pixel on your site from Reddit Ads Manager, then ask the agent to build again.
+- **Clicks but zero purchases in the report.** The pixel isn't sending that event. Compare with your store's orders for the same days, or run [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How much does it cost to start with Reddit ads?">
+    Reddit sets its own minimum budgets and changes them, so check them in Reddit Ads Manager. In practice, give each community enough to produce a handful of conversions in two weeks — the plan states a test budget per community and the result that would justify scaling. Tell the agent your limit and it plans within it.
+  </Accordion>
+  <Accordion title="How do I choose which subreddits to target?">
+    Start from the buyer, not from subscriber counts. The template takes who buys from your site and proposes communities where those people already discuss the problem. After two weeks the report by community shows which ones earned their place.
+  </Accordion>
+  <Accordion title="What should a Reddit ad look like?">
+    Like a useful post from a member: a plain headline, a specific number or an honest offer, no slogans. The agent writes a different ad for each community, because what works in one reads as spam in another.
+  </Accordion>
+  <Accordion title="Do I still need Reddit Ads Manager?">
+    For billing, installing the Reddit Pixel and anything Reddit only offers in its own interface. Planning, building campaigns, changing budgets, pausing and reading reports can all be done by asking the agent.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Launch LinkedIn ads" icon="linkedin" href="/how-to/launch-linkedin-ads">
+    The other half of the same template, by job title.
+  </Card>
+  <Card title="Check your conversion tracking" icon="crosshairs" href="/how-to/check-conversion-tracking">
+    Make sure every platform counts real purchases.
+  </Card>
+  <Card title="Write ad copy" icon="pen" href="/how-to/write-ad-copy">
+    More headlines and angles for the ads that work.
+  </Card>
+  <Card title="Run TikTok ads for a store" icon="tiktok" href="/how-to/tiktok-ads-for-store">
+    Creator-style video ads, built the same way.
+  </Card>
+</CardGroup>
