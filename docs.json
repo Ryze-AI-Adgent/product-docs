@@ -183,6 +183,12 @@
             ]
           },
           {
+            "group": "Email",
+            "pages": [
+              "email/campaigns"
+            ]
+          },
+          {
             "group": "Brand & Media",
             "pages": [
               "agent/context",

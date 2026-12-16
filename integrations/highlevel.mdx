@@ -3,10 +3,10 @@ title: "Connect HighLevel"
 description: "Connect a HighLevel (GoHighLevel) sub-account with a private integration token so Ryze can publish articles to your HighLevel blog and the agent can manage its posts."
 ---
 
-HighLevel connects with a **private integration token** from the sub-account that owns your blog. Once connected, programmatic articles publish straight to the HighLevel blog you pick.
+HighLevel connects with a **private integration token** from your sub-account. Once connected, programmatic articles publish straight to the HighLevel blog you pick. A blog is optional: without one, HighLevel still connects, and Ryze just doesn't publish articles to it.
 
 <Note>
-HighLevel needs an existing blog in the sub-account. If there is no blog yet, create one in HighLevel first (**Sites → Blogs**) — without it there is nothing to pick and nothing to publish to.
+To publish articles, the sub-account needs a blog. If there is no blog yet, create one in HighLevel (**Sites → Blogs**), then click **View** on the HighLevel card and pick it.
 </Note>
 
 ## Step 1 — Create a private integration token
@@ -29,7 +29,7 @@ On the **Integrations** page, click **Connect** on the **HighLevel** card and fi
 
 - **Private integration token** — the token you created
 - **Location ID** — from Business Profile
-- **Blog URL** — the public URL where your blog posts live, e.g. `https://yoursite.com/blog` (used to link published articles)
+- **Blog URL** — the public URL where your blog posts live, e.g. `https://yoursite.com/blog` (used to link published articles). Leave it empty if you don't publish articles to HighLevel; you can add it later under **View**
 
 Click **Continue**. If the sub-account has one blog, Ryze picks it for you; if it has several, pick the **Blog** to publish to and click **Save**. The card shows **Connected** — click **View** to see the connection, labelled with **HighLevel** and your Location ID, and to change the **Blog** later.
 
@@ -41,8 +41,7 @@ By default the agent runs its tools on its own: the [**Tool approvals**](/agent/
 
 ## Troubleshooting
 
-- **"No blogs found in this HighLevel location. Create a blog in Sites → Blogs first."** — the sub-account has no blog yet. Create one in HighLevel, then click **View** on the HighLevel card and pick it.
-- **"This HighLevel location has more than one blog. Pick the one to publish to in the HighLevel integration settings."** — click **View** on the HighLevel card, choose the **Blog**, and click **Save**.
+- **"This HighLevel location has no blog, so articles cannot be published to it. To publish here, create a blog in HighLevel (Sites → Blogs) and reopen this dialog."** — the connection works, but there is nowhere to publish. Create a blog in HighLevel, then click **View** on the HighLevel card and pick it.
 - **"No blog authors found in this HighLevel location. Add an author in HighLevel, then publish again."** — add a blog author in HighLevel, then publish the article again.
 - **"HighLevel requires a featured image and this article has none. Add one, then publish again."** — add a cover image to the article and publish again.
 - **"Could not upload the featured image for HighLevel. Try publishing again."** — the cover image upload failed. Publish the article again.
