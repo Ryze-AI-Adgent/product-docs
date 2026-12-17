@@ -1,0 +1,142 @@
+---
+title: "How to test ad creatives against each other with Ryze"
+sidebarTitle: "Test ad creatives"
+description: "Pick the angles worth testing, let Ryze make one Meta ad per angle and launch them paused in a separate test ad set, then read the winner from cost per purchase — not clicks."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 15 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Choose two to four angles, ask Ryze for one creative per angle with the same product, price and offer, and approve a new test ad set where the ads run side by side. After about a week Ryze ranks them by cost per purchase, names the winner and suggests the next test.
+
+<CardGroup cols={3}>
+  <Card title="1. Pick" icon="lightbulb">
+    Angles worth testing, from your reviews.
+  </Card>
+  <Card title="2. Launch" icon="flask">
+    One ad per angle, in a new test ad set.
+  </Card>
+  <Card title="3. Decide" icon="trophy">
+    The winner by cost per purchase.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Meta Ads](/integrations/meta-ads) | Creating the test ad set and ads; results per ad | Yes |
+| [Shopify](/integrations/shopify) or [WooCommerce](/integrations/woocommerce) | Product photos, price and reviews for the creatives | Recommended |
+| [Ryze Pixel](/paid-ads/ryze-pixel) or a working Meta pixel | Purchases per ad — without them there is no winner | Yes, for sales |
+
+## How a fair creative test works
+
+A test only tells you something if the ads differ in **one thing**. Keep the product, price, offer, audience and budget the same and change only the angle — or, in a later round, only the visual or only the headline. Then judge on the result you pay for: cost per purchase or cost per lead, with click rate as a tiebreaker. Cheap clicks that never buy are not a win.
+
+## Steps
+
+<Steps>
+  <Step title="Connect Meta Ads and your store">
+    Open **Integrations** in the sidebar and connect **Meta Ads** and your store. If you run several ad accounts, pick the default one for this workspace — see [Multiple accounts](/integrations/multiple-accounts). Before testing for sales, make sure purchases are counted: run **Check that tracking works** from **Templates** — see [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+  </Step>
+  <Step title="Pick the angles to test">
+    Open **Automations** in the sidebar and click **Templates**, pick the **Ads** chip and type `angle` in the search. On **Create ad angles**, open the **Run** button and choose **Run once**. Ryze mines your customer reviews and product pages for 10 angles — the pain, the desired outcome, the objection and a hook line for each — and marks which 3 to test first.
+
+    <Frame caption="Templates → Ads, search “angle”: Run once is in the Run menu">
+      <img src="/images/how-to/creativetest-angles.png" alt="Templates page with the Ads chip, three ad templates and the Run menu open on Create ad angles" />
+    </Frame>
+
+    Already running ads? Run **Which ads work and why** first: it shows what your best ads share — hook, format, offer, length — so the test starts from what already sells. [Ads inspired by competitors' best ones](/how-to/competitor-ads-into-better-creatives) is another source of angles.
+  </Step>
+  <Step title="Ask for one creative per angle and a test plan">
+    In a chat, name the angles and ask for one ad each with the same product and offer. Ryze makes the images with a headline and primary text, shows them in chat and proposes where the test runs, the budget and when to decide. Click any creative to add comments on the image and have it fixed before launch. Every creative is also saved in **Ads → Ad Creatives**.
+
+    <Frame caption="Three creatives of the same product — only the angle changes — and the test plan">
+      <img src="/images/how-to/creativetest-plan.png" alt="Chat with three travel mug ad creatives, each with a different angle, and a test plan table" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Set up a creative test on Meta for my best-selling product: 3 new ads with the same product, price and offer, one angle each. Put them in a new ad set with the audience of my best ad set, created paused. Show me the creatives and the test plan before anything goes live." />
+  </Step>
+  <Step title="Approve the launch">
+    Before you say “build it”, set the approvals button in the message box to **Approve write & delete** — it then shows **Writes**. The chat stops with **Agent wants to run N tools**: click **Review** to see each step, then **Approve all** or **Deny all**. See [Tool approvals](/agent/chat#tool-approvals).
+
+    <Frame caption="With Writes on, uploads and the new ad set wait for your approval">
+      <img src="/images/how-to/creativetest-approve.png" alt="Chat with the Agent wants to run 7 tools panel and Review, Deny all and Approve all buttons" />
+    </Frame>
+
+    Ask for the test in a **new ad set**: adding ads to an ad set that already performs makes Meta re-learn it and splits its spend in ways you can't compare. Everything is created paused — switch it on in Ads Manager or tell the agent “turn the test on”.
+  </Step>
+  <Step title="Read the result">
+    Give the test about a week, or until each ad has spent roughly one to two times your target cost per purchase. Then ask the agent in the same chat which ad won. It pulls spend, purchases, cost per purchase and click rate per ad, gives each one a verdict and says how sure the result is.
+
+    <Frame caption="The test result: a verdict per ad and the next test">
+      <img src="/images/how-to/creativetest-results.png" alt="Chat answer with a table of three ads, spend, purchases, cost per purchase, CTR and verdict" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="How did my creative test go? Rank the ads in the test ad set by cost per purchase, tell me which one won and how confident that is, and propose the next test. Change nothing until I approve." />
+  </Step>
+  <Step title="Act on the winner and start the next round">
+    Pause the losers, keep the winner running and test again — this time keep the winning words and change only the picture, or the other way round. With **Writes** on, every pause and every new ad waits for your click.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **Nothing goes live on its own.** With **Writes** on, creating the ad set, uploading images, launching and pausing all wait for **Approve**. With **Skip**, the default, the agent acts on its own — fine for making images, not for your ad account.
+- **A weekly check on every ad.** On **Which ads work and why**, click the **Every week** button. Ryze sets it up as an [automation](/agent/schedules) and sends the ranking by email or Slack; the card then shows **Active** and **Manage**.
+- **Know when a winner wears out.** Do the same with **Catch tired ads before they waste money** — it flags ads whose frequency rises while results fall, with refresh, pause or keep for each.
+
+## What you get
+
+- Test angles drawn from your own reviews, not guesses
+- One ready creative per angle, with the product and offer held constant
+- A separate test ad set, created paused, after your approval
+- A verdict per ad by cost per purchase, with how sure the result is and what to test next
+
+Each finished creative costs 2.5 credits — see [Credits](/agent/credits).
+
+## If it didn't work
+
+- **Every ad shows zero purchases.** Purchases aren't reaching Meta. Fix tracking first — [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+- **Meta spent almost everything on one ad.** Meta favours the ad it predicts will win, so a small test can look one-sided. Ads with little spend haven't really been tested — ask the agent to put them into a new ad set of their own.
+- **The results are too close to call.** A few purchases either way is noise. Let the test run longer, or test angles that differ more.
+- **The agent changed something without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I set up an A/B test in Meta Ads Manager?">
+    Meta's own A/B Test tool in Ads Manager splits the audience between versions. Ryze doesn't set up that tool — it runs your creatives as separate ads in a new test ad set and compares them by results per ad. For most creative tests that is enough. If you need a strict audience split, set it up in Ads Manager and ask Ryze to read the results.
+  </Accordion>
+  <Accordion title="How long should I run an ad creative test?">
+    Until each ad has spent about one to two times your target cost per purchase — usually around a week. Stopping after a day or two judges the ads on a handful of clicks. The agent tells you when the gap between ads is still a lead and not proof.
+  </Accordion>
+  <Accordion title="How do I test creatives with AI?">
+    Let AI make the variants and read the results — but keep the test fair. Ask for one creative per angle with the product and offer unchanged, launch them in their own ad set and judge on cost per purchase. Then start the next round from the winner.
+  </Accordion>
+  <Accordion title="How many creatives should I test at once?">
+    Two to four per test ad set. With more, the budget spreads too thin for any ad to show a clear result, and Meta pushes most spend to one or two of them anyway.
+  </Accordion>
+  <Accordion title="How do I analyze A/B test results for ads?">
+    Look at cost per purchase (or cost per lead) first, click rate second, and the number of purchases behind each figure. Ask the agent which ad won — it shows these per ad, gives each one a verdict and warns when the numbers are too small to decide.
+  </Accordion>
+  <Accordion title="Can I do this from Claude or ChatGPT?">
+    Yes. Connect Ryze to [Claude](/claude/connect) or [ChatGPT](/chatgpt/connect) and ask the same prompts there.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Create and refresh ad creatives" icon="wand-magic-sparkles" href="/how-to/create-and-refresh-ad-creatives">
+    New creatives from your product and reviews.
+  </Card>
+  <Card title="Find ads that bring sales" icon="chart-line" href="/how-to/find-ads-that-bring-sales">
+    Which ads sell, and why.
+  </Card>
+</CardGroup>

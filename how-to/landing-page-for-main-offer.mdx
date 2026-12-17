@@ -1,0 +1,142 @@
+---
+title: "How to build a landing page for your main offer with Ryze"
+sidebarTitle: "Landing page for your main offer"
+description: "Run one template and Ryze pulls your offer, audience and proof from your site, shows you an outline, writes the full copy and creates the page as a draft on WordPress, Shopify or a GitHub-built site."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+A high-converting landing page sells one offer to one kind of buyer and asks for one action. In Ryze, run **A landing page for my main offer** from the **Services** templates: the agent reads your site, states the offer, who it's for and the proof in one line, shows you the outline, then writes the copy. On WordPress, Shopify or a site built from GitHub it can create the page for you as a draft.
+
+<CardGroup cols={3}>
+  <Card title="1. Run" icon="play">
+    One template from Services.
+  </Card>
+  <Card title="2. Outline" icon="list">
+    Approve the plan before the copy.
+  </Card>
+  <Card title="3. Draft" icon="file-pen">
+    The page created in your site, unpublished.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| Your website address in the workspace | The agent reads your offer, proof and booking link from the live site | Yes |
+| [WordPress](/integrations/wordpress), [Shopify](/integrations/shopify) or [GitHub](/integrations/github) | Lets the agent create the page in your site itself | Recommended |
+| [Google Analytics](/integrations/google-analytics) | Which pages already bring visits and conversions | Recommended |
+| [Google Ads](/integrations/google-ads) or [Meta Ads](/integrations/meta-ads) | The ads that will send traffic, so the page repeats their promise | If you'll run ads to it |
+
+## Steps
+
+<Steps>
+  <Step title="Open the Services collection">
+    Open **Automations** in the sidebar and click **Templates**. In the banner at the top, find **A full calendar of booked calls** — use the arrows if another collection shows first — and click **Explore 18 tasks**. Pick the **Website** chip.
+
+    On **A landing page for my main offer**, click the arrow on **Run** and choose **Run once**. A landing page is a one-off job, so don't set it to repeat.
+
+    <Frame caption="Templates → Services → Website: Run once is in the button's menu">
+      <img src="/images/how-to/offerlp-services.png" alt="Website tasks in the Services collection with the Run menu open on A landing page for my main offer" />
+    </Frame>
+  </Step>
+  <Step title="Check the offer and the outline">
+    The agent opens in a side panel. It reads your site and analytics, then answers with your offer in one line — what you sell, who it's for and the proof — and an outline of one page for one offer:
+
+    - the headline and the main button;
+    - the problem your buyer has;
+    - what the client gets;
+    - proof with numbers from your site;
+    - the questions people ask before they buy;
+    - a booking button repeated down the page.
+
+    <Frame caption="The offer in one line and the outline, before any copy is written">
+      <img src="/images/how-to/offerlp-outline.png" alt="Agent panel with Acme Store's offer in one line and a six-part landing page outline" />
+    </Frame>
+
+    This is the moment to correct it. If the offer is wrong, the proof is weak, or a price or guarantee is missing, say so now — the agent uses only what is on your site or what you tell it, and leaves out claims it can't back.
+
+    <RunInRyze label="Or ask in your own words" prompt="Write a landing page for my main offer for people who click my Google Ads. Use the promise from my best-performing ads in the headline, take the proof from my site, and show me the outline first." />
+  </Step>
+  <Step title="Let the agent ask before it changes your site">
+    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. The button then shows **Writes**: the agent reads freely but asks before it creates or changes anything. See [Tool approvals](/agent/chat#tool-approvals).
+  </Step>
+  <Step title="Get the full copy and the draft page">
+    Reply in the panel — for example, *“Looks good. Write the full copy and create it as a draft page in WordPress.”* Approve the request when it appears above the message box.
+
+    <Frame caption="The page created as a WordPress draft, not published">
+      <img src="/images/how-to/offerlp-created.png" alt="Agent reply: the landing page is a draft in WordPress with its address, sections and booking buttons" />
+    </Frame>
+
+    What the agent can do depends on your site:
+
+    - **WordPress** — creates the page as a draft under **Pages**.
+    - **Shopify** — creates the page in your store; ask for it to stay hidden until you've checked it.
+    - **A site built from GitHub** — commits the page or opens a pull request in the connected repository.
+    - **Any other builder** — you get the finished copy section by section to paste into your page editor.
+  </Step>
+  <Step title="Review and publish">
+    Open the draft in your site, check the layout on a phone and on desktop, and publish it yourself — or tell the agent “publish it”. Then point your ads at the new address.
+  </Step>
+  <Step title="Check that the page converts">
+    After two or three weeks of traffic, run **Landing page CRO** from the **Website** chip on Templates. It ranks pages with over 200 sessions in 28 days by the revenue they'd recover at your median conversion rate, split into paid and organic, and flags paid pages converting below half the median. The full loop is in [How to increase website conversion rate with Ryze](/how-to/increase-website-conversion-rate).
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+With the approvals button on **Writes**, nothing in your site is created or changed until you click **Approve**. On **Skip**, the agent acts on its own — so switch before you ask for the page. Publishing is a separate step you control.
+
+A landing page isn't a repeating task. What's worth putting on a schedule is the check: set **Weekly site and funnel report** on Templates to **Every week** to see visits, conversions and top landing pages against the week before. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack.
+
+## What you get
+
+- Your offer, audience and proof stated in one line, from your own site
+- An outline you approve before any copy is written
+- Full page copy with a booking button repeated down the page
+- On WordPress, Shopify or GitHub — the page created in your site, ready for you to publish
+
+## If it didn't work
+
+- **The offer in the one-liner is wrong.** Your site doesn't say it clearly — which is worth fixing too. Tell the agent the offer in one sentence and ask it to rebuild the outline.
+- **The agent pasted copy instead of creating the page.** Your site isn't connected through WordPress, Shopify or GitHub, or the connection can't write. Connect one, or paste the copy into your builder.
+- **WordPress says "Sorry, you are not allowed to…".** The connected user's role is too low to create pages. Reconnect WordPress with an administrator account.
+- **The page went live straight away.** You didn't ask for a draft, and the approvals button was on **Skip**. Unpublish it in your site and switch to **Approve write & delete**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can Ryze match the landing page to my ad?">
+    Yes, if your ad account is connected. Ask the agent to use the promise from your best-performing ads in the headline, as in the prompt above. To check pages you already run ads to, **Landing page CRO** flags paid pages converting far below your average.
+  </Accordion>
+  <Accordion title="How do I improve Google Ads landing page experience?">
+    Run **Pay less per click** from the **Ads** chip on Templates. It lists keywords with the most spend and a low Quality Score, says whether the weak part is expected click rate, ad relevance or the landing page, and gives the exact fix. More in [How to improve Google Ads Quality Score with Ryze](/how-to/improve-google-ads-quality-score).
+  </Accordion>
+  <Accordion title="Does landing page speed affect ad performance?">
+    Yes — a slow page loses visitors you already paid for. The technical audit's **Page Speed Score** uses Core Web Vitals from real Chrome users; see [How to fix technical SEO errors with Ryze](/how-to/fix-technical-seo-errors).
+  </Accordion>
+  <Accordion title="How many form fields should a landing page have?">
+    As few as you actually use to qualify a lead. **Fix my lead form**, next to this template in **Services → Website**, shows how many people start and finish your form, which fields make them quit and which questions you really use, then proposes a shorter form.
+  </Accordion>
+  <Accordion title="Why is my landing page conversion rate low on Google Ads?">
+    Usually the searches don't match the offer, the page doesn't repeat the ad's promise, or tracking doesn't count the conversion. Run **Negative keyword sweep** for the first, **Landing page CRO** for the page, and [check your conversion tracking](/how-to/check-conversion-tracking) for the last.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Increase website conversion rate" icon="chart-line" href="/how-to/increase-website-conversion-rate">
+    Find where people leave and measure every fix.
+  </Card>
+  <Card title="Get more leads" icon="users" href="/how-to/get-more-leads">
+    Send booked-call traffic to the new page.
+  </Card>
+</CardGroup>

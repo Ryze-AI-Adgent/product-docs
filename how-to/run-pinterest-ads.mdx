@@ -1,0 +1,152 @@
+---
+title: "How to run Pinterest ads with Ryze"
+sidebarTitle: "Run Pinterest ads"
+description: "Connect Pinterest Ads and Ryze plans ad groups by interest and search keyword, makes vertical 2:3 Pins from your products, builds the campaign paused after you approve, and reports cost per checkout by ad group."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 15 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Pinterest Ads in **Integrations**, set the approvals button to **Writes**, and ask the agent on **Home** to plan a Pinterest test for your best sellers. It proposes ad groups by interest and search keyword, makes a vertical 2:3 Pin for each from your real products, and builds nothing until you approve. Then it creates the board, Pins, campaign, ad groups and ads in Pinterest Ads **paused**. Two weeks later, ask for results by ad group and keep the ones that pay.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Pinterest Ads, with the login that can reach your ad account.
+  </Card>
+  <Card title="2. Plan, make Pins, approve" icon="circle-check">
+    Ad groups, 2:3 Pins and budgets, built paused.
+  </Card>
+  <Card title="3. Measure" icon="chart-line">
+    Spend, CTR and checkouts by ad group.
+  </Card>
+</CardGroup>
+
+People open Pinterest to plan what they'll buy — a kitchen, a gift, an outfit — so a good Pin looks like the idea they're searching for, with your product in it. This workflow spends its time on who sees each Pin and on the Pins themselves.
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Pinterest Ads](/integrations/ad-platforms#pinterest-ads) | Ad accounts, campaigns, ad groups, ads, Pins, boards and performance reports | Yes |
+| [Shopify](/integrations/shopify) or [WooCommerce](/integrations/woocommerce) | Best sellers, product photos and prices for the Pins; orders to compare with Pinterest's checkouts | Recommended |
+| [Google Analytics](/integrations/google-analytics) | Shows what Pinterest visitors do on your site | Recommended |
+
+You also need a Pinterest business account with an ad account and a payment method. For campaigns that optimize for checkouts, the Pinterest tag has to be on your site — set it up in Pinterest Ads Manager.
+
+## Steps
+
+<Steps>
+  <Step title="Connect Pinterest Ads">
+    Open **Integrations** in the sidebar, type "pinterest" in the search box (or pick **Advertising**) and click **Connect** on **Pinterest Ads**. Sign in with the Pinterest login that has access to your ad accounts and approve every permission — Ryze asks to read and manage ads, Pins and boards, because every Pinterest ad is a Pin on one of your boards.
+
+    <Frame caption="Integrations, searched for Pinterest">
+      <img src="/images/how-to/pinterest-connect.png" alt="Integrations page with pinterest in the search box and the Pinterest Ads card under Advertising with a Connect button" />
+    </Frame>
+
+    If the login reaches several ad accounts, pick the one the agent uses by default under [Agent default accounts](/integrations/multiple-accounts#agent-default-accounts), or name it in your message.
+  </Step>
+  <Step title="Make the agent ask before it builds anything">
+    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. The button then shows **Writes**: the agent reads Pinterest Ads freely but stops before it creates, edits or removes anything. See [Tool approvals](/agent/chat#tool-approvals).
+  </Step>
+  <Step title="Ask for a plan">
+    There's no Pinterest template, so ask in your own words in the chat on **Home**. The agent reads your store and your Pinterest ad account, then proposes the ad groups to test — each with its interests or search keywords, a Pin idea and a daily budget — plus the result that would justify scaling. Nothing is built yet.
+
+    <RunInRyze label="Or ask in your own words" prompt="Plan a Pinterest Ads test for my best-selling products. Read my store and my Pinterest ad account, propose the ad groups by interest and search keywords, a Pin idea for each and a daily budget. Build nothing until I approve the plan." />
+
+    <Frame caption="The plan in chat">
+      <img src="/images/how-to/pinterest-plan.png" alt="Agent reply with a table of three ad groups, who sees each by interests or keywords, a Pin idea and a daily budget, and the campaign settings below" />
+    </Frame>
+
+    Correct anything in plain words — "drop Kitchen makeover", "Canada too", "lead with the gift set". The agent rewrites the plan before it builds.
+  </Step>
+  <Step title="Make the Pins">
+    Ask for one Pin per ad group. The agent builds vertical 2:3 images from your real product photos, with the price and one short line of text, and shows them in chat. Click a Pin to open it, choose **Add comments** and describe the fix — the agent edits that Pin instead of starting over. Every image also lands in **Ads → Ad Creatives**. See [AI Ad Creatives](/paid-ads/ai-creatives).
+
+    <Frame caption="Three 2:3 Pins, one per ad group">
+      <img src="/images/how-to/pinterest-pins.png" alt="Chat with three vertical Pins for a travel mug, a set of three mugs and a mug on a shelf, each labeled with its ad group" />
+    </Frame>
+  </Step>
+  <Step title="Approve the build">
+    Tell the agent the country, the daily budget and where clicks should land, and add "create it paused". It lists what it will create — a board, the Pins on it, the campaign, an ad group per audience and an ad per Pin — and stops above the message box with **Agent wants to run N tools**. Click **Review** to see each change, then **Approve all**, or **Deny all** to stop.
+
+    <Frame caption="The agent waits for your approval before it writes to Pinterest Ads">
+      <img src="/images/how-to/pinterest-approve.png" alt="Agent reply listing a board with three Pins, a paused campaign, three ad groups with daily budgets and three ads, with the approval bar showing Review, Deny all and Approve all" />
+    </Frame>
+
+    Check the paused campaign in Pinterest Ads Manager and switch it on there, or tell the agent "switch it on" — that goes through the same approval bar. Pinterest reviews new ads before they deliver.
+  </Step>
+  <Step title="Measure after two weeks">
+    Ask the agent how the ads are doing. It reads Pinterest's own analytics — spend, impressions, clicks and conversions such as checkouts, signups, leads or page visits — for the account, a campaign or single ads, by day, week or month.
+
+    <RunInRyze label="Or ask in your own words" prompt="How are my Pinterest ads doing over the last 14 days? Show spend, impressions, CTR, checkouts and cost per checkout by ad group, tell me which to keep, and propose where to move budget. Change nothing yet." />
+
+    <Frame caption="Results by ad group, with a proposal">
+      <img src="/images/how-to/pinterest-results.png" alt="Agent reply with a table of three ad groups by spend, impressions, CTR, checkouts and cost per checkout, and a proposal to pause one and move its budget" />
+    </Frame>
+
+    Answer in the same chat — "pause Kitchen makeover", "move $10 a day to Gift searchers". Each change waits for your approval.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **What changes:** only what you approve while the button is on **Writes**. The agent can create and edit campaigns, ad groups, ads, Pins and boards, change budgets and pause or resume any of them.
+- **Undo:** pausing and resuming are reversible at any time. Pinterest has no delete for campaigns, ad groups and ads — they're archived, which ends them for good, so pause instead if you might come back. A deleted Pin or board can't be restored.
+- **Repeat the check:** after the first results, ask the agent to run the same report every week. It becomes an [automation](/agent/schedules) that sends the result by email or Slack; changes it proposes still need your approval.
+
+## What you get
+
+- A Pinterest plan built from your best sellers: ad groups, targeting and a test budget
+- Vertical 2:3 Pins from your real products, also saved in **Ad Creatives**
+- A board, Pins, campaign, ad groups and ads in Pinterest Ads, paused until you're ready
+- Spend, CTR and cost per checkout by ad group, so you know where to put the budget
+- A weekly report by email or Slack, if you schedule the check
+
+## If it didn't work
+
+- **Pinterest Ads is connected but no ad account appears.** That login has no access to an ad account. Connect a login that has it, or ask the account owner to add you in Pinterest Business Manager — see [Connect other ad platforms](/integrations/ad-platforms#troubleshooting-all-platforms).
+- **The agent can't create Pins or boards.** Your connection was made before Ryze asked for Pin and board access. Click **Reconnect** on the Pinterest Ads card and approve every permission.
+- **The card shows Reconnect needed.** Pinterest ended Ryze's access, for example after a password or permission change. Click **Reconnect** and sign in again.
+- **Clicks but zero checkouts in the report.** The Pinterest tag isn't sending checkout events. Compare with your store's orders for the same days, or run [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I run Pinterest ads for my store?">
+    Connect Pinterest Ads, ask the agent for a plan, approve the Pins and the build, then switch the campaign on. Every Pinterest ad is a Pin on one of your boards — the agent creates both, so you don't need to post the Pins yourself first.
+  </Accordion>
+  <Accordion title="How much should I budget to start?">
+    Pinterest sets its own minimums, so check them in Pinterest Ads Manager. In practice, give each ad group enough to produce a handful of checkouts in two weeks. Tell the agent your daily limit and it splits it across the ad groups in the plan.
+  </Accordion>
+  <Accordion title="What makes a good Pinterest ad creative?">
+    Vertical 2:3, your product clearly in the picture, a short line of text and the price, and a link to the exact product page. The agent makes a different Pin for each audience, because a gift searcher and a home barista respond to different pictures.
+  </Accordion>
+  <Accordion title="Should I target interests or keywords?">
+    Test both. Keywords reach people searching for something specific, like "gifts for coffee lovers"; interests reach people browsing a topic. The plan puts each in its own ad group, so the report shows which one brings checkouts.
+  </Accordion>
+  <Accordion title="Do I still need Pinterest Ads Manager?">
+    For billing, installing the Pinterest tag and anything Pinterest only offers in its own interface. Planning, making Pins, building campaigns, changing budgets, pausing and reading reports can all be done by asking the agent.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Run TikTok ads for a store" icon="tiktok" href="/how-to/tiktok-ads-for-store">
+    Creator-style video ads, built the same way.
+  </Card>
+  <Card title="Create and refresh ad creatives" icon="image" href="/how-to/create-and-refresh-ad-creatives">
+    New images from your products when Pins wear out.
+  </Card>
+  <Card title="Check your conversion tracking" icon="crosshairs" href="/how-to/check-conversion-tracking">
+    Make sure every platform counts real purchases.
+  </Card>
+  <Card title="Run Reddit ads" icon="reddit" href="/how-to/run-reddit-ads">
+    Another interest-based channel, planned by community.
+  </Card>
+</CardGroup>
