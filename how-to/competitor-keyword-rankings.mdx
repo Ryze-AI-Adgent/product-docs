@@ -1,0 +1,133 @@
+---
+title: "How to see which keywords competitors rank for with Ryze"
+sidebarTitle: "Competitor keyword rankings"
+description: "Ryze finds the sites you really compete with in Google, pulls the keywords each one ranks for, shows the gap against your site and turns the keywords worth winning into your keyword list, articles and comparison pages."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · SEO Starter or Traffic Printer plan (the research itself works in chat on any plan) · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Ask the agent who your real search competitors are, then for the keywords they rank for in the top 10 and you don't. Ryze pulls live search data for each site, leaves out marketplaces and magazines, and asks before adding the keywords you pick to **SEO → Keywords**, where Content Plan turns them into articles.
+
+<CardGroup cols={3}>
+  <Card title="1. Find" icon="users">
+    The sites that compete with you in search.
+  </Card>
+  <Card title="2. Compare" icon="scale-balanced">
+    Their top-10 keywords against yours.
+  </Card>
+  <Card title="3. Win" icon="trophy">
+    Add the gaps, plan pages for them.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | What it adds | Required |
+|---|---|---|
+| Nothing | Competitors, their ranked keywords, volume and difficulty come from live search data, with no connection | — |
+| [Google Search Console](/integrations/google-search-console) | Your real positions, clicks and impressions, so "close to winning" is based on your own data | Recommended |
+| [Google Ads](/integrations/google-ads) | Keyword Planner ideas from a competitor's page, with bid estimates | For ad keywords |
+
+Search data follows your workspace's country, so competitors and volumes are the ones for the market you sell in.
+
+## Steps
+
+<Steps>
+  <Step title="Find your real search competitors">
+    On **Home**, ask the agent who competes with you in Google. It looks up the domains that rank for the same keywords as your site, then keeps only businesses that sell what you sell. Marketplaces, magazines, review sites and directories rank for your words too, but they aren't your rivals, so they're left out. For each site you get its organic traffic, how many keywords it shares with you and how many of its keywords are in the top 10.
+
+    <Frame caption="The agent's list of search competitors, with marketplaces and publishers left out">
+      <img src="/images/how-to/compkw-competitors.png" alt="Chat answer with a table of four competitor sites: organic visits, keywords shared and keywords in the top 10, plus acme-store.com for comparison" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Who are my real competitors in Google search? Find the sites that rank for the same keywords as my site and sell the same kind of products. Leave out marketplaces, magazines and review sites. For each, show organic traffic, keywords shared with me and their keywords in the top 10." />
+
+    Already know your competitors? Name them in the message and the agent uses those.
+  </Step>
+  <Step title="See the keywords they rank for and you don't">
+    Reply in the same chat and ask for the gap. The agent pulls the keywords each competitor ranks for, compares them with your rankings and cuts the ones that don't fit your products. You get volume, difficulty and who ranks where for each keyword. It also flags the keywords where you're already close, on page two while a competitor is in the top 3, and what their page has that yours doesn't.
+
+    <Frame caption="The keyword gap: what competitors rank for in the top 10 and you don't">
+      <img src="/images/how-to/compkw-gap.png" alt="Chat answer with a keyword gap table: keyword, volume, difficulty and which competitor ranks, followed by keywords close to winning" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Show the keywords my competitors rank for in the top 10 where I don't rank at all. Keep only ones that fit what I sell, with volume, difficulty and which competitor ranks where. Then list the keywords where I'm on page two and a competitor is in the top 3, and what their page does better." />
+
+    Want to see why a competitor wins? Ask for its top pages and what each one targets.
+  </Step>
+  <Step title="Add the keywords worth winning to your list">
+    Tell the agent which ones to keep ("add 1, 2 and 4"). It looks up their volume and difficulty and adds them to **SEO → Keywords**. Nothing is added until you say so. You can also click **Explore Queries** on the Keywords page for the same review of your list.
+
+    Content Plan plans articles from your top 50 keywords by volume, so a gap keyword with real demand gets articles in the next planning run. See [Keywords](/seo/keywords) and [Content Plan](/seo/programmatic).
+  </Step>
+  <Step title="Take the comparison searches too">
+    People also search your competitors by name: "X vs Y", "X alternatives". Open **Automations** in the sidebar, click **Templates** and type `comparison` in the search. On **Build comparison pages**, click the arrow on **Run** and choose **Run once**. The agent checks the live results and what AI assistants answer for each competitor, then shows you the outline of the first page before it writes the rest.
+
+    <Frame caption="Templates, search “comparison”: Run once is in the Run menu">
+      <img src="/images/how-to/compkw-tpl.png" alt="Templates page with the Build comparison pages card in the Agentic shelf and the Run menu open" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+- **Research is read-only.** Looking up competitors and their keywords changes nothing in your account.
+- **Your keyword list** changes only when you say which keywords to add. Remove one from the row's **⋯** menu on **SEO → Keywords**.
+- **Pages and campaigns** are built only if you ask. The approvals button in the message box decides whether the agent asks before each change. See [Tool approvals](/agent/chat#tool-approvals).
+- **On schedule:** ask "Every first Monday of the month, check which new keywords my competitors entered the top 10 for and send me the list". Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack.
+
+## What you get
+
+- A short list of the sites you really compete with in search, without marketplaces and magazines
+- The keywords they win and you don't, with volume, difficulty and who ranks where
+- Keywords where you're close, with what the competitor's page does better
+- Gap keywords in your list, picked up by Content Plan for new articles
+
+## If it didn't work
+
+- **The list has big brands that don't sell what you sell.** Your site description is too broad. Name your main products in the message, or tighten them in [Brand](/agent/context).
+- **No competitors found.** A new site or a niche one may rank for too few keywords to compare. Name two or three competitors yourself.
+- **I can't add keywords.** The keyword list is part of the SEO plans. On other plans, keep the gap table and use it for pages or ads.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I do a competitor keyword gap analysis?">
+    Ask the agent as in step 2. It pulls the keywords each competitor ranks for, compares them with your rankings and keeps the ones that fit your products, with volume, difficulty and positions.
+  </Accordion>
+  <Accordion title="How do I find the keywords competitors use in Google Ads?">
+    Google doesn't publish what other advertisers bid on. With Google Ads connected, the agent can run Keyword Planner on a competitor's page for ideas with bid estimates. On Paid Ads plans, **Ads → Competitor Ads** shows their live Google and Meta ads. To target people searching their brand, see [How to bid on competitor names with Ryze](/how-to/bid-on-competitor-names).
+  </Accordion>
+  <Accordion title="How do I do competitor keyword analysis without an SEO tool subscription?">
+    You don't need one. Ryze looks up competitors, their ranked keywords, volume and difficulty from live search data, with no connection.
+  </Accordion>
+  <Accordion title="Does this research cost credits?">
+    Yes, it's billed like any agent work. See [Credits](/agent/credits).
+  </Accordion>
+  <Accordion title="Can I run this from Claude or ChatGPT?">
+    Yes. Connect Ryze to [Claude](/claude/connect) or [ChatGPT](/chatgpt/connect) and ask the same questions there.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Do keyword research" icon="key" href="/how-to/keyword-research">
+    Build your keyword list and a keyword plan for Google Ads.
+  </Card>
+  <Card title="Win page-two keywords" icon="arrow-up" href="/how-to/page-two-easy-win-keywords">
+    Push searches you already rank for into the top 3.
+  </Card>
+  <Card title="Grow organic traffic" icon="arrow-trend-up" href="/how-to/grow-organic-traffic">
+    Turn your keywords into articles that publish on schedule.
+  </Card>
+  <Card title="Turn competitor ads into better creatives" icon="wand-magic-sparkles" href="/how-to/competitor-ads-into-better-creatives">
+    See what they run and build stronger versions.
+  </Card>
+</CardGroup>

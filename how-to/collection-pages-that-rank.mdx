@@ -1,0 +1,142 @@
+---
+title: "How to make collection pages that rank with Ryze"
+sidebarTitle: "Collection pages that rank"
+description: "Connect Shopify and Search Console and Ryze rewrites your main collection pages for the searches they already show for: SEO title, meta description, intro copy, subcategories and internal links."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Shopify and Search Console, then run **Collection pages that rank** from the **Online store** templates. Ryze finds the searches each collection already shows up for, checks who ranks above you and writes the title, meta description, intro copy, subcategories and internal links for your top five collections. You review the first one, approve, and the agent writes the changes into your store.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Shopify and Search Console.
+  </Card>
+  <Card title="2. Run" icon="play">
+    Collection pages that rank, once.
+  </Card>
+  <Card title="3. Approve" icon="circle-check">
+    The changes, collection by collection.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Search Console](/integrations/google-search-console) | The queries, impressions and positions of each collection URL | Yes |
+| [Shopify](/integrations/shopify) | Reads your collections and writes SEO titles, meta descriptions, descriptions and new collections | Yes, to apply changes from Ryze |
+| [Shopify custom app](/integrations/shopify-custom-app) | Theme files, such as how product links inside collections are built | Only for theme changes |
+
+## Why collection pages matter
+
+Buyers search for categories — "pour over coffee maker", "linen bedding" — more often than for one exact product, and Google usually answers those searches with category pages. On many Shopify stores the collection page is just a product grid with a one-line description, so the products rank and the collection behind them doesn't.
+
+## Steps
+
+<Steps>
+  <Step title="Connect Shopify and Search Console">
+    Open **Integrations** in the sidebar and connect **Shopify** with your `.myshopify.com` domain, then **Google Search Console**. The standard Shopify connection is enough to edit collections. If you have several Search Console properties, the agent uses the one with the most activity, names it, and asks before it changes anything.
+  </Step>
+  <Step title="Open the Online store templates">
+    Open **Automations** in the sidebar and click **Templates**. On the **Online store** banner — it reads **Sell more, spend less on ads**; use the arrows if another slide is showing — click **Explore 27 tasks**, then pick the **SEO** chip.
+
+    **Collection pages that rank** lives only in this collection, so searching the main Templates page won't find it. Next to it are **Buying guides for my products** and **Get recommended by ChatGPT**.
+
+    <Frame caption="Online store → SEO: Collection pages that rank with the Run menu open">
+      <img src="/images/how-to/collections-store.png" alt="Online store templates, SEO chip, Collection pages that rank card with Run once and Repeat options" />
+    </Frame>
+  </Step>
+  <Step title="Run it once">
+    Click **Run** on the card and choose **Run once**. The agent opens in a side panel and:
+
+    - pulls the queries each collection URL already shows for in Search Console, with position and impressions
+    - checks who ranks above you for the main query and what their collection pages have that yours don't
+    - picks your top five collections to work on
+
+    <Frame caption="The agent's first answer: your collections, their top queries and who ranks above you">
+      <img src="/images/how-to/collections-plan.png" alt="Agent panel with a table of five collections, their top query, position and impressions, and a note on who ranks above for pour over coffee maker" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Which of my Shopify collection pages get impressions in Search Console but sit below position 10? For the top five, show the main query, who ranks above me and what their collection pages have that mine don't." />
+  </Step>
+  <Step title="Review the first collection">
+    The template asks the agent to show you one collection in full before it does the rest. For that collection you get:
+
+    - **SEO title** and **meta description**, with their length
+    - **Intro copy** above the products, written for the queries the page already shows for
+    - **Subcategories** worth their own collection, and **filters** to add
+    - **Internal links** into and out of the collection — from the intro, related collections, blog articles and product pages
+
+    <Frame caption="The full draft for the first collection">
+      <img src="/images/how-to/collections-draft.png" alt="Agent panel with SEO title, meta description, intro, subcategories and filters, and internal links for a Pour-over coffee makers collection" />
+    </Frame>
+
+    Change anything in plain words — "keep the title under 55 characters", "don't mention free shipping" — and the agent redrafts it. Product filters live in your Shopify filter settings, so the agent tells you which ones to add.
+  </Step>
+  <Step title="Approve the changes">
+    Reply when the draft is right. Before writing anything, the agent lists exactly what it will change in Shopify: the SEO title and meta description, the collection description with its links, and any new collections. With the approvals button in the message box on **Writes**, click **Approve all**, or **Review** to go through each change.
+
+    <Frame caption="The agent lists the store changes and waits for approval">
+      <img src="/images/how-to/collections-approve.png" alt="Agent panel listing a new SEO title and meta description, a new collection description and two new collections, with Agent wants to run 3 tools and Approve all" />
+    </Frame>
+
+    The agent always writes the SEO title and meta description together, so changing one never clears the other. It then does the other four collections the same way.
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+- **Reading** Search Console and Shopify never changes anything, so the analysis runs without asking.
+- **Writing to your store** depends on the approvals button in the message box. **Writes** (**Approve write & delete**) asks before every change; **Skip** (**Skip all approvals**, the default) lets the agent act on its own. For collection edits, switch to **Writes**. See [Tool approvals](/agent/chat#tool-approvals).
+- **Autopilot:** collections don't need rewriting every week. If you want a regular check, open the **Run** menu on the card and pick **Every month** under **Repeat**. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack. Changes still wait for your approval in the chat.
+
+## What you get
+
+- Your top five collections with titles, meta descriptions and intro copy built on the searches they already get
+- A short list of subcategories and filters that match how people search your catalogue
+- Internal links that point blog articles and product pages back to the collection
+- Changes made in Shopify for you, after you approve them
+
+## If it didn't work
+
+- **No queries for a collection.** The collection gets too few impressions yet, or the Search Console property is a different site version. Check that the property matches your domain, including `www` and `https`.
+- **The agent says it needs access.** Collections, titles and descriptions work with the standard connection. Theme files need the [Shopify custom app](/integrations/shopify-custom-app).
+- **Positions haven't moved.** Google needs a few weeks to re-crawl and re-rank a page. Compare after a month, not the next day.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why does Shopify have both /collections/…/products/… and /products/… URLs?">
+    Many Shopify themes link to products inside a collection as `/collections/<collection>/products/<product>`. The same product also lives at `/products/<product>`, and Shopify's canonical tag points to that one. Ask the agent to inspect a URL: it reads from Search Console which canonical Google chose and whether the page is indexed. Changing how your theme builds those links is a theme edit and needs the [Shopify custom app](/integrations/shopify-custom-app). See [Orphan pages and canonical problems](/troubleshooting/orphan-pages-canonicals).
+  </Accordion>
+  <Accordion title="Is that duplicate content a problem?">
+    Usually not, as long as the canonical tag points to `/products/<product>`, because Google then indexes one version. The real duplicate problem on collections is the same title or meta description on many pages. [Technical audit](/guides/technical-audit) flags **Duplicate title across pages**, **Duplicate meta description** and **Canonical tag missing**.
+  </Accordion>
+  <Accordion title="What should a collection page have?">
+    A unique SEO title and meta description, a short intro that answers what the buyer is choosing between, clear subcategories, and links to and from related collections and articles. **Collection pages that rank** writes all of these for each collection.
+  </Accordion>
+  <Accordion title="Does Ryze fix other Shopify SEO errors too?">
+    Yes. **Technical Audit** checks your pages for titles, descriptions, canonicals, broken links, images and structured data, and the agent fixes them after you approve. See [How to fix technical SEO errors with Ryze](/how-to/fix-technical-seo-errors).
+  </Accordion>
+  <Accordion title="Can it improve my product pages as well?">
+    Yes. In the same **Online store** collection, the **Website** chip has **Rewrite product descriptions**. See [How to increase Shopify sales with Ryze](/how-to/increase-shopify-sales).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Find easy-win keywords on page two" icon="arrow-trend-up" href="/how-to/page-two-easy-win-keywords">
+    Queries close to the top 3 and one change for each.
+  </Card>
+  <Card title="Fix technical SEO errors" icon="wrench" href="/how-to/fix-technical-seo-errors">
+    Get audit errors to zero with one-click fixes.
+  </Card>
+</CardGroup>
