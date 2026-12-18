@@ -1,0 +1,140 @@
+---
+title: "How to rewrite product descriptions for SEO with Ryze"
+sidebarTitle: "SEO product descriptions"
+description: "Connect Shopify and Ryze picks the product pages that get traffic but don't sell, rewrites their descriptions with the words shoppers search and the answers buyers look for in reviews, and writes only the ones you approve into your store."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Shopify, then run **Rewrite product descriptions** from the **Online store** templates. Ryze takes the ten products with the most traffic and the weakest conversion, writes a new description for each that uses the words shoppers search and answers the worries buyers raise in reviews, and shows you before and after. Only the ones you approve are written into Shopify.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Shopify, plus analytics and reviews if you have them.
+  </Card>
+  <Card title="2. Run" icon="play">
+    Rewrite product descriptions, once.
+  </Card>
+  <Card title="3. Approve" icon="circle-check">
+    Only the descriptions you like.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Shopify](/integrations/shopify) | Reads your products and orders and writes the new descriptions | Yes |
+| [Google Analytics](/integrations/google-analytics) | Visits and conversion per product page, to pick the ten products | Recommended |
+| [Google Search Console](/integrations/google-search-console) | The searches each product page already shows up for | Recommended |
+| A review app — Judge.me, Yotpo or Okendo (see [Integrations](/integrations/overview)) | What buyers ask and complain about, so the copy answers it | Recommended |
+
+## Why rewrite descriptions at all
+
+Many store descriptions are the supplier's spec list: they don't use the words people search for, and they don't answer the one question that stops someone buying. A product page that gets visits but converts below the store average is usually the cheapest place to win back both rankings and sales.
+
+## Steps
+
+<Steps>
+  <Step title="Connect Shopify and your data">
+    Open **Integrations** in the sidebar and connect **Shopify** with your `.myshopify.com` domain. The standard connection is enough to read products and edit their descriptions. Add **Google Analytics**, **Google Search Console** and your review app if you use them — the agent works with whatever is connected and tells you what it used.
+  </Step>
+  <Step title="Open the Online store templates">
+    Open **Automations** in the sidebar and click **Templates**. On the **Online store** banner — it reads **Sell more, spend less on ads**; use the arrows if another slide is showing — click **Explore 27 tasks**, then pick the **Website** chip.
+
+    **Rewrite product descriptions** lives only in this collection, so searching the main Templates page won't find it.
+
+    <Frame caption="Online store → Website: Rewrite product descriptions with the Run menu open">
+      <img src="/images/how-to/proddesc-store.png" alt="Online store templates, Website chip, Rewrite product descriptions card with Run once and Repeat options" />
+    </Frame>
+  </Step>
+  <Step title="Run it once">
+    Click **Run** on the card and choose **Run once**. The agent opens in a side panel and:
+
+    - finds the ten products with the most traffic and the weakest conversion
+    - reads their reviews for the questions and worries that come up most
+    - checks which searches the product pages already show for, and which words they miss
+
+    <Frame caption="The agent's first answer: the products to rewrite and what holds each one back">
+      <img src="/images/how-to/proddesc-plan.png" alt="Agent panel with a table of products, their visits, conversion and the top worry in reviews, and what the current descriptions miss" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Which of my Shopify products get the most visits but convert below the store average? For the top ten, show the searches each page shows up for and the most common question in their reviews." />
+  </Step>
+  <Step title="Review before and after">
+    The template asks the agent to show you before and after. For each product you see the current text, the new description and what changed: the opening line built on the main search, the answer to the top worry from reviews, and the specs kept as a short list so nothing shoppers relied on disappears.
+
+    <Frame caption="Before and after for the first product">
+      <img src="/images/how-to/proddesc-before.png" alt="Agent panel showing a 48-word spec-list description and the new 165-word description for a ceramic pour-over dripper" />
+    </Frame>
+
+    Change anything in plain words — "shorter", "no exclamation marks", "mention it's made in Portugal first" — and the agent redrafts. If you also want new SEO titles and meta descriptions for these products, ask for them in the same chat.
+  </Step>
+  <Step title="Approve the ones you like">
+    Tell the agent which products to write: "the dripper, the carafe and the kettle, skip the grinder". Before writing anything, it lists exactly what it will change in Shopify. With the approvals button in the message box on **Writes**, click **Approve all**, or **Review** to go through each change.
+
+    <Frame caption="The agent lists the store changes and waits for approval">
+      <img src="/images/how-to/proddesc-approve.png" alt="Agent panel listing new descriptions for three products, with Agent wants to run 3 tools and Approve all" />
+    </Frame>
+
+    Products you didn't approve keep their current text. Titles, prices, photos and variants aren't touched unless you ask.
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+- **Reading** Shopify, analytics and reviews never changes anything, so the analysis runs without asking.
+- **Writing to your store** depends on the approvals button in the message box. **Writes** (**Approve write & delete**) asks before every change; **Skip** (**Skip all approvals**, the default) lets the agent act on its own. For product copy, switch to **Writes**. See [Tool approvals](/agent/chat#tool-approvals).
+- **Keep the old text.** Shopify doesn't keep a history of product descriptions, so the "before" the agent shows you is your copy of the old version. Save it if you might want it back.
+- **Autopilot:** if you add products often, open the **Run** menu on the card and pick **Every month** under **Repeat**. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack. New descriptions still wait for your approval in the chat.
+
+## What you get
+
+- The ten product pages where better copy is most likely to pay off, with visits and conversion for each
+- New descriptions that use the words shoppers search and answer what buyers ask in reviews
+- Before and after for every product, so you decide one by one
+- The approved descriptions written into Shopify for you
+
+## If it didn't work
+
+- **The product list looks off.** Without Google Analytics the agent has less data on visits per product page. Connect it and run the template again.
+- **No review insights.** Connect your review app. Without one, the agent works from your product data and search terms only.
+- **The agent says it needs access.** Product descriptions work with the standard Shopify connection. If a write fails with a permission error, the agent names the missing access and links the [Shopify custom app](/integrations/shopify-custom-app) guide.
+- **Rankings haven't moved.** Google needs a few weeks to re-crawl and re-rank a page. Compare after a month.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I write product descriptions for AI search, like ChatGPT?">
+    The same things that help shoppers help AI assistants: say plainly what the product is, who it's for and how it differs, answer the common questions, and keep specs in a clear list. The rewrite does that. To see whether assistants actually recommend your products, run **Get recommended by ChatGPT** from the **SEO** chip of the same collection — see [How to get recommended by ChatGPT and AI search with Ryze](/how-to/get-recommended-by-chatgpt-ai-overviews).
+  </Accordion>
+  <Accordion title="What else matters for product pages in AI search?">
+    Pages that AI crawlers can read and structured data that describes the product. See [How to make your site readable for AI search engines with Ryze](/how-to/site-readable-for-ai-search).
+  </Accordion>
+  <Accordion title="What about collection pages and technical Shopify SEO?">
+    Collections usually rank for the broader category searches — **Collection pages that rank** in the **SEO** chip rewrites them; see [How to make collection pages that rank with Ryze](/how-to/collection-pages-that-rank). Duplicate titles, missing meta descriptions, canonicals and broken links are found by Technical Audit; see [How to fix technical SEO errors with Ryze](/how-to/fix-technical-seo-errors).
+  </Accordion>
+  <Accordion title="Will it rewrite my whole catalogue?">
+    The template starts with ten products, where the change matters most. Ask in the chat for more — "do the next twenty", "every product in the Kettles collection" — and approve them the same way.
+  </Accordion>
+  <Accordion title="Can I keep my brand's tone?">
+    Yes. Tell the agent in the chat — "short sentences, no superlatives, write like our About page" — after the first before-and-after, and it applies that to the rest.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Increase Shopify sales" icon="cart-shopping" href="/how-to/increase-shopify-sales">
+    Fix what happens after the click, emails that pay and order value.
+  </Card>
+  <Card title="Collection pages that rank" icon="layer-group" href="/how-to/collection-pages-that-rank">
+    Titles, intro copy and links for your main collections.
+  </Card>
+</CardGroup>

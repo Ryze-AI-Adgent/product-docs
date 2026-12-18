@@ -1,0 +1,158 @@
+---
+title: "How to start a blog on your own domain with Ryze Hosting"
+sidebarTitle: "Blog on your own domain"
+description: "No CMS needed: connect a domain like blog.yoursite.com to Ryze Hosting, style the blog in Blog Studio, verify it in Search Console — and Ryze publishes SEO articles to it."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · SEO Starter or Traffic Printer plan · about 15 minutes to set up, plus DNS time · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect **Ryze Hosting** in **Integrations**, choose **Your own domain**, and add the one DNS record Ryze shows you — the blog goes live with HTTPS on a domain like `blog.acme-store.com`. Style it in **Blog Studio**, verify it in Search Console from the **SEO** tab, link it from your main site, and Ryze's articles publish there on schedule.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="globe">
+    Your domain, one DNS record.
+  </Card>
+  <Card title="2. Style" icon="palette">
+    Blog Studio: match your site.
+  </Card>
+  <Card title="3. Publish" icon="rocket">
+    Verify in Google, articles flow in.
+  </Card>
+</CardGroup>
+
+A blog on your own domain builds authority for your brand, not for someone else's. If your site runs on a platform Ryze doesn't connect to — or you have no site builder at all — Ryze Hosting is the shortest way to get one.
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Ryze Hosting](/integrations/ryze-hosting) | Hosts the blog and serves every page, sitemap and robots.txt | Yes |
+| Access to your domain's DNS settings | To add one CNAME (subdomain) or A record (root domain) | Yes, for your own domain |
+| [Google Search Console](/integrations/google-search-console) | Ryze checks that the blog is verified and keeps Google updated on every publish | Recommended |
+
+Already have Shopify, WordPress, Webflow or another CMS connected? You don't need hosting — publish there instead: [How to publish SEO articles on autopilot](/how-to/seo-articles-on-autopilot).
+
+## Steps
+
+<Steps>
+  <Step title="Open Ryze Hosting and choose your own domain">
+    Open **Integrations**, search for `ryze hosting` and click **Connect** on the **Ryze Hosting** card. Ryze asks you to *Choose where your hosted blog lives*. Click **Your own domain**.
+
+    Want to start today and switch later? **Free Ryze subdomain** gives you `your-brand.byryze.com` in about a minute, with no DNS. Move to your own domain later from **View** → **Connect custom domain**.
+
+    <Frame caption="Integrations → Ryze Hosting: free subdomain or your own domain">
+      <img src="/images/how-to/ownblog-choose.png" alt="Ryze Hosting dialog with Free Ryze subdomain and Your own domain options" />
+    </Frame>
+  </Step>
+  <Step title="Enter the domain">
+    Type the address readers will see and click **Connect domain**. A subdomain such as `blog.acme-store.com` is the usual choice — your main site stays untouched. Use your root domain only if the whole domain is for the blog.
+
+    <Frame caption="Your own domain: enter the blog address and click Connect domain">
+      <img src="/images/how-to/ownblog-domain.png" alt="Ryze Hosting dialog with blog.acme-store.com entered, three setup steps, Setup guide and Connect domain" />
+    </Frame>
+  </Step>
+  <Step title="Add the DNS record and verify">
+    Ryze shows the exact record: a **CNAME** named after your subdomain (for example `blog`) pointing to `cname.vercel-dns.com`, or an **A** record `@` → `76.76.21.21` for a root domain. If it also lists a verification record, add that too.
+
+    If your DNS provider supports it, Ryze shows **Set up automatically in …** with the provider's name — sign in there and approve the change. Otherwise copy the record from **Or add this DNS record yourself** into your provider's DNS settings. On Cloudflare, keep the record **DNS only** (grey cloud).
+
+    Click **Verify**. DNS usually takes a few minutes; Ryze keeps re-checking on its own, so you can close the dialog. Once the domain is verified, HTTPS is issued automatically and the blog is live.
+
+    <Frame caption="The record to add, with one-click setup when your provider supports it">
+      <img src="/images/how-to/ownblog-dns.png" alt="Ryze Hosting dialog for blog.acme-store.com with Set up automatically in Cloudflare, a CNAME record blog to cname.vercel-dns.com, Remove domain and Verify" />
+    </Frame>
+  </Step>
+  <Step title="Make it look like your brand in Blog Studio">
+    Open **SEO → Preferences** and click the **Blog Studio** tab. On **Design**, click **Match my website style** — the agent reads your live site and copies its colors, fonts, site name and a matching header and footer.
+
+    Then fine-tune by hand and click **Save**:
+
+    - **Identity** — **Favicon**, **Site name** and the blog's **Meta description** (shown in search results).
+    - **Theme**, **Colors**, **Typography** and **Corners** — presets or your own values.
+    - **Layout** — the blog index as **Magazine**, **Grid**, **List** or **Minimal**; the article page as **Cover**, **Classic**, **Split** or **Minimal**.
+    - **Code** — your own header and footer markup. Scripts are stripped, so analytics and chat widgets don't run here.
+
+    The preview shows your real articles, or samples before the first publish.
+
+    <Frame caption="SEO → Blog Studio → Design, with a live preview of the blog">
+      <img src="/images/how-to/ownblog-studio.png" alt="Blog Studio with Match my website style, Identity and Theme on the left and a preview of the Acme Store Journal blog on the right" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Make my hosted blog look like acme-store.com: same colors and fonts, site name 'Acme Store Journal', and a header and footer that match my site's navigation. Tell me what you changed." />
+  </Step>
+  <Step title="Get the blog into Google">
+    Switch Blog Studio to **SEO**:
+
+    1. **Verify your blog in Search Console** — add the blog URL as a property in Search Console and click **Check verification**. Already verified your root domain as a Domain property? The blog is covered automatically. You can also verify with an HTML tag: paste its content value into **Or verify with an HTML tag** and Ryze puts the tag in the head of every blog page.
+    2. **Link your blog from your main site** — add a link in your site's navigation or footer. One link from your main domain gets the blog crawled much faster.
+
+    Once verified, Ryze submits the sitemap and keeps Google updated every time an article publishes.
+
+    <Frame caption="Blog Studio → SEO: verified in Search Console, next — link it from your site">
+      <img src="/images/how-to/ownblog-seo.png" alt="Blog Studio SEO tab with Verify your blog in Search Console marked Verified, Link your blog from your main site and Keep this blog out of Google" />
+    </Frame>
+  </Step>
+  <Step title="Fill the blog with articles">
+    Open **SEO → Preferences → Publishing** and make sure **Publish to** points to Ryze Hosting if you have several platforms. Set the language, length and writing instructions on **Content**, then let **Content Plan** fill the blog. The full setup is in [How to publish SEO articles on autopilot](/how-to/seo-articles-on-autopilot).
+
+    <RunInRyze label="Or ask in your own words" prompt="Plan the first month of articles for my blog: keywords my store can realistically rank for, one search intent per article, and links to my matching product pages. Add them to my Content Plan." />
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **Publishing** follows the **Publishing mode** in **SEO → Preferences**: **Manual** keeps finished drafts in **Needs you** until you click **Publish now**; **Automatic** publishes each article on its date.
+- **Design changes** made by the agent go to the same settings you see in Blog Studio — open it to check or change them back. The favicon is the one thing only you can set.
+- **Domain changes** stay with you. To move off your domain, click **View** on the **Ryze Hosting** card, then **Remove domain**: the blog moves back to a free Ryze subdomain and article links update automatically.
+
+## What you get
+
+- A blog at your own address, with HTTPS, a sitemap and robots.txt handled by Ryze
+- A design that matches your site, editable without code
+- New articles published on schedule, each one submitted to Google
+- Impressions and clicks for every article in **Content Plan**, with Search Console connected
+
+## If it didn't work
+
+- **The domain won't verify.** Check that the record type matches (CNAME for a subdomain, A for a root domain) and the name and value are exact. On Cloudflare, switch the record to **DNS only**. If Ryze showed a second, verification record, both must be present.
+- **"This domain is already connected to another workspace".** Remove it in the other Ryze workspace first (**View** → **Remove domain**), or use a different domain.
+- **Articles fail to publish with "DNS does not point to Ryze".** The domain isn't live yet. Finish the DNS step in **Integrations → Ryze Hosting**, or pick another destination in **SEO → Preferences → Publishing**.
+- **Check verification says Google doesn't see the property.** Add the blog URL in Search Console with the same Google account you connected to Ryze, then check again. If Search Console isn't connected, Ryze asks you to connect it first.
+- **The blog is live but not in Google.** Make sure **Hide this blog from search engines** is off, and that your main site links to the blog. See [How to get pages indexed by Google](/how-to/get-pages-indexed-by-google).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What should an ecommerce blog write about?">
+    The questions buyers ask before they buy: "best X for Y", comparisons, alternatives and how-to guides around your products. Ryze picks these article types per keyword and links each article to your product pages — see [Keywords](/seo/keywords) for what it targets.
+  </Accordion>
+  <Accordion title="How do I get organic traffic to a new blog?">
+    Three things matter most at the start: a domain Google trusts (your own, linked from your main site), a steady publishing pace, and articles aimed at keywords you can actually win. Ryze Hosting covers the first, [Content Plan](/seo/programmatic) the other two.
+  </Accordion>
+  <Accordion title="How do I make my blog rank higher on Google?">
+    Verify it in Search Console, link to it from your main site and keep publishing articles built for one keyword and one intent each. Track what grows in **Content Plan**, and use [How to grow organic traffic](/how-to/grow-organic-traffic) for the wider SEO workflow.
+  </Accordion>
+  <Accordion title="Is the free byryze.com blog bad for my SEO?">
+    No — it sits on a separate domain and doesn't affect yours. But the authority it earns stays there too. Connect your own domain when you want the articles to build up your brand.
+  </Accordion>
+  <Accordion title="I also publish the same articles on my own site. Will they compete?">
+    They can. In **Blog Studio → SEO**, turn on **Hide this blog from search engines**: the hosted blog then serves noindex and an empty sitemap, so Google only ranks your site's copy.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Publish SEO articles on autopilot" icon="rocket" href="/how-to/seo-articles-on-autopilot">
+    Tune the writing, approve the first drafts, then switch to Automatic.
+  </Card>
+  <Card title="Get pages indexed by Google" icon="magnifying-glass" href="/how-to/get-pages-indexed-by-google">
+    Make sure new articles show up in search.
+  </Card>
+</CardGroup>
