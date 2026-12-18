@@ -1,0 +1,149 @@
+---
+title: "How to find where shoppers drop off at checkout with Ryze"
+sidebarTitle: "Find checkout drop-off"
+description: "Connect Google Analytics and your store, run the Checkout dropoff template and see which step between cart and payment loses buyers, on which device and from which source — then approve one fix at a time and watch the step recover."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan (the retargeting step needs Paid Ads or Agency) · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+A shopper who starts checkout has already decided to buy, so every one you lose there is a sale you paid for. Connect Google Analytics and your store, then run **Checkout dropoff** from Templates: Ryze builds the funnel from product view to purchase, names the step and device that leak the most and estimates how many orders a fix would bring back. **Website → Conversions** then keeps watching that funnel and proposes fixes you approve one by one.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Google Analytics and your store.
+  </Card>
+  <Card title="2. Find the leak" icon="filter">
+    Checkout dropoff, once.
+  </Card>
+  <Card title="3. Fix and watch" icon="circle-check">
+    Approve fixes, check results.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Analytics](/integrations/google-analytics) | The steps on your site: product views, add to cart, checkout started, payment, purchase | Yes |
+| [Shopify](/integrations/shopify) or [WooCommerce](/integrations/woocommerce) | Real orders as the last step of the funnel; on Shopify, applying approved fixes to your theme | Recommended |
+| [Meta Ads](/integrations/meta-ads) | Retargeting people who started checkout and left | For the ads step |
+
+Google Analytics has to receive the standard ecommerce events — `view_item`, `add_to_cart`, `begin_checkout` and `purchase`. `add_shipping_info` and `add_payment_info` help but aren't required.
+
+## Steps
+
+<Steps>
+  <Step title="Connect Google Analytics and your store">
+    Open **Integrations** in the sidebar and connect **Google Analytics** and **Shopify** (or WooCommerce). Both cards show **Connected**. Step-by-step: [Connect Google Analytics](/integrations/google-analytics) and [Connect Shopify](/integrations/shopify).
+  </Step>
+  <Step title="Run Checkout dropoff">
+    Open **Automations** in the sidebar and click **Templates**. Type `checkout` in the search: the **Website** shelf shows **Checkout dropoff**. Click the arrow on its **Run** button and choose **Run once**.
+
+    <Frame caption="Templates → search “checkout”: Run once is in the Run menu">
+      <img src="/images/how-to/checkout-tpl.png" alt="Templates page with the All chip, the Website shelf and the Checkout dropoff card with the Run once and Repeat menu open" />
+    </Frame>
+  </Step>
+  <Step title="Read where buyers leave">
+    The agent panel opens on the right. Ryze reads the last 28 days in Google Analytics and lays out the funnel — sessions, product views, add to cart, checkout started, payment info, purchase — with how many people each step loses. It then takes the biggest leak, splits it by device and top traffic source, and estimates how many more orders you'd get if that step matched your store average.
+
+    <Frame caption="Example result: the checkout funnel, the leak on phones and the orders a fix would recover">
+      <img src="/images/how-to/checkout-panel.png" alt="Agent panel with a funnel table from sessions to purchase, a note on express checkout, the biggest leak on phones and the fix to make first" />
+    </Frame>
+
+    Two things the result handles for you:
+
+    - **Express checkout.** Shop Pay, PayPal and Apple Pay skip the payment-info step, so more purchases than payment steps is normal. Ryze reports it as your express-checkout share, not as a problem.
+    - **Broken tracking.** A step is called a tracking break only when it drops almost to zero *and* purchases are far below checkouts started. Otherwise the drop is real.
+
+    <RunInRyze label="Or ask in your own words" prompt="Where do shoppers drop off between starting checkout and purchase in the last 28 days? Split it by phone and desktop and by traffic source, tell me how many orders I'd recover if the worst segment matched the store average, and what to fix first." />
+  </Step>
+  <Step title="Keep the funnel on watch in Conversions">
+    One run is a snapshot. To track the checkout every day, open **Website → Conversions** and click **Setup with agent**. For a store the agent builds the **Orders** funnel — **Visits → Product views → Add to cart → Checkout started → Orders** — with the last step counted from your store's real orders, not from analytics. Each step shows the share that moved on, split into **Phone** and **Desktop**, for the last 14 days against the previous 14.
+
+    <Frame caption="Website → Conversions: the Orders funnel and checkout fixes to review">
+      <img src="/images/how-to/checkout-conversions.png" alt="Conversions page with the Orders funnel from visits to orders, phone and desktop rates under each step, and two checkout fixes waiting under To review" />
+    </Frame>
+
+    A step that counts more than the one before it — usually because express checkout skips the cart — is left out, and the agent tells you why.
+  </Step>
+  <Step title="Approve the fixes">
+    Every week the agent walks your store on a phone and on desktop, from the landing page through the product, the cart and up to the checkout page. It never presses pay or places an order. On the way it looks for what stops buyers before checkout: shipping shown only at checkout, a checkout button covered by a chat bubble or sticky bar, a button that does nothing when tapped, a checkout that waits for cookie consent.
+
+    Each finding lands under **To review** as one change. Open it to see the step it should lift, the exact before and after, and the evidence.
+
+    <Frame caption="A proposed fix: show the free-shipping threshold in the cart">
+      <img src="/images/how-to/checkout-change.png" alt="Proposal card for the Checkout started step on the cart page, with the cart drawer text before and after and the evidence from phone and desktop" />
+    </Frame>
+
+    Click **Approve**, **Approve with a note** or **Reject**. On Shopify the agent changes only what the card names. A card marked **Needs you** waits for one step from you that lets Ryze finish — reconnecting with a missing permission, or a figure it can't read, such as your real free-shipping threshold. Shopify's hosted checkout page and third-party apps can't be edited by Ryze: for those the agent names the exact change and where to make it, and you make it yourself. More in [Conversions](/seo/conversions).
+  </Step>
+  <Step title="Check the fix worked and bring back who left">
+    The **Results** tab shows the conversion over time with each applied change pinned on it, the step rate before and after every change and **Revert** next to it. Numbers run about two days behind, so give a fix two weeks before judging it.
+
+    To re-run the full analysis on a schedule, go back to **Checkout dropoff**, open the **Run** menu and choose **Every week** or **Every month** under **Repeat**. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack.
+
+    Some shoppers will still leave. Win them back with abandoned cart emails and retargeting — see [How to recover abandoned carts with Ryze](/how-to/recover-abandoned-carts).
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+**Checkout dropoff** only reads Google Analytics. Conversions fixes change your store only after you click **Approve**, and every applied change can be reverted from **Results**. In chat, the approvals button in the message box decides whether the agent asks first: **Skip** lets it act on its own, **Approve write & delete** asks before every change — see [Tool approvals](/agent/chat#tool-approvals). Automations run without an approval step; changes they propose land in **Home → Needs you** — see [Inbox and approvals](/agent/approvals).
+
+## What you get
+
+- Your funnel from product view to purchase, with how many people each step loses
+- The leakiest step split by phone and desktop and by traffic source
+- The number of orders a fix would bring back, so you know what to fix first
+- One-change fixes with evidence, applied after you approve and measured before and after
+- A weekly walk of your store that catches a new problem before it costs a week of sales
+
+## If it didn't work
+
+- **The funnel stops at add to cart.** Google Analytics doesn't receive `begin_checkout` or `purchase`. Turn on ecommerce events for your store in Google Analytics, then run [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+- **Purchases in Google Analytics don't match your orders.** Some purchases are missed or counted twice. Search Templates for `purchases` and run **Check that purchases are tracked**.
+- **Conversions shows no Orders step.** Connect Shopify or WooCommerce; without a store, the agent uses the analytics purchase event as the last step.
+- **A card says Needs you.** Ryze needs one thing from you to finish — usually reconnecting with a missing permission or a figure such as your shipping threshold. Give it, and the agent completes the fix.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I reduce checkout abandonment?">
+    Find the one step and device that lose the most buyers before changing anything. **Checkout dropoff** names it; **Website → Conversions** proposes one change at a time and shows whether it worked. The usual causes — surprise shipping costs, a covered or broken button, too many steps — are covered in [Checkout friction](/cro/checkout-friction).
+  </Accordion>
+  <Accordion title="Why does Google Analytics show more purchases than payment steps?">
+    Express checkout. Shop Pay, PayPal and Apple Pay go straight to purchase without the payment-info step. Ryze reports that gap as your express-checkout share, not as a tracking error.
+  </Accordion>
+  <Accordion title="Can Ryze change my Shopify checkout?">
+    Not the hosted checkout page. Ryze changes what comes before it — product pages, the cart and cart drawer, theme sections — after you approve. For anything inside the checkout or a third-party app, the agent tells you exactly what to change and where, and you make the change yourself.
+  </Accordion>
+  <Accordion title="What about AI shopping agents that check out for the buyer?">
+    An agent that buys on a shopper's behalf reads your product data, not your pages, so the steps in this guide matter less for it than complete, accurate product information. See [Agentic commerce](/concepts/agentic-commerce) and [How to make your site readable for AI search with Ryze](/how-to/site-readable-for-ai-search).
+  </Accordion>
+  <Accordion title="Does this use my credits?">
+    Running **Checkout dropoff**, setting up Conversions and automations are billed like any agent work — see [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Recover abandoned carts" icon="cart-shopping" href="/how-to/recover-abandoned-carts">
+    Emails and retargeting for shoppers who left.
+  </Card>
+  <Card title="Increase Shopify sales" icon="store" href="/how-to/increase-shopify-sales">
+    Product pages, emails and ad money that earns.
+  </Card>
+  <Card title="Increase website conversion rate" icon="arrow-trend-up" href="/how-to/increase-website-conversion-rate">
+    Fix the pages people leave before checkout.
+  </Card>
+  <Card title="Check your conversion tracking" icon="crosshairs" href="/how-to/check-conversion-tracking">
+    Make sure every order is counted once.
+  </Card>
+</CardGroup>
