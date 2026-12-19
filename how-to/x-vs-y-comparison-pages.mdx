@@ -1,0 +1,143 @@
+---
+title: "How to build 'X vs Y' comparison pages with Ryze"
+sidebarTitle: "Build 'X vs Y' comparison pages"
+description: "Ryze lists your competitors, checks what ranks and what AI assistants answer for 'X vs Y' and 'X alternatives', writes an honest comparison page per competitor and publishes it to your site after you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · SEO Starter or Traffic Printer plan (the research and the first outline work in chat on any plan) · about 15 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Run **Build comparison pages** from **Automations → Templates** once. Ryze lists your competitors in one line, checks the live results and AI answers for "you vs them" and "them alternative", and shows you the outline of the first page. Once you agree, it writes the pages into **SEO → Content Plan**, where you check each one and click **Publish now**.
+
+People who search "X vs Y" have already narrowed the choice to two names. If your page isn't one of the answers, a review site or the competitor's own page tells your side of the story.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Your site and Search Console.
+  </Card>
+  <Card title="2. Run once" icon="scale-balanced">
+    One template, one outline to review.
+  </Card>
+  <Card title="3. Publish" icon="circle-check">
+    Approve each page in Content Plan.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [WordPress](/integrations/wordpress), [Shopify](/integrations/shopify), [Webflow](/integrations/webflow), [Wix](/integrations/wix) — or [Ryze Hosting](/integrations/ryze-hosting) | Where the pages are published | Yes, one of them |
+| [Google Search Console](/integrations/google-search-console) | Which comparison searches already bring you impressions, and where you rank | Recommended |
+
+Live search results and search volumes come with Ryze — nothing to connect. Other platforms that publish from Content Plan work too — see [Publish](/seo/programmatic#publish). No blog yet? See [How to start a blog on your own domain with Ryze Hosting](/how-to/blog-on-own-domain).
+
+## Steps
+
+<Steps>
+  <Step title="Tell Ryze what's true about you and your competitors">
+    Open **Brand** in the sidebar, then the **Context** tab. Add the facts a comparison must get right — your prices, return policy, what you don't offer — and any competitor you never want named. The agent reads these notes before it writes anything. See [Brand](/agent/context).
+  </Step>
+  <Step title="Decide what the agent may do on its own">
+    At the bottom of the message box on **Home**, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. The agent then asks before it adds pages to **Content Plan** or publishes anything. See [Tool approvals](/agent/chat#tool-approvals).
+  </Step>
+  <Step title="Run the template once">
+    Open **Automations** in the sidebar, click **Templates** and type `comparison` in the search. On **Build comparison pages** (the **Agentic** shelf), click the arrow on **Run** and choose **Run once**.
+
+    <Frame caption="Automations → Templates, search “comparison”">
+      <img src="/images/how-to/xvsy-tpl.png" alt="Templates page with the Build comparison pages card in the Agentic shelf and the Run menu open on Run once" />
+    </Frame>
+
+    Selling software? The **SaaS** collection has the same job under **What matters most**: **Own the 'X vs Y' searches** plans comparison and alternative pages for each competitor and writes the first page in full before the rest.
+
+    <Frame caption="Templates → SaaS → What matters most">
+      <img src="/images/how-to/xvsy-saas.png" alt="SaaS templates with Own the X vs Y searches and its Run once menu open" />
+    </Frame>
+  </Step>
+  <Step title="Check the competitors and the first outline">
+    The agent opens on the right. It uses the competitors saved in your workspace — or the top ones in the live results — and names them in one line. For each it shows the "X vs Y" and "X alternative" searches, what ranks for them now and which brands AI assistants name. Then it outlines the first page: where each side wins, a feature and price table, and who should pick which.
+
+    <Frame caption="The agent's plan: competitors, searches and the first outline">
+      <img src="/images/how-to/xvsy-panel.png" alt="Agent panel listing Northwind Goods and Bolt & Brim with searches per month, what ranks now and which brands AI assistants name, then the outline of Acme Store vs Northwind Goods" />
+    </Frame>
+
+    Fix anything that's off before it writes: a competitor that isn't one, a price that changed, a feature you do have. The template asks for the outline first, so every page after it follows your corrections.
+
+    <RunInRyze label="Or ask in your own words" prompt="Write comparison pages for my store against Northwind Goods and Bolt & Brim: one 'us vs them' page and one 'alternatives' page per competitor. Check what ranks and what AI assistants answer for each search first. Be honest about where they win, add a feature and price table, and show me the first outline before writing the rest." />
+  </Step>
+  <Step title="Let it write the pages into Content Plan">
+    Reply that the outline is good and ask the agent to add the pages to your **Content Plan**. Open **SEO → Content Plan**: the finished pages wait under **Needs you**, each with **Publish now**.
+
+    <Frame caption="SEO → Content Plan: comparison pages waiting for you">
+      <img src="/images/how-to/xvsy-content-plan.png" alt="Content Plan with three comparison pages marked Needs you, each with Publish now, and Auto-publish off" />
+    </Frame>
+  </Step>
+  <Step title="Check each page and publish">
+    Click a page to open it. Check every claim about the competitor — prices and features change. Edit the text in **Content**, or click **Improve This Article** and tell the agent what to change. Then click **Publish now**: the page goes to your connected site.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+| Setting | What happens to a finished comparison page |
+|---|---|
+| **Auto-publish** off | Waits in **Needs you** until you click **Publish now** |
+| **Auto-publish** on | Goes live on its date — you can still open and edit it before then |
+
+Keep **Auto-publish** off for comparison pages: a wrong claim about a competitor is worth catching before it goes live. A published page can be edited and sent again with **Publish edits**, or taken down with **Unpublish**.
+
+Content Plan also plans these pages on its own. Two of its article types are **Alternatives** and **Vs comparison**, one per major competitor from your search data; the type shows on the article page. The template is for when you want them now, with your own list of competitors.
+
+To see whether AI assistants start naming you, add your comparison questions — "Acme Store vs Northwind Goods" — as tracked prompts in [AI Visibility](/seo/ai-visibility).
+
+<RunInRyze label="A month after publishing" prompt="Check my published comparison and alternatives pages in Search Console. Which get impressions but few clicks, which rank below the competitor's own page, and what should change on each? Suggest one fix per page." />
+
+## What you get
+
+- One "you vs them" page per competitor, built around the searches people actually make
+- "Alternatives" pages for people who are leaving a competitor
+- Honest verdicts: where each side wins, a feature and price table, who should pick which
+- Each page in **Content Plan** with its keyword and, once live, its impressions and clicks
+
+## If it didn't work
+
+- **The wrong competitors.** Type your list into the chat and ask the agent to plan again. To keep one out for good, add it to **Brand → Context**.
+- **A price or feature is wrong.** Correct it in the page or in the chat, and add the fact to **Brand → Context** so the next page gets it right.
+- **The pages don't appear in Content Plan.** The workspace has no SEO plan, or no site to publish to — **Content Plan** shows *"Articles are being written, but they have nowhere to go yet"*. Click **Connect blog**.
+- **No search data in the plan.** **Google Search Console** isn't connected or the site is new. The agent still checks the live results and search volumes without it.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I build a comparison page that ranks?">
+    Match what people search — "X vs Y" and "X alternatives" are different pages — give the verdict first, put the differences in one table and be honest about where the competitor wins. The template checks what ranks now for each search and builds the page around that.
+  </Accordion>
+  <Accordion title="Is it OK to name competitors on my pages?">
+    That's your call, and Ryze follows it. Add any competitor you never want named to **Brand → Context**; topic planning and writing skip those comparisons.
+  </Accordion>
+  <Accordion title="Where do the competitor prices come from?">
+    From the live pages and search results the agent checks, plus the facts in **Brand → Context**. When Content Plan writes a comparison on its own and has no price, it describes how each side prices instead of guessing a number. Always check prices before you publish.
+  </Accordion>
+  <Accordion title="Do comparison pages count toward my monthly articles?">
+    Yes. Pages the agent adds to **Content Plan** count toward the 90 articles per billing cycle of your SEO plan.
+  </Accordion>
+  <Accordion title="Can I point ads at these pages?">
+    Yes — that's the landing page [How to bid on competitor names with Ryze](/how-to/bid-on-competitor-names) asks for. Publish the page first, then send the competitor campaign to it.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="See which keywords competitors rank for" icon="magnifying-glass-chart" href="/how-to/competitor-keyword-rankings">
+    The keyword gap behind your comparison pages.
+  </Card>
+  <Card title="Get recommended by ChatGPT" icon="robot" href="/how-to/get-recommended-by-chatgpt-ai-overviews">
+    Get named when buyers ask AI assistants.
+  </Card>
+</CardGroup>

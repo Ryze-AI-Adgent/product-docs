@@ -1,0 +1,140 @@
+---
+title: "How to send your marketing data to Google Sheets with Ryze"
+sidebarTitle: "Marketing data to Google Sheets"
+description: "Connect Google Sheets, ask Ryze to export Google Ads, Meta Ads, GA4 or Search Console data into a sheet, and turn it into an automation that adds new rows every week."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan · about 5 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect **Google Sheets** in **Integrations**, paste a sheet link into the chat and say which numbers you want, one row per what. Ryze reads your ad, analytics and search accounts, writes the rows, checks the totals, and can repeat it every week as an automation.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Google Sheets plus the accounts you export from.
+  </Card>
+  <Card title="2. Ask" icon="table">
+    Paste the sheet link and name the columns.
+  </Card>
+  <Card title="3. Repeat" icon="calendar">
+    An automation adds last week's rows.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | What it adds to the sheet | Required |
+|---|---|---|
+| Google Sheets ([Integrations](/integrations/overview)) | Writes rows, tabs and new spreadsheets | Yes |
+| [Google Ads](/integrations/google-ads), [Meta Ads](/integrations/meta-ads) | Spend, clicks, conversions, revenue by day, campaign or ad | For ad data |
+| [Google Analytics](/integrations/google-analytics) | Sessions, engagement, conversions and revenue by channel, page or date | For GA4 data |
+| [Search Console](/integrations/google-search-console) | Queries and pages with clicks, impressions, CTR and position | For search data |
+
+Spreadsheets are a good home for numbers you want to pivot, chart or share with someone who doesn't log in to Ryze. Ryze does the copying, so the sheet stays current without anyone downloading CSVs.
+
+## Steps
+
+<Steps>
+  <Step title="Connect Google Sheets">
+    Open **Integrations** in the sidebar and search for "sheets". On the **Google Sheets** card click **Connect**, then **Continue**, and sign in to Google in the window that opens. Use the Google account that can open and edit the sheets you want filled. Connect the ad and analytics accounts from the table above the same way.
+
+    <Frame caption="Integrations → search “sheets”: Google Sheets under Files">
+      <img src="/images/how-to/sheets-connect.png" alt="Integrations page filtered by sheets, showing Google Drive and Google Sheets cards with Connect buttons" />
+    </Frame>
+  </Step>
+  <Step title="Export your ad data into a sheet">
+    Create a Google Sheet (or open one you already use) and copy its link. In a chat on **Home**, paste the link and say what each row is and which columns you want. Ryze can't browse your Drive, so it always works from the link you give it.
+
+    The agent reads the accounts, adds the tab and rows, checks that totals match the ad accounts and tells you how many rows it wrote.
+
+    <Frame caption="Chat: Google Ads and Meta Ads, last 30 days, one row per day per campaign">
+      <img src="/images/how-to/sheets-ads.png" alt="Chat where Ryze checked Google Ads and Meta Ads, made 3 changes in Google Sheets and added a tab Ads data with 412 rows" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Put my Google Ads and Meta Ads results for the last 30 days into this sheet, one row per day per campaign: date, platform, campaign, spend, clicks, conversions, revenue. New tab “Ads data”. [paste your sheet link]" />
+  </Step>
+  <Step title="Export GA4 and Search Console data">
+    The same works for Google Analytics 4 and Search Console. If you don't have a sheet yet, ask for a new one — Ryze creates it in the connected Google account's Drive and sends you the link.
+
+    <Frame caption="Chat: GA4 by week and channel, plus Search Console queries, in a new spreadsheet">
+      <img src="/images/how-to/sheets-ga4.png" alt="Chat where Ryze created a new spreadsheet with a GA4 by week tab and a Search Console queries tab" />
+    </Frame>
+
+    <RunInRyze label="Export GA4 data" prompt="Export my Google Analytics 4 data for the last 90 days to a new Google Sheet: sessions, engaged sessions, conversions and revenue by week and channel, plus the top 500 Search Console queries with clicks, impressions and position." />
+  </Step>
+  <Step title="Add new rows every week">
+    To keep the sheet current, ask the agent to repeat the export on a schedule, for example: "Every Monday at 8am, append last week's rows to the Ads data tab." Ryze creates an automation and tells you when it first runs. Open **Automations** in the sidebar to see it: **Schedule** sets when it runs, **Agent turn** holds the task, **Send** sets who gets a short summary by email or Slack.
+
+    <Frame caption="Automations → Weekly ads data to Google Sheets">
+      <img src="/images/how-to/sheets-automation.png" alt="Automation page: Schedule every Monday at 8:00 AM, Agent turn appending last week's rows, Send to one email recipient" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+Writing to a sheet is a change, so the approvals button in the message box decides who confirms it. With **Skip** (the default) the agent writes on its own. Switch to **Approve write & delete** to see each write first and click **Approve all** or **Deny all** — see [Tool approvals](/agent/chat#tool-approvals).
+
+The connection only edits cells and tabs. It can't delete, rename, move or share a spreadsheet file. Tell the agent to add a new tab or append rows rather than overwrite, and a mistake never costs you existing data; to undo a write, use **Version history** in Google Sheets.
+
+Automations run without anyone watching, with every tool the agent has. Keep the task specific: which tab, append only, "don't change existing rows". To change it later, open the automation and choose **Edit with Agent** in its **⋯** menu; **Pause** stops it. More in [Automations](/agent/schedules).
+
+## What you get
+
+- Your ad, GA4 and Search Console numbers in a sheet, laid out the way you asked
+- New rows every week without downloads or copy-paste
+- A totals check against the source accounts on each export
+- A short summary by email or Slack after each run, if you set recipients
+
+## If it didn't work
+
+- **The agent asks for a link.** The Google Sheets connection can't search your Drive. Paste the sheet's full link (the part after `/d/` identifies it).
+- **"Permission denied" or the sheet can't be opened.** The Google account you connected doesn't have edit access to that sheet. Share the sheet with it, or connect the account that owns it.
+- **The last few days are missing from Search Console data.** Search Console holds back the newest 1–3 days until they are final. Ask for "include the newest days" if you need them, knowing they will still change.
+- **Meta numbers differ from Ads Manager.** Ads Manager may use a different attribution window. Tell the agent which window you use, for example "7-day click".
+- **The weekly rows didn't arrive.** Open the automation in **Automations** and click **Runs**. Runs are skipped when the plan is paused, payment failed or credits ran out — see [When a run is skipped](/agent/schedules#when-a-run-is-skipped).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I export GA4 data to Google Sheets?">
+    Connect Google Analytics and Google Sheets, then ask in chat: the date range, how to break it down (day, week, channel, landing page) and which metrics. Ryze reads GA4 through its reporting API, pages through all rows and writes them to the tab you name or to a new spreadsheet.
+  </Accordion>
+  <Accordion title="How do I export Search Console data, including more than the top queries?">
+    Ask for the queries or pages you need and how many. Ryze reads Search Console through its API, up to 25,000 rows per request, and keeps paging until it has them all. You can split by query, page, country, device or date.
+  </Accordion>
+  <Accordion title="Do I need BigQuery to export GA4 or Search Console data?">
+    No. Ryze doesn't use or set up BigQuery; it reads the reporting data from Google Analytics and Search Console and writes it straight to Google Sheets. If you need raw, event-level GA4 data, that is what Google's own BigQuery export is for.
+  </Accordion>
+  <Accordion title="Is this a live sync?">
+    No. Rows are written when you ask in chat or when an automation runs — every day, every week or every month at the time you choose.
+  </Accordion>
+  <Accordion title="Can Ryze read a sheet I already have?">
+    Yes. With Google Sheets connected, paste the link and ask the agent to read a tab or range — for example a keyword list or a budget plan. You can also connect [Google Drive](/integrations/google-drive) and attach a sheet from the message box: **+** → **Attach files** → **Upload from Drive**.
+  </Accordion>
+  <Accordion title="Does exporting cost credits?">
+    Each export and each automation run is billed like any agent work. See [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Weekly marketing report" icon="envelope" href="/how-to/weekly-marketing-report">
+    The same numbers as an email or Slack recap every week.
+  </Card>
+  <Card title="One marketing dashboard" icon="chart-line" href="/how-to/one-marketing-dashboard">
+    A live dashboard for all channels inside Ryze.
+  </Card>
+  <Card title="Where website visitors come from" icon="compass" href="/how-to/where-website-visitors-come-from">
+    Channels and sources ranked by visits and sales.
+  </Card>
+  <Card title="Automations" icon="calendar" href="/agent/schedules">
+    Schedules, recipients and runs.
+  </Card>
+</CardGroup>

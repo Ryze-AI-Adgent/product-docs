@@ -397,7 +397,8 @@
               "how-to/where-website-visitors-come-from",
               "how-to/one-marketing-dashboard",
               "how-to/find-junk-traffic-bot-clicks",
-              "how-to/next-month-marketing-plan"
+              "how-to/next-month-marketing-plan",
+              "how-to/marketing-data-to-google-sheets"
             ]
           },
           {
@@ -416,7 +417,9 @@
               "how-to/competitor-keyword-rankings",
               "how-to/collection-pages-that-rank",
               "how-to/blog-on-own-domain",
-              "how-to/seo-product-descriptions"
+              "how-to/seo-product-descriptions",
+              "how-to/fix-keyword-cannibalization",
+              "how-to/x-vs-y-comparison-pages"
             ]
           },
           {
@@ -456,7 +459,9 @@
             "group": "Social",
             "pages": [
               "how-to/plan-month-of-social-posts",
-              "how-to/find-reddit-forum-threads"
+              "how-to/find-reddit-forum-threads",
+              "how-to/month-of-linkedin-posts",
+              "how-to/customer-wins-into-case-studies"
             ]
           }
         ]

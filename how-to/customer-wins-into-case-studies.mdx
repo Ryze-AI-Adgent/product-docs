@@ -1,0 +1,151 @@
+---
+title: "How to turn customer wins into case studies with Ryze"
+sidebarTitle: "Customer wins into case studies"
+description: "Run one template and Ryze picks your strongest customer result from your connected data or your site, writes the case study page and a LinkedIn post, marks every fact to confirm with the customer, and creates the page as a draft on your site."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan (publishing posts from Ryze needs the Social package) · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+A good marketing case study is one customer, one problem and one number they will confirm. In Ryze, run **Turn customer wins into case studies** from the **SaaS** templates: the agent picks the customer with the strongest result in your connected data or on your site, writes the case study page — the problem, what you did, the result with figures, a quote — and a LinkedIn post built from it. Every fact you need to confirm with the customer is marked, and any number it can't find is left as a placeholder.
+
+<CardGroup cols={3}>
+  <Card title="1. Run" icon="play">
+    One template from the SaaS collection.
+  </Card>
+  <Card title="2. Confirm" icon="circle-check">
+    Check the marked facts with the customer.
+  </Card>
+  <Card title="3. Publish" icon="file-pen">
+    A draft page on your site and a LinkedIn post.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| Your website address in the workspace | Reviews, testimonials and results already on your site | Yes |
+| [HubSpot](/integrations/hubspot), Stripe or [Google Analytics](/integrations/google-analytics) (see [Integrations](/integrations/overview)) | Real numbers: who bought more, stayed longer, grew | Recommended |
+| [WordPress](/integrations/wordpress), [Shopify](/integrations/shopify) or [GitHub](/integrations/github) | Lets the agent create the case study page on your site | Recommended |
+| [LinkedIn](/social/overview#connect-your-social-accounts) with the [Social package](/plans/overview#channel-packages) | Schedule the post from Ryze instead of copying it | Optional |
+
+## Steps
+
+<Steps>
+  <Step title="Open the SaaS collection">
+    Open **Automations** in the sidebar and click **Templates**. In the banner, find **Pipeline that turns into revenue** — use the arrows if another collection shows first; it is first when your workspace's business type is SaaS or Agency. Click **Explore 21 tasks**.
+
+    <Frame caption="Templates: the SaaS collection in the banner">
+      <img src="/images/how-to/casestudy-banner.png" alt="Templates page with the banner Pipeline that turns into revenue and the Explore 21 tasks button" />
+    </Frame>
+  </Step>
+  <Step title="Run Turn customer wins into case studies">
+    Pick the **Social** chip. On **Turn customer wins into case studies**, click the arrow on **Run** and choose **Run once**. A case study is a one-off job, so don't set it to repeat.
+
+    <Frame caption="Templates → SaaS → Social: Run once is in the button's menu">
+      <img src="/images/how-to/casestudy-saas.png" alt="Social shelf of the SaaS collection with the Run menu open on Turn customer wins into case studies" />
+    </Frame>
+  </Step>
+  <Step title="Read the draft and fill the gaps">
+    The agent opens in a side panel. It names the customer it picked and why in one line, then writes:
+
+    - the case study page — the problem, what you did, the result with figures, and a quote;
+    - a LinkedIn post built from the page;
+    - a list of every fact to confirm with the customer before publishing.
+
+    A number it can't find in your data or on your site is left as a marked placeholder rather than made up.
+
+    <Frame caption="Example result: the customer, the page, the post and what to confirm">
+      <img src="/images/how-to/casestudy-panel.png" alt="Agent panel with a case study for Harbor Tea Co., placeholders for ROAS figures, a LinkedIn post and the facts to confirm" />
+    </Frame>
+
+    Want a specific customer instead? Say so in the panel, or start from your own words:
+
+    <RunInRyze label="Or ask in your own words" prompt="Write a case study about our customer Harbor Tea Co. Use their numbers in HubSpot and Stripe and their review on our site. Structure: the problem, what we did, the result with figures, a quote. Add a LinkedIn post built from it, leave a marked placeholder for any number you can't find, and list every fact I need to confirm with the customer." />
+  </Step>
+  <Step title="Confirm the facts with the customer">
+    Send the draft to the customer and check the marked items: the figures, the quote, and whether they are happy to be named. Then tell the agent what they confirmed — "ROAS went from 2.1 to 3.4, the quote is fine with her name" — and it updates the page and the post.
+  </Step>
+  <Step title="Create the page as a draft on your site">
+    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**, so the agent asks before it creates anything. Then ask it to create the case study as a draft.
+
+    <Frame caption="The case study created as a WordPress draft, not published">
+      <img src="/images/how-to/casestudy-draft.png" alt="Agent reply: the case study is a draft page in WordPress with its address and sections, approvals set to Writes" />
+    </Frame>
+
+    - **WordPress** — creates the page as a draft under **Pages**.
+    - **Shopify** — creates the page in your store; ask for it to stay hidden until you've checked it.
+    - **A site built from GitHub** — commits the page or opens a pull request in the connected repository.
+    - **Any other builder** — you get the finished copy to paste into your page editor.
+  </Step>
+  <Step title="Post it and reuse your other results">
+    With the Social package and LinkedIn connected, ask the agent to schedule the post — it lands on **Social → Calendar**, where you can edit it before it goes out. Without the package, copy the post into LinkedIn yourself.
+
+    Already have case studies on your site? In the **Services** collection (**A full calendar of booked calls** → **Explore 18 tasks**), the **Social** chip has **Turn case studies into posts**: one LinkedIn post per result from your site and case studies, clients kept unnamed unless the site names them, scheduled only when you approve.
+
+    <Frame caption="Templates → Services → Social">
+      <img src="/images/how-to/casestudy-services.png" alt="Social shelf of the Services collection with Turn case studies into posts, Answer questions where my buyers ask and A month of LinkedIn posts" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+With the approvals button on **Writes**, nothing on your site or your social accounts is created until you click **Approve**; on **Skip**, the agent acts on its own, so switch before you ask for the page. See [Tool approvals](/agent/chat#tool-approvals). Publishing the page is a separate step you control.
+
+The case study itself is a one-off. What is worth repeating is the posting: **Founder posts for LinkedIn** in the same **SaaS → Social** shelf defaults to **Every week** and writes five posts from your product updates and customer stories, scheduled only when you approve. Ryze sets it up as an [automation](/agent/schedules); its proposals wait in your [Inbox](/agent/approvals#proposals-from-automations).
+
+## What you get
+
+- The customer with the strongest result, picked from your data and named in one line
+- A case study page — problem, what you did, result with figures, quote
+- A LinkedIn post built from the page
+- A checklist of facts to confirm, with placeholders instead of invented numbers
+- On WordPress, Shopify or GitHub — the page created as a draft, ready for you to publish
+
+## If it didn't work
+
+- **The agent picked the wrong customer.** It goes by what's in your connected data and on your site. Name the customer in the panel and ask it to rewrite.
+- **Most of the numbers are placeholders.** The result isn't in your connected data. Connect the source that holds it, or give the agent the figures the customer confirmed.
+- **The agent pasted copy instead of creating the page.** Your site isn't connected through WordPress, Shopify or GitHub, or the connection can't write. Connect one, or paste the copy into your builder.
+- **The post can't be scheduled.** Scheduling from Ryze needs the Social package and a connected LinkedIn account — see [Social](/social/overview).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I write a marketing case study?">
+    Keep it to one customer: the problem they had, what you did, the result with numbers and a quote in their words. **Turn customer wins into case studies** writes it in that order from your own data and marks what the customer still has to confirm.
+  </Accordion>
+  <Accordion title="Do I need the customer's permission?">
+    Yes, before you publish. That's why every figure, the quote and the customer's name are marked to confirm. For posts without permission to name anyone, **Turn case studies into posts** keeps clients unnamed unless your site already names them.
+  </Accordion>
+  <Accordion title="Can I use the case study in ads?">
+    Yes. In the **Services** collection, **Ads** chip, **Retarget people who visited and left** writes three retargeting ads built on a case study — the client's problem, the result and an invitation to book — as a draft. See [How to set up retargeting campaigns](/how-to/set-up-retargeting-campaigns).
+  </Accordion>
+  <Accordion title="Does this use my credits?">
+    Yes, templates are billed like any agent work — see [Credits](/agent/credits). The Social package doesn't add credits.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Plan a month of social posts" icon="calendar" href="/how-to/plan-month-of-social-posts">
+    Plan, edit and schedule posts on one calendar.
+  </Card>
+  <Card title="Landing page for your main offer" icon="file-lines" href="/how-to/landing-page-for-main-offer">
+    Put your new proof on the page you send traffic to.
+  </Card>
+  <Card title="Define your ideal customer" icon="user-check" href="/how-to/define-ideal-customer">
+    Find more customers like the one in your case study.
+  </Card>
+  <Card title="Ad angles from customer reviews" icon="star" href="/how-to/ad-angles-from-customer-reviews">
+    Turn what customers say into ads.
+  </Card>
+</CardGroup>
