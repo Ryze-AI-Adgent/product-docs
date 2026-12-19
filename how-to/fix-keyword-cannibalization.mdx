@@ -1,0 +1,142 @@
+---
+title: "How to fix keyword cannibalization with Ryze"
+sidebarTitle: "Fix keyword cannibalization"
+description: "Connect Search Console and Ryze finds the searches where two of your pages compete, says which page to keep and merges, retitles or links the rest after you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan with Search Console connected · about 5 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Search Console and run the **Keyword cannibalization** template once. Ryze reads the last 90 days by query and page, finds the searches where two or more of your URLs get impressions, and for each one names the page to keep and the fix: keep, redirect or link internally. Approve the edits you agree with, then set the template to **Every month**.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Search Console, plus your site.
+  </Card>
+  <Card title="2. Find" icon="magnifying-glass">
+    Searches where your pages compete.
+  </Card>
+  <Card title="3. Consolidate" icon="code-merge">
+    One page per search, checked monthly.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Search Console](/integrations/google-search-console) | Which of your pages show for each search, with clicks, impressions and position | Yes |
+| [Shopify](/integrations/shopify), [WordPress](/integrations/wordpress), [Webflow](/integrations/webflow) or [Wix](/integrations/wix) | Lets the agent change titles, text and internal links for you | To apply changes from Ryze |
+| [Shopify custom app](/integrations/shopify-custom-app) | Lets the agent create 301 redirects in your store | Only for redirects on Shopify |
+
+## What cannibalization looks like in the data
+
+Two of your pages show for the same search, both get impressions, and both sit lower than one strong page would. Google splits clicks and links between them and often picks the weaker one. The fix is almost never "delete a page": it's deciding which page owns the search and pointing everything else at it.
+
+## Steps
+
+<Steps>
+  <Step title="Connect Search Console">
+    Open **Integrations** in the sidebar and connect **Google Search Console**. To let the agent make the changes too, connect your website platform as well. With several Search Console properties, the agent uses the one with the most activity, names it, and asks before it changes anything.
+  </Step>
+  <Step title="Run Keyword cannibalization once">
+    Open **Automations** in the sidebar, click **Templates**, pick the **SEO** chip and type `cannibal` in the search. On **Keyword cannibalization**, click the arrow on the main button and choose **Run once**.
+
+    <Frame caption="Templates → SEO: the main button repeats the task, Run once is in its menu">
+      <img src="/images/how-to/cannibal-tpl.png" alt="Templates page, SEO chip, Keyword cannibalization card with the Run once menu open" />
+    </Frame>
+
+    The agent opens in a side panel and reads Search Console for the last 90 days, grouped by search and by page.
+  </Step>
+  <Step title="Read the consolidation map">
+    For each search where two or more of your URLs rank, you get the competing pages with their clicks, impressions and position, the page that should own the search, and what to do with the others. The list is sorted by total impressions, so the biggest splits come first.
+
+    <Frame caption="Keyword cannibalization: competing pages and the page to keep for each search">
+      <img src="/images/how-to/cannibal-panel.png" alt="Agent panel with a table of three searches, two competing pages for each, and what to keep, merge or link" />
+    </Frame>
+
+    The three usual fixes:
+
+    - **Retitle and link** when both pages are useful but aim at different intents — for example a guide and a collection. The guide gets its own angle and links to the page that should rank.
+    - **Merge and redirect** when two posts cover the same thing. Unique sections move into the page you keep; the other URL redirects there.
+    - **Internal links** from the weaker page to the stronger one, with the search as anchor text, when you want to keep both.
+
+    Ask follow-ups in the same panel, for example "check whether these searches are worth fighting for" or "show the overlap for blog posts only".
+
+    <RunInRyze label="Or ask in your own words" prompt="Find searches in my Search Console where two or more of my pages got impressions in the last 3 months. For the top 10 by impressions, tell me which page should own the search and whether to merge, redirect or link the others. Change nothing yet." />
+  </Step>
+  <Step title="Approve the changes">
+    Tell the agent which fixes to make. With your site connected, it lists the exact before and after for each page and waits for approval before it touches anything.
+
+    <Frame caption="The agent lists the edits, gives the redirect pair, and waits for Approve all">
+      <img src="/images/how-to/cannibal-approve.png" alt="Agent panel with two title changes and two internal links, a redirect to add by hand, and Review, Deny all and Approve all" />
+    </Frame>
+
+    Click **Review** to check each action, then **Approve all** or **Deny all**. Redirects depend on the platform: on Shopify the agent creates them only through a [Shopify custom app](/integrations/shopify-custom-app); on the standard connection and on most other platforms it gives you the old and new URL to add in your site's redirect settings.
+  </Step>
+  <Step title="Check it every month">
+    Back in **Templates → SEO**, click **Every month** on **Keyword cannibalization**. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack. The card then shows **Active** and a **Manage** button.
+
+    <Frame caption="Keyword cannibalization running every month">
+      <img src="/images/how-to/cannibal-manage.png" alt="Keyword cannibalization card marked Active with a Manage button" />
+    </Frame>
+
+    New articles are the most common source of fresh overlap, so the monthly run catches pages that start competing after you publish.
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+- **Reading Search Console** never changes anything, so the analysis runs without asking.
+- **Changes to your site** depend on the approvals button in the message box. **Writes** (**Approve write & delete**) asks before every change; **Skip** (**Skip all approvals**, the default) lets the agent act on its own. For page edits and redirects, switch to **Writes**. See [Tool approvals](/agent/chat#tool-approvals).
+- **Autopilot:** the monthly automation sends you the new map. It doesn't merge or redirect pages on its own schedule — you pick the fixes.
+- **Background checks:** on the SEO plans, with Search Console connected, Ryze also looks for pages splitting the same searches on its own. Proposed fixes land on **Home → Needs you** for your approval. See [Inbox and approvals](/agent/approvals).
+
+## What you get
+
+- A list of searches where your own pages compete, biggest first, with the numbers for each page
+- A clear owner page per search and one fix for the rest, instead of a generic "too many similar pages"
+- Edits made in your store or CMS after you approve, and a monthly check for new overlap
+
+## If it didn't work
+
+- **The list is empty.** Either nothing overlaps, or the site is small. Ask the agent to include searches with fewer impressions or to look at a longer period.
+- **Pairs that aren't really competing.** A product and its collection often both show for a product name, and that's fine when they serve different intent. Tell the agent which pairs to ignore and ask it to run again.
+- **The agent can't create a redirect.** Your connection has no redirect access. Add the redirect yourself, or on Shopify set up a [custom app](/integrations/shopify-custom-app).
+- **Positions haven't moved.** Google needs a few weeks to re-crawl merged and redirected pages. Compare in next month's run.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I know if two pages are cannibalizing each other?">
+    Both URLs show for the same search in Search Console, both get impressions, and neither holds a stable top position. **Keyword cannibalization** finds exactly these pairs across your whole site, so you don't need to filter the report by hand.
+  </Accordion>
+  <Accordion title="Should I delete one of the pages?">
+    Rarely. If the weaker page has unique content, merge that into the page you keep and redirect the old URL, so links and visitors aren't lost. If both pages serve different intent, retitle one and link it to the other.
+  </Accordion>
+  <Accordion title="Can writing new articles cause cannibalization?">
+    Yes — it's the most common cause. Keep your [Keywords](/seo/keywords) focused so new articles target different searches, and run the template monthly. If organic traffic already dropped after a batch of new posts, see [How to find why organic traffic dropped with Ryze](/how-to/why-organic-traffic-dropped).
+  </Accordion>
+  <Accordion title="Is Performance Max cannibalizing my branded search?">
+    Run **See where Performance Max spends** from **Templates → Ads** to see how much of your Performance Max budget goes to Search, Shopping, YouTube and Display and what each brings back. Then ask the agent whether those Search clicks are on your own brand name and what to change. Any change to Google Ads waits for your approval when the approvals button is on **Writes**.
+  </Accordion>
+  <Accordion title="Will consolidating pages lose me traffic?">
+    Short term, rankings can move while Google re-crawls. Merging into one page with a redirect keeps the old URL's visitors and links. The monthly run shows whether the page you kept moved up.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Find easy-win keywords on page two" icon="arrow-trend-up" href="/how-to/page-two-easy-win-keywords">
+    Push the page you kept into the top 3.
+  </Card>
+  <Card title="Fix technical SEO errors" icon="wrench" href="/how-to/fix-technical-seo-errors">
+    Broken pages, redirects and canonicals in one pass.
+  </Card>
+</CardGroup>
