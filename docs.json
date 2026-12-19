@@ -43,6 +43,8 @@
             "group": "Getting Started",
             "pages": [
               "introduction",
+              "quick-start/seo",
+              "quick-start/paid-ads",
               "home",
               "agent/approvals"
             ]
