@@ -56,12 +56,15 @@ While it works, the card shows **Reverting**; when it's done, the status turns t
 
 You can also approve, reject or revert a proposal by telling the [AI Marketer](/agent/chat) in chat — or Ryze in [Claude](/claude/connect), [ChatGPT](/chatgpt/connect) or [Grok](/grok/connect). Name the proposal and say what to do with it. The agent acts only on your own words about that specific proposal, never on its own judgement, and it works the same as clicking the button. The same goes for answering a question from a [managed campaign](/paid-ads/managed-campaigns).
 
-## Blocked proposals
+## Proposals that need you
 
-Sometimes the agent finds a real problem but can't fix it from its side — a tag that must be installed on your website, a pixel that needs verifying, a platform it has no access to. Those proposals arrive as **Blocked**: the same evidence and proposed changes, plus a blocker note that tells you exactly what to do and where.
+Sometimes the agent finds a real problem but can't fix it from its side — a tag that must be installed on your website, a pixel that needs verifying, a platform it has no access to. Those proposals are marked **Needs you**: the same evidence and proposed changes, plus a note that tells you exactly what's missing. What you do depends on the card:
 
-- **I fixed it** — tell the agent you've resolved the blocker. It re-checks before proceeding — if the fix is actually live, the proposal moves forward; if not, it stays blocked and tells you what's still missing.
-- **Acknowledge** — you've seen it and will handle it yourself.
+- **Connect** or **Reconnect** (for example **Connect Shopify**) — Ryze needs an integration connected, or reconnected with the right access. Once it's connected, Ryze makes the change itself.
+- **Thanks, done!** — the card lists the steps to take outside Ryze, one per line, and where to click. Do them, then click the button; Ryze makes the change, unless your step already was the change.
+- **Answer** — the agent has a question. Pick a choice or type your own, then click **Send answer**.
+
+Click **Won't do** if you don't want to do it.
 
 ## Opportunities
 
@@ -84,7 +87,11 @@ The Inbox isn't only proposals. It also collects anything else that's waiting on
 
 ## Get notified
 
-Click **Notifications** at the top of the Inbox to choose who hears about new approvals — pick Slack channels, email recipients and, once a teammate has linked one, [iMessage numbers](/integrations/whatsapp-imessage), then **Save**. **Also invite recipients to this workspace** sends each email address you add an invite to the workspace; they join once they accept it.
+On **Home**, click **Edit** next to **Needs you** (or next to **Back to chat** in the full list) to choose who hears about new approvals — pick Slack channels, email recipients and, once a teammate has linked one, [iMessage numbers](/integrations/whatsapp-imessage), then **Save**. **Also invite recipients to this workspace** sends each email address you add an invite to the workspace; they join once they accept it.
+
+## Auto-apply
+
+In the same **Edit** drawer, **Auto-apply** lists the kinds of fixes, grouped by product — for example **Titles and descriptions**, **Internal links**, **Blocked searches** or **Review replies**. Turn a group on and Ryze applies new fixes of that kind without asking, up to 20 a day for the workspace. Use **What should Ryze skip?** to rule things out, for example "Never touch the homepage." A card applied this way shows **Approved automatically**.
 
 ## Proposals from automations
 

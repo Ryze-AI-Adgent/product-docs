@@ -14,7 +14,7 @@ description: "Set a daily budget and a goal — the agent builds, launches and k
 
 Managed Campaigns are autonomous. You set the mandate — budget, platforms, conversion goal, location, landing page — and the agent does the rest: creates the ads, launches them on your connected ad accounts, and keeps reviewing performance.
 
-Find them under **Ads → Managed Campaigns** in the sidebar. In a workspace with Paid Ads and no campaign yet, the chat also shows a **Your agent runs your ads from one daily budget** banner — click **Create campaign** to start from there.
+Find them under **Ads → Managed Campaigns** in the sidebar. You can also ask AI Marketer in chat to set up a campaign: it proposes the budget, platforms, goal and landing page, and once you agree, it builds and launches the campaign right in the chat.
 
 <video
   className="w-full aspect-video rounded-xl"
@@ -27,39 +27,41 @@ Find them under **Ads → Managed Campaigns** in the sidebar. In a workspace wit
 
 ## How it works
 
-1. **Create a campaign** — click **New Managed Campaign** and go through the three steps described below. Anything the agent should know — offers to push, claims to avoid — goes in **Anything the agent should know?**
-2. **The agent sets it up** — it checks your budget, landing page and conversion tracking, generates on-brand creatives, builds the campaign structure, and launches it. It stops and asks you on the campaign page only when it can't launch without you — at most two questions.
+1. **Create a campaign** — click **New Managed Campaign** and go through the two steps described below. Anything the agent should know — offers to push, claims to avoid — goes in **Anything Ryze should know?**
+2. **The agent sets it up** — it checks your budget, landing page and conversion tracking, generates on-brand creatives, builds the campaign structure, and launches it. It stops and asks you on the campaign page only when it can't launch without you — at most two questions. Missing conversion tracking never holds the launch (see [No conversion tracking](#no-conversion-tracking)).
 3. **The agent keeps reviewing it** — it reads performance, pauses losers, shifts budget to winners inside your total, and rotates fresh creatives when the current ones fatigue. It sets the date of its next review itself — you see it in **Next check** on the campaign page.
 4. **You watch Progress** — every run ends with a short note in **Progress** on the campaign page, and each entry links to the full agent chat.
 
-Inside the mandate the agent acts on its own. Changes it wants to make beyond the mandate — a higher budget, a new platform, a different goal — come to your [Inbox](/agent/approvals) as approvals you decide on. You can also approve or reject them by telling your agent in chat. If you ask for such a change yourself in **Tell agent**, the agent applies it (see [Steer the campaign](#steer-the-campaign)).
+Inside the mandate the agent acts on its own. Changes it wants to make beyond the mandate — a higher budget, a new platform, a different goal — come to your [Inbox](/agent/approvals) as approvals you decide on, and each one is also sent to you by email (and Slack, if connected) right away. You can also approve or reject them by telling your agent in chat. If you ask for such a change yourself in chat, the agent applies it (see [Steer the campaign](#steer-the-campaign)).
 
 ## Create a campaign
 
-Click **New Managed Campaign**. The dialog has three steps.
+Click **New Managed Campaign**. The dialog has two steps.
 
 <Steps>
-  <Step title="Where should it run?">
-    Enter the daily budget in US dollars under **How much per day?**. The estimated monthly ad spend for that budget shows right under the field. For budgets of $250/day and more, the dialog reminds you that the budget is in USD, not in your local currency.
+  <Step title="Where should your ads run?">
+    Enter the daily budget in US dollars under **How much per day?** — whole dollars, at least $5 a day for each platform. If your ad accounts have spent recently, the field is pre-filled with a suggested start based on that spend; change it anytime. The estimated monthly ad spend for that budget shows right under the field. For budgets of $250/day and more, the dialog reminds you that the budget is in USD, not in your local currency.
 
-    Under **Where should your ads run?**, tick the platforms and pick the ad account for each. Only platforms with a connected ad account are shown — connect them under [Integrations](/integrations/overview) first. With no ad account connected, the dialog says "Connect an ad account first — campaigns run on your connected accounts." and shows a **Connect an ad account** button. With two or more platforms, set each platform's share of the budget; the shares must add up to 100%.
+    Under **Where should your ads run?**, tick the platforms and pick the ad account for each. Only platforms with a connected ad account are shown — connect them under [Integrations](/integrations/overview) first, or pick **Connect your own *platform* account** in the account list. One platform is pre-selected as a starting point. With two or more platforms, set each platform's share of the budget; the shares must add up to 100%.
+
+    If Ryze has no access to run ads in a selected account, the dialog says the account isn't ready to run ads — fix it in the ad platform and click **Re-check**.
   </Step>
-  <Step title="What should it drive?">
-    Under **What do you want more of?**, pick the goal: **More sales**, **More leads**, **More sign-ups**, **More trials**, **More subscribers**, **More add-to-carts**, **More checkouts**, **More bookings**, **More inquiries** or **More traffic**.
+  <Step title="What do you want more of?">
+    Pick the goal: **More sales**, **More leads**, **More sign-ups**, **More trials**, **More subscribers**, **More add-to-carts**, **More checkouts**, **More bookings**, **More inquiries** or **More traffic**. The goal your accounts tracked most in the last 30 days is pre-selected.
 
-    Next to each option you see how many of those events your Meta and Google Ads accounts recorded in the last 30 days (**N events / 30d**, in amber when it's zero). **—** means Ryze can't count that event for the selected platforms. If you pick a goal with no tracked events, the dialog warns that the agent can't optimize for it — fix tracking or pick another goal.
+    Next to each option you see how many of those results your Meta and Google Ads accounts recorded in the last 30 days (**N in 30d**, in amber when it's zero). **—** means Ryze can't count that result for the selected platforms. If you pick a goal with no tracked results, the dialog warns that Ryze can't measure it — fix tracking or pick another goal.
 
     Then enter your landing page URL under **Where should ads send people?**.
-  </Step>
-  <Step title="Campaign details">
-    Everything is pre-filled — adjust if you want:
+
+    **More options** — everything here is pre-filled, adjust if you want:
 
     - **Campaign name**.
-    - **Where are your customers?** — the country to target.
+    - **Where are your customers?** — the country to target. For a local business that serves customers in one place, the agent narrows the country to your area (from your site or Google Business Profile) and names the area it picked.
     - **Special ad category** — **None**, **Financial products**, **Employment**, **Housing** or **Social or political**. Pick one if it applies to your ads: the ad platforms require it.
-    - **Anything the agent should know?** — optional: offers to push, audiences or claims to avoid, tone of voice, seasonal angles.
+    - **Auto-scale winners** — off by default. Turn it on and set **Max daily budget ($)** to let the agent raise the daily budget on its own while results beat target (see [Winners get more](#if-there-are-no-results-yet)). USD ad accounts only.
+    - **Anything Ryze should know?** — optional: offers to push, audiences or claims to avoid, tone of voice, discounts, seasonal angles.
 
-    Click **Create campaign**.
+    Click **Create campaign** — the campaign page opens right away.
   </Step>
 </Steps>
 
@@ -70,27 +72,29 @@ Creating the campaign authorizes the agent to build and launch it — setup star
 - The agent creates its own campaign on each platform, named "*your campaign name* [Managed by Ryze]" (plus a short id if that name is already taken), in the exact ad account you picked. Ad sets and ads inside it get plain descriptive names.
 - Your existing campaigns are never paused, edited or reused. Before building, the agent reads the last 90 days of the account — what spent, what converted, top ads, converting search terms — to learn from it.
 - If one of your own campaigns already sends traffic to the same landing page or bids on the same keywords or audience, the agent leaves it alone and names the overlap in **Progress** so you can decide.
+- On Meta, moving a campaign between your goal and website traffic means a new campaign (named "… | Website visits" for traffic) with the old one paused — Meta doesn't allow that change inside a running campaign.
 - Everything it builds is visible in each platform's own ads manager. On the campaign page, every ad has an **Open on *platform*** link.
 
 ## Campaign statuses
 
-- **Not launched** — just created. Setup starts on its own ("Launch queued — the agent picks this campaign up in a moment"). If it doesn't start, a **Launch** button appears.
+- **Not launched** — just created. Setup starts on its own ("Launch queued — Ryze picks this campaign up in a moment."). If it doesn't start, a **Launch** button appears.
 - **Setting up** — the agent is checking your account, tracking and landing page, and building the campaign.
+- **In review** — the campaign is built and waits on the ad platform's review. Ryze checks back on its own and turns it on once it clears — nothing is needed from you.
 - **Needs your input** — the agent stopped with questions. Answer them in the reply box on the campaign page, or tell your agent in chat — it passes your answer on to the campaign.
-- **Live** — running. The agent reviews it on its own schedule — see **Next check**.
-- **Paused** — delivery is stopped on the platforms. **Resume** turns it back on — the agent first checks that the landing page is up and conversion tracking still works.
+- **Live** — running. The agent reviews it on its own schedule — see **Next check**. In the first 72 hours, before the platforms start spending, the page notes that 24–72 hours is normal for delivery to start.
+- **Paused** — delivery is stopped on the platforms. **Resume** turns it back on — the agent first checks that the landing page is up.
 - **Failed** — setup couldn't finish. **Retry setup** starts it again.
-- **Archived** — ended by the agent at your request.
+- **Archived** — ended. Choose **Archive** from the campaign's menu: Ryze stops delivery on the ad platforms, and an archived campaign can't be resumed.
 
 You may also see **Blocked** with an **I fixed it** button when something outside Ryze stops delivery. It's rare — normally the agent asks you through **Needs your input** instead.
 
 ## The campaign page
 
-- **Top row** — **Budget**, **Goal**, **Location**, **Age**, **Managed for** and **Next check**.
-- **Results** — **Spend**, **Results**, **CPA** and **ROAS**.
-- **Ads** — every ad the agent built, with **Spend**, **Impressions**, **Clicks**, **CPA** and **ROAS**. Sort by any of them and filter by **Active**, **Inactive** or **All statuses**. Click an ad for its preview and the **Open on *platform*** link.
+- **Top row** — **Budget**, **Goal** and **Next check**. With Auto-scale on, the budget shows your max next to it (for example **$50 / day ↗ $100**).
+- **Results** — **Spend**, **Results** (named after your goal), **Cost per result** and **Return**.
+- **Ads** — every ad the agent built, with **Spend**, **Impressions**, **Clicks**, **Cost per result** and **Return**. Sort by any of them and filter by **Active**, **Inactive** or **All statuses**. Click an ad for its preview and the **Open on *platform*** link.
 - **Refresh from the ad platforms** pulls fresh numbers on demand.
-- **Progress** — the agent's notes from every run. **View all** shows the full history. Right after launch it reads "The agent just started — its updates appear here as it works."
+- **Progress** — the agent's notes from every run. **View all** shows the full history. Right after launch it reads "Ryze just started — updates appear here as it works."
 - The page counts only the platforms in the campaign's mandate.
 
 ## Platforms
@@ -99,7 +103,7 @@ Managed Campaigns run on Meta, Google Ads, LinkedIn, Microsoft Ads, TikTok, Snap
 
 ## What the agent will never do
 
-- Set budgets above your mandate.
+- Set budgets above your mandate — unless you turned on **Auto-scale winners**, and then never above your max daily budget.
 - Add platforms, widen targeting, or change your landing page on its own.
 - Touch anything in your ad account outside the campaign it manages.
 
@@ -112,18 +116,22 @@ Two things to know about the budget:
 
 The agent never stops a campaign just because the budget is small or results are slow. What it does instead:
 
-- **Before the verdict date** (when the budget has had time to collect about 40 conversions) — it keeps working on delivery, keywords, search terms, bids and creatives every review, but doesn't call the CPA or ROAS good or bad yet.
+- **Before the verdict date** (when the budget has had time to collect about 40 conversions) — it keeps working on delivery, keywords, search terms, bids and creatives every review, but doesn't call the campaign a loser yet. If the verdict would take more than about 30 days, it tells you once in **Progress**, with the arithmetic.
 - **Day 14 with nothing to show** — 14 days of delivery without a single result (for a sales goal: ROAS below 1) — the agent makes one change it names, such as a fresh batch of creatives on new angles, new negative keywords, or moving money to the part that converts. It tells you in **Progress** what it changed and why. The campaign keeps running.
-- **Pause for no results** — only after 30+ days of delivery with zero results, spend above 3× the expected cost per result, and conversion tracking re-checked and working. Then the agent pauses the campaign, marks it **Needs your input** and names what it tried and the ways out: a goal that happens more often, another connected platform, or another landing page or offer.
-- **Winners get more** — after the verdict date, if the campaign beats its target and spends its whole daily budget, the agent sends a "Raise daily budget from X to Y" approval for +20% to your [Inbox](/agent/approvals).
+- **Pause for no results** — only after 30+ days of delivery with zero results, spend above 3× the expected cost per result, and conversion tracking re-checked and working. Then the agent sends one approval to your [Inbox](/agent/approvals) asking whether to pause the campaign, with what it tried and the ways out: a goal that happens more often, another connected platform, or another landing page or offer. It never pauses on its own — until you approve, the campaign keeps running.
+- **Winners get more** — this doesn't wait for the verdict date. When over the last 7 days the campaign beats its target, records at least 3 results and spends nearly its whole daily budget, the agent sends a "Can we raise the daily budget from X to Y?" approval for +20% to your [Inbox](/agent/approvals). With **Auto-scale winners** on, it raises the daily budget itself instead — by up to 20% at most once every 7 days, never above your max daily budget.
 
 A ROAS that looks too good (above about 20) is checked for double-counted conversions before the agent scales anything.
 
+### No conversion tracking
+
+If nothing on your site reports results to the ad platform, the agent launches (or keeps running) the campaign on website traffic instead of your goal and says so in one line in **Progress**. Once your goal's results start being recorded, it moves the campaign back to your goal. If the platform records other events but not your goal, the agent keeps your goal only when you clearly asked for that result, and connects the tracking itself where it can.
+
 ## Steer the campaign
 
-- **Tell agent** — send instructions in your own words ("stop pushing the bundle offer, lead with free shipping"). The agent acts on them and reports back in **Progress**. Available while the campaign is Live or Paused. You can also ask here for changes the **Edit mandate** dialog doesn't cover — "add Google Ads", "optimize for leads instead": your instruction becomes part of the mandate and the agent applies it on the platforms.
-- **Edit mandate** — from the campaign's menu, change the daily budget, location, landing page, the split between platforms and **Anything the agent should know?**. Available while the campaign is Live or Paused. Click **Send to the manager** and the agent applies the difference on the ad platforms. A budget change of more than about 20% or a targeting change resets the platforms' learning phase — expect 3–7 days of noisier delivery.
-- **Pause** and **Resume** — stop and restart delivery on the platforms.
+- **Ask AI Marketer** — opens the chat with a quick overview of the campaign. Ask in your own words ("stop pushing the bundle offer, lead with free shipping", "add Google Ads", "optimize for leads instead") — the agent applies what you agree on right there and writes it into the campaign. Available while the campaign is Live or Paused.
+- **Edit campaign settings** — from the campaign's menu, change the daily budget, location, landing page, the split between platforms, **Auto-scale winners** and **Anything Ryze should know?**. Available while the campaign is Live or Paused. Click **Apply changes** and the agent applies the difference on the ad platforms. A budget change of more than 20% or a targeting change resets the platforms' learning phase — expect 3–7 days of uneven results.
+- **Pause** and **Resume** — stop and restart delivery on the platforms. When you pause, you can tell Ryze why (optional).
 
 ## Pricing
 
@@ -135,24 +143,24 @@ Managed Campaigns are part of your Paid Ads plan. The agents that set up and run
 Yes — **Pause** on the campaign page stops all delivery on the platforms. **Resume** turns it back on. To remove a campaign from Ryze, pause it first, then choose **Delete** from the menu; ads already created on the ad platforms stay in your ad account.
 
 **Can I review the campaign before it goes live?**
-By default, creating the campaign authorizes the agent to launch it. If you want to approve first, write "Don't launch without my approval" in **Anything the agent should know?**. The agent builds everything paused, marks the campaign **Needs your input** and waits. Review the ads in your ad account (or on the campaign page), then give your go in the reply box on the campaign page — the agent launches.
+By default, creating the campaign authorizes the agent to launch it. If you want to approve first, write "Don't launch without my approval" in **Anything Ryze should know?**. The agent builds everything paused, marks the campaign **Needs your input** and waits. Review the ads in your ad account (or on the campaign page), then give your go in the reply box on the campaign page — the agent launches.
 
 **Will the agent launch on a small budget?**
-Yes. The budget is your choice — the agent launches with any daily budget at or above each platform's minimum. Before building, it works out how long the budget needs to collect roughly 40 conversions at your expected cost per result, and tells you that date honestly. A small budget gets a smaller structure: one ad set, the tightest keyword group, the strongest ads. If the daily budget (or a platform's share of it) is below that platform's minimum, the agent asks you on the campaign page whether to raise it to the minimum or run on the other platforms only.
+Yes. The budget is your choice — the dialog asks for at least $5 a day per platform, and the agent launches with any budget at or above each platform's own minimum. Before building, it works out how long the budget needs to collect roughly 40 conversions at your expected cost per result, and tells you that date honestly. A small budget gets a smaller structure: one ad set, the tightest keyword group, the strongest ads. If a platform's share of the budget is below that platform's minimum, the agent launches the other platforms and sends you an approval to raise the budget to the minimum or drop that platform; if no platform can launch, it asks you on the campaign page.
 
-On a small budget with a sales goal, the agent may suggest optimizing for add-to-carts so the platform learns faster — it never switches the goal on its own. If the conversion event hasn't recorded anything recently, the agent still launches and checks the event on its first reviews.
+On a small budget with a sales goal, the agent may suggest optimizing for add-to-carts so the platform learns faster — it never switches the goal on its own. Without conversion tracking it launches on website traffic (see [No conversion tracking](#no-conversion-tracking)).
 
 **Why did the agent ask me to raise the budget?**
-When the budget would take more than about 30 days to reach a verdict, the agent sends a "Raise daily budget from X to Y" approval to your [Inbox](/agent/approvals) — once. Approve it, reject it, or ignore it: the campaign keeps running either way, and the agent doesn't bring the budget up again. Separately, a campaign that beats its target after the verdict date gets a +20% budget approval (see [If there are no results yet](#if-there-are-no-results-yet)).
+A budget-raise approval comes in two cases: the campaign is winning — it beats its target with at least 3 results in the last 7 days and spends nearly its whole budget — and gets a +20% approval (see [If there are no results yet](#if-there-are-no-results-yet)); or the budget is too small to run at all (below the price of one click, or below a platform's minimum). Approve it, reject it, or ignore it — the campaign keeps running either way. After you reject a +20% approval, the agent doesn't propose it again for 30 days. A slow verdict is never an approval: the agent just mentions it once in **Progress**.
 
 **What if the agent has a question?**
-The campaign shows "The agent needs your input" with its questions. Answer in the reply box — or tell your agent in chat, and it passes your answer on to the campaign — and the agent picks up exactly where it stopped. The organization owner also gets an email with the agent’s questions and a link to the campaign — and a message in your default Slack channel if Slack is connected. Campaigns waiting for you also show up in the **Needs you** list on Home.
+The campaign shows "Ryze needs your input" with its questions. Answer in the reply box — or tell your agent in chat, and it passes your answer on to the campaign — and the agent picks up exactly where it stopped. The organization owner also gets an email with the agent’s questions and a link to the campaign — and a message in your default Slack channel if Slack is connected. Campaigns waiting for you also show up in the **Needs you** list on Home.
 
 **Whose ad accounts does it use?**
 Yours. The agent works inside the ad accounts you connected — spend goes to the ad platforms as usual, and everything it builds is visible in each platform's own ads manager. See [What happens in your ad account](#what-happens-in-your-ad-account).
 
 **What happens to my campaigns if I cancel Paid Ads?**
-When the Paid Ads subscription for the workspace ends, each live Managed Campaign is paused on the ad platforms at its next scheduled check (the **Next check** date on the campaign page). Until then it keeps running and spending as set up — so if you want ads to stop right away, press **Pause** on the campaign before you cancel. Nothing is deleted. While the plan is inactive the **Ads** section is locked; once you resubscribe, **Progress** shows "Paused: paid-ads subscription ended" and **Resume** turns the campaign back on.
+When the Paid Ads subscription for the workspace ends, Ryze pauses each running Managed Campaign on the ad platforms, and the campaign page says why it was paused. Nothing is deleted. While the plan is inactive the **Ads** section is locked; once an admin of the organization makes the plan active again in the billing settings, the campaigns Ryze paused come back on by themselves.
 
 **I got "You already have … active campaigns" when creating a campaign. What now?**
-A workspace can have up to 5 Managed Campaigns at once — paused campaigns and ones waiting for your input count too; archived and failed ones don't. A paused campaign keeps its slot until you delete it. To free a slot, ask the agent to end a campaign (it's archived), or pause a campaign and choose **Delete** from its menu (ads already created stay in your ad account), then create the new one.
+A workspace can have up to 5 Managed Campaigns at once — paused campaigns and ones waiting for your input count too; archived and failed ones don't. A paused campaign keeps its slot until you delete it. To free a slot, choose **Archive** from a campaign's menu (or ask AI Marketer to end it), or pause a campaign and choose **Delete** from its menu (ads already created stay in your ad account), then create the new one.

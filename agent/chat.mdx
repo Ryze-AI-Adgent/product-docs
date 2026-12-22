@@ -16,15 +16,21 @@ The chat is where you talk to the **AI Marketer** — ask a question, give it a 
 
 ## Ways to open it
 
-- **The AI Marketer button** in the top bar (or **⌘J** / **Ctrl+J**) opens the agent in a side panel on whatever page you're on. In the panel you'll find **Recent chats (last 20 chats)**, **New chat**, and **Open as full chat** to move the conversation to a full page.
-- **AI Marketer → New chat** in the sidebar opens a full-page chat.
-- **The message box at the bottom of the page** (*Ask Ryze for anything*) sends your message to the side-panel chat and tells the agent which page you're on.
+- **The AI Marketer button** in the top bar (or **⌘J** / **Ctrl+J**) opens the agent in a side panel on whatever page you're on. **Open as full chat** moves the conversation to a full page. When the panel shows a chat other than your main one, it also has **Recent chats (last 20 chats)** and **New chat**.
+- **AI Marketer** in the sidebar opens your chat full-page, in the **Work** view of [Home](/home).
+- **The message box at the bottom of the page** (*Ask AI Marketer for anything*) sends your message to the side-panel chat and tells the agent which page you're on.
 
-Many buttons across the app open the side panel and send their prompt to the agent right away — for example **Create with Agent**, **Generate Report**, **Update Report**, **Improve Brand Profile**, **Fix with agent** and **Run** on a [Templates](/agent/templates) card. That run starts immediately and uses credits like any other message (see [Credits & Usage](/agent/credits)).
+Many buttons across the app open the side panel and send their prompt to the agent right away — for example **Generate Report**, **Update Report**, **Improve Brand Profile**, **Fix with AI Marketer** and **Run** on a [Templates](/agent/templates) card. That run starts immediately and uses credits like any other message (see [Credits & Usage](/agent/credits)).
+
+## One chat or a new chat each time
+
+By default you have one chat per workspace, and every message goes into it — from Home, the side panel or the message box at the bottom of a page. To pick which chat that is, open **Workspace Settings → Agent → Main chat**, or choose **Set as main chat** on a row in **Chats**. Agent tasks and [projects](/agent/projects) keep their own chats.
+
+To start a fresh chat every time instead, turn off **Continue in a single chat** in **Workspace Settings → Agent**. Then **AI Marketer → New chat** appears in the sidebar and **New chat** in the side panel and on the **Chats** page. The setting is yours alone — teammates keep their own.
 
 ## Write a message
 
-- **Attach files.** In a full-page chat, click **+** → **Attach files** → **Upload from computer**, **Choose from Media** or **Upload from Drive**. In the side panel, the paperclip button opens the same three options. You can also drag files onto the chat.
+- **Attach files.** In a full-page chat, click **+** → **Attach files** → **Upload from computer**, **Choose from Media** or **Upload from Drive**. In the side panel, the **+** button opens the same three options. You can also drag files onto the chat.
 - **Reference ads** (in the **+** menu) attaches your own ads or ad templates as references for a new creative. **Image aspect** sets the shape of the creatives the agent makes, or leaves it on **Auto**.
 - **Record voice** — click the microphone, speak, then **Stop & send**. Your recording is transcribed into the message box.
 - **Stop generating** — the square button stops the reply while the agent is still answering.
@@ -33,16 +39,16 @@ Attachments can be images, PDF, DOCX, XLSX or XLS, CSV, Markdown (.md) or plain-
 
 ## Tool approvals
 
-The **Tool approvals** picker in the message box decides how much the agent may do in your connected accounts without asking:
+**Before the agent acts**, in **Workspace Settings → Agent**, decides how much the agent may do in your connected accounts without asking:
 
 | Option | What happens |
 |---|---|
-| **Manual approve** | Every tool that touches your data needs your approval. |
-| **Approve write & delete** | Reads run freely; changes need your approval. |
-| **Skip all approvals** | The agent runs every tool on its own. |
+| **Ask every time** | Every tool that touches your data needs your approval. |
+| **Ask before changes** | Reads run freely; changes need your approval. |
+| **Don't ask** | The agent runs every tool on its own. |
 
 <Warning>
-The default is **Skip all approvals**, so the agent can change things in your connected accounts — budgets, campaigns, content — without asking first. If you want to confirm changes, switch to **Approve write & delete** or **Manual approve**. Your choice is remembered in this browser.
+The default is **Don't ask**, so the agent can change things in your connected accounts — budgets, campaigns, content — without asking first. If you want to confirm changes, switch to **Ask before changes** or **Ask every time**. The setting is yours: it follows you to every browser and doesn't change it for teammates.
 </Warning>
 
 When a tool is waiting for you, the chat shows **Approve** and **Deny** (or **Approve all** and **Deny all** when there are several).
@@ -58,14 +64,14 @@ Stuck connecting something — Search Console, your store, your site's DNS? Ask 
 
 ## Agent tasks
 
-Some actions, such as **Fix with agent** on a Technical Audit item, start an **agent task**: the agent works through the job on its own and reports back when it's done, and you can leave while it runs. **Stop agent** halts it after its current step. Agent tasks are billed like any agent run and are listed under **Chat History → Agent tasks**.
+Some actions, such as **Fix with AI Marketer** on a Technical Audit item, start an **agent task**: the agent works through the job on its own and reports back when it's done, and you can leave while it runs. **Stop agent** halts it after its current step. Agent tasks are billed like any agent run and are listed under **AI Marketer → Chats → Agent tasks**.
 
 ## While you chat
 
-- **Assets** — the panel at the top right of a chat has three sections: **Tasks** (the agent's to-do list for this chat), **Generations** (creatives and reports made in this chat) and **Context** (files you attached).
-- Under each reply: **Copy**, and the coin icon showing **N credits used**. Hover it for the breakdown.
+- A chat opens with its latest 100 messages. Click **Load earlier messages** at the top to see older ones.
+- Hover a message to see its actions beside it: **React** (replies only) and **More**, with **Copy** and, on a reply, **N credits used**. On a phone, press and hold the message.
 - **Chat options** menu at the top: **Rename** or **Delete**. Deleting removes the chat and its messages for good.
-- If you see "Long chats slow the agent down — a fresh one keeps it sharp.", click **New chat** and continue there.
+- With **Continue in a single chat** off, a long chat may show "Long chats slow the agent down — a fresh one keeps it sharp." Click **New chat** and continue there.
 
 The agent can make mistakes. Review what it produces before you rely on it.
 
@@ -90,9 +96,9 @@ Open **AI Marketer → Chats**. The page lists the conversations in this workspa
 - **Chats** — your conversations.
 - **Agent tasks** — jobs the agent ran on its own, with a status: **Queued**, **Running**, **Done** or **Failed**.
 
-Hover a row and open its menu to **Rename** or **Delete** it. **New chat** starts a new conversation.
+Hover a row and open its menu to **Rename** it, **Make this a project**, **Delete** it, or — with a single chat — **Set as main chat**. With **Continue in a single chat** off, **New chat** starts a new conversation.
 
-Chats created by [automations](/agent/schedules), by applying [approvals](/agent/approvals), from Slack and by agent tasks open read-only ("This chat is read-only."). They're a record of what the agent did — to continue, start a new chat.
+Chats created by [automations](/agent/schedules), by applying [approvals](/agent/approvals), from Slack and by agent tasks open read-only ("This chat is read-only."). They're a record of what the agent did — to continue, write in your own chat.
 
 ## Related
 

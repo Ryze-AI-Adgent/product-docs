@@ -10,7 +10,7 @@ Ryze connects to Google Ads, Meta, LinkedIn, Microsoft Ads, TikTok, Snapchat, Re
 </Accordion>
 
 <Accordion title="Is it safe to let Ryze create or change campaigns?">
-Yes — you decide what needs your sign-off. In the Ryze chat, the **Tool approvals** setting in the composer controls it: **Manual approve** (every tool that touches your data needs approval), **Approve write & delete** (reads run freely, changes need approval) or **Skip all approvals** (the agent runs every tool on its own). It's set to **Skip all approvals** by default — switch it if you want to sign off on changes. In Claude, set write and delete tools to **Needs approval** — see [Permissions & Approvals](/claude/permissions).
+Yes — you decide what needs your sign-off. In the Ryze chat, **Before the agent acts** in **Workspace Settings → Agent** controls it: **Ask every time** (every tool that touches your data needs approval), **Ask before changes** (reads run freely, changes need approval) or **Don't ask** (the agent runs every tool on its own). It's set to **Don't ask** by default — switch it if you want to sign off on changes. In Claude, set write and delete tools to **Needs approval** — see [Permissions & Approvals](/claude/permissions).
 </Accordion>
 
 <Accordion title="How do I generate ad creatives?">
@@ -38,7 +38,7 @@ Deck reports download as PDF, can be sent by email, and can be shared by link; D
 </Accordion>
 
 <Accordion title="Can I give Ryze read-only access?">
-Ryze isn't read-only by design, but you control changes: keep **Tool approvals** on **Manual approve** or **Approve write & delete** (or write and delete tools on **Needs approval** in Claude), and reject anything you don't want in your Inbox. If you need a hard guarantee, connect a Google or Meta login that only has read access.
+Ryze isn't read-only by design, but you control changes: keep **Before the agent acts** on **Ask every time** or **Ask before changes** (or write and delete tools on **Needs approval** in Claude), and reject anything you don't want in your Inbox. If you need a hard guarantee, connect a Google or Meta login that only has read access.
 </Accordion>
 
 <Accordion title="Will Ryze change my existing campaigns?">
@@ -47,7 +47,7 @@ Not on its own. In chat, the agent changes only what you ask for, following your
 
 <Accordion title="How do I stop the agent from changing my ads?">
 - **Managed Campaign** — **Pause** on the campaign page stops delivery. Pause first, then choose **Delete** from the menu if you want it gone.
-- **Chat** — **Tool approvals** in the composer is **Skip all approvals** by default, so the agent runs every tool on its own. Switch it to **Manual approve** or **Approve write & delete**, and press **Deny** on anything you don't want.
+- **Chat** — **Before the agent acts** in **Workspace Settings → Agent** is **Don't ask** by default, so the agent runs every tool on its own. Switch it to **Ask every time** or **Ask before changes**, and press **Deny** on anything you don't want.
 - **Inbox proposals** — nothing is applied until you click **Approve**. See [Approvals](/agent/approvals).
 - **To cut access completely** — disconnect the ad account under **Integrations** with the trash icon.
 </Accordion>
