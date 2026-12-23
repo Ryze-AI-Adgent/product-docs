@@ -1,0 +1,66 @@
+---
+title: "Connect IONOS"
+description: "Connect IONOS with an API key so the Ryze agent can read your DNS zones and records and change one record at a time."
+---
+
+IONOS connects with an **API key** from the IONOS developer portal. Once connected, the agent can read your DNS zones and records, and add, change or delete a single record.
+
+<Warning>
+DNS changes can affect your site and your email. A wrong record can take a site offline or stop mail delivery. Ask the agent to show the current records first, and check what it plans to change before you confirm.
+</Warning>
+
+## Before you start
+
+Your IONOS account needs the API feature first. In the IONOS developer portal, the [Getting started](https://developer.hosting.ionos.com/docs/getstarted) page has the link to sign up for API access to hosting services. You only do this once.
+
+<Warning>
+IONOS does not document any way to limit an API key to DNS, to one domain, or to an expiry date. Treat the key as full API access for your IONOS account, including the Domains and SSL APIs. Revoke it when you no longer need the connection.
+</Warning>
+
+## Step 1: Create an API key
+
+<Steps>
+  <Step title="Open the API Keys portal">
+    Go to the [API Keys portal](https://developer.hosting.ionos.com/keys) and click **Create New Key**.
+  </Step>
+  <Step title="Name the key">
+    Enter a label such as `Ryze` and continue.
+  </Step>
+  <Step title="Copy both parts">
+    IONOS shows a **public prefix** and a **secret**. Copy both. The secret is shown only once. Then confirm that you have saved the key.
+  </Step>
+</Steps>
+
+Ryze needs the two parts joined with a dot, in this order:
+
+```text
+publicprefix.secret
+```
+
+## Step 2: Connect in Ryze
+
+On the **Integrations** page, open the **Domains & hosting** category and click **Connect** on the **IONOS** card. Paste the key as `publicprefix.secret` and click **Continue**.
+
+## What the agent can do
+
+- **Read**: your DNS zones and their records
+- **Change**: add DNS records to a zone or change one DNS record
+- **Delete**: one DNS record, when you ask
+
+The agent does not touch NS or SOA records. It changes MX, SPF, DKIM and DMARC records only when you name them in your request.
+
+By default the agent runs its tools on its own: the [**Before the agent acts**](/agent/chat#tool-approvals) setting in **Workspace Settings → Agent** starts on **Don't ask**. For DNS work, switch it to **Ask before changes**. Reads then run freely and every change needs your approval. [Automations](/agent/schedules) run without an approval step.
+
+## What the agent cannot do
+
+The agent cannot delete a domain, transfer a domain, buy or renew a domain, or change nameservers. It cannot replace all the records of a zone in one step. Do these in your IONOS account.
+
+Ryze blocks these actions on its side and only calls the IONOS DNS API. The key itself is not limited, so treat it like your password.
+
+## Troubleshooting
+
+- **Key rejected**: check that you pasted both parts with a dot between them and no spaces. If you lost the secret, revoke the key in the API Keys portal and create a new one.
+- **You cannot create a key**: the API feature is not active on your account yet. Sign up through the link on the IONOS Getting started page.
+- **Requests start failing for a while**: IONOS allows 1200 requests per hour for each API key and resets the count every hour.
+
+Still stuck? Email [support@get-ryze.ai](mailto:support@get-ryze.ai).

@@ -1,0 +1,85 @@
+---
+title: "Connect Cloudflare"
+description: "Connect Cloudflare with an API token so the Ryze agent can read your DNS records, change one record at a time, and add a redirect rule."
+---
+
+Cloudflare connects with an **API token** that you create and limit yourself. Once connected, the agent can read the DNS records of the zones you chose, add, change or delete a single record, and add a redirect rule.
+
+<Warning>
+DNS changes can affect your site and your email. A wrong record can take a site offline or stop mail delivery. Ask the agent to show the current records first, and check what it plans to change before you confirm.
+</Warning>
+
+## Before you start
+
+- A **user API token** can be created by any Cloudflare user. It can only carry permissions that the user already has.
+- An **Account API token** can be created by a Super Administrator or a member with API Token Provisioning capabilities. It is not tied to one person, so it keeps working if that person leaves the account.
+
+Both kinds work with Ryze. User tokens start with `cfut_` and Account API tokens start with `cfat_`.
+
+## Step 1: Create an API token
+
+<Steps>
+  <Step title="Open the token page">
+    In the Cloudflare dashboard, select your profile icon in the top-right corner, then **Settings**.
+
+    - For a user token, go to **User settings** > **API credentials** > **API tokens**.
+    - For an Account API token, go to **Account settings** > **Access management** > **Account API tokens**.
+  </Step>
+  <Step title="Start a zone policy">
+    Select **Create token** and give the token a name such as `Ryze`. Under the policies section, select **Start from scratch**, then **Start with a Zone policy**. For the scope of the policy, choose only the domains Ryze should work with (**Specified Domains** on the Account API token screen).
+  </Step>
+  <Step title="Choose three permissions">
+    Select these access levels and nothing else:
+
+    | Permission | Access level | Used for |
+    | --- | --- | --- |
+    | **Zone** | **Read** | Listing the zones the token can see |
+    | **DNS** | **Edit** | Reading and changing DNS records |
+    | **Single Redirect** | **Edit** | Reading and adding redirect rules |
+
+    If you do not want the agent to add redirect rules, leave **Single Redirect** out.
+  </Step>
+  <Step title="Create and copy the token">
+    Optionally set **Token expiration**. Leave **Client IP address filtering** empty. Select **Continue to summary** (or **Review token**), then **Create token**. Copy the token now. Cloudflare shows it only once.
+  </Step>
+</Steps>
+
+<Note>
+Cloudflare names these permissions differently in some places. Its permission reference lists them as **Zone Read**, **DNS Write** and **Single Redirect Edit**. The API name of the last one is **Dynamic URL Redirects Write**.
+</Note>
+
+## Step 2: Connect in Ryze
+
+On the **Integrations** page, open the **Domains & hosting** category and click **Connect** on the **Cloudflare** card. Paste the API token and click **Continue**.
+
+## What the agent can do
+
+- **Read**: the zones the token can see, their DNS records, and their redirect rules
+- **Change**: add one DNS record, change one DNS record, add one redirect rule, change one redirect rule
+- **Delete**: one DNS record or one redirect rule, when you ask
+
+The agent does not touch NS or SOA records. It changes MX, SPF, DKIM and DMARC records only when you name them in your request.
+
+By default the agent runs its tools on its own: the [**Before the agent acts**](/agent/chat#tool-approvals) setting in **Workspace Settings → Agent** starts on **Don't ask**. For DNS work, switch it to **Ask before changes**. Reads then run freely and every change needs your approval. [Automations](/agent/schedules) run without an approval step.
+
+## What the agent cannot do
+
+The agent cannot delete a domain, transfer a domain, buy or renew a domain, or change nameservers. It cannot delete a zone or a whole set of rules, and it cannot import or replace records in bulk. Do these in the Cloudflare dashboard.
+
+The token is the hard limit. A token with only the three permissions above, on only the zones you chose, cannot reach anything else in your Cloudflare account.
+
+## Redirect rules need a proxied hostname
+
+Cloudflare applies Single Redirects only to traffic that passes through its network. The DNS record of the hostname you redirect must be **proxied**, not DNS only. A redirect rule on a DNS-only hostname does nothing.
+
+Plan limits apply per zone. The Free plan allows 10 Single Redirect rules, Pro 25, Business 50 and Enterprise 300. Rules that match with regular expressions need a Business or Enterprise plan.
+
+## Troubleshooting
+
+- **Ryze refuses to connect** when the token cannot see any zone. Edit the token in Cloudflare so its zone policy includes your domain with **Zone** Read, then connect again.
+- **The agent can read records but cannot change them**: the token has DNS read access only. Set **DNS** to **Edit**.
+- **The agent cannot add a redirect rule**: the token has no **Single Redirect** Edit permission, or the zone has reached its plan limit.
+- **A redirect rule does not fire**: the hostname is not proxied. See above.
+- **The token stopped working**: it expired or was deleted. Create a new one and reconnect.
+
+Still stuck? Email [support@get-ryze.ai](mailto:support@get-ryze.ai).

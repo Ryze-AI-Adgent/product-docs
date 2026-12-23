@@ -1,0 +1,59 @@
+---
+title: "Connect Hostinger"
+description: "Connect Hostinger with an API token so the Ryze agent can read your domains and DNS records and change one record at a time."
+---
+
+Hostinger connects with an **API token** from hPanel. Once connected, the agent can read your domains and their DNS zone, and add, change or delete single records.
+
+<Warning>
+DNS changes can affect your site and your email. A wrong record can take a site offline or stop mail delivery. Ask the agent to show the current records first, and check what it plans to change before you confirm.
+</Warning>
+
+## Before you start
+
+Create the token while signed in as the Hostinger user that manages the domain.
+
+<Warning>
+A Hostinger API token cannot be limited to DNS. It has the same permissions as the user who created it, across the whole Hostinger account that user can reach. Set an expiration date, and delete the token when you no longer need the connection.
+</Warning>
+
+## Step 1: Create an API token
+
+<Steps>
+  <Step title="Open API tokens">
+    In hPanel, go to **API** under the **Dev tools** section of the sidebar and open **API tokens**. You can also open [hpanel.hostinger.com/profile/api](https://hpanel.hostinger.com/profile/api).
+  </Step>
+  <Step title="Generate the token">
+    Click **New token**. Enter a token name such as `Ryze`, select an expiration date, and click **Generate**.
+  </Step>
+  <Step title="Copy the token">
+    Copy the token and store it somewhere safe. Hostinger does not show it again after you refresh the page.
+  </Step>
+</Steps>
+
+## Step 2: Connect in Ryze
+
+On the **Integrations** page, open the **Domains & hosting** category and click **Connect** on the **Hostinger** card. Paste the API token and click **Continue**.
+
+## What the agent can do
+
+- **Read**: your domains, a domain's DNS records, and its DNS snapshots
+- **Change**: add one DNS record or change one DNS record
+- **Delete**: DNS records that match an exact name, type and value, when you ask
+
+The agent does not touch NS or SOA records. It changes MX, SPF, DKIM and DMARC records only when you name them in your request.
+
+By default the agent runs its tools on its own: the [**Before the agent acts**](/agent/chat#tool-approvals) setting in **Workspace Settings → Agent** starts on **Don't ask**. For DNS work, switch it to **Ask before changes**. Reads then run freely and every change needs your approval. [Automations](/agent/schedules) run without an approval step.
+
+## What the agent cannot do
+
+The agent cannot delete a domain, transfer a domain, buy or renew a domain, or change nameservers. It cannot reset a DNS zone to defaults or restore a DNS snapshot. Do these in hPanel.
+
+Ryze blocks these actions on its side. The Hostinger token itself has your full access, so treat it like your password.
+
+## Troubleshooting
+
+- **Token rejected**: the token expired or was deleted. Create a new one in hPanel and connect again.
+- **You want to cut off access right away**: in hPanel go to **API** > **API tokens** and delete the token. Access ends immediately.
+
+Still stuck? Email [support@get-ryze.ai](mailto:support@get-ryze.ai).

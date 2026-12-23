@@ -1,0 +1,59 @@
+---
+title: "Connect Name.com"
+description: "Connect Name.com with your username and an API token so the Ryze agent can read your domains and DNS records and change one record at a time."
+---
+
+Name.com connects with **two values**: your account username and an API token. Once connected, the agent can read your domains and their DNS records, and add, change or delete a single record.
+
+<Warning>
+DNS changes can affect your site and your email. A wrong record can take a site offline or stop mail delivery. Ask the agent to show the current records first, and check what it plans to change before you confirm.
+</Warning>
+
+## Before you start
+
+Create the token while signed in to the Name.com account that holds the domain.
+
+<Warning>
+Name.com does not document any way to limit an API token to DNS or to one domain. Treat the token as full API access for your Name.com account. Keep it like a password.
+</Warning>
+
+## Step 1: Create an API token
+
+<Steps>
+  <Step title="Generate a production token">
+    In Name.com, go to **Account Settings → Security → API Tokens** and issue a token. Use the **production** token. The development token only works in Name.com's sandbox.
+  </Step>
+  <Step title="Note your username">
+    You need your Name.com account username, not only the token. If you signed up with Google or another single sign-on, your username may be your email address.
+  </Step>
+  <Step title="If you use two-factor authentication, turn on API access">
+    Go to **Account Settings → Security** and switch on **name.com API Access** at the bottom of the page. Two-factor authentication can stay on. Until you do this, Name.com refuses every API request with a `403` error.
+  </Step>
+</Steps>
+
+## Step 2: Connect in Ryze
+
+On the **Integrations** page, open the **Domains & hosting** category and click **Connect** on the **Name.com** card. Enter your username and the production API token and click **Continue**.
+
+## What the agent can do
+
+- **Read**: your domains and their DNS records
+- **Change**: add one DNS record or replace one DNS record
+- **Delete**: one DNS record, when you ask
+
+The agent does not touch NS or SOA records. It changes MX, SPF, DKIM and DMARC records only when you name them in your request.
+
+By default the agent runs its tools on its own: the [**Before the agent acts**](/agent/chat#tool-approvals) setting in **Workspace Settings → Agent** starts on **Don't ask**. For DNS work, switch it to **Ask before changes**. Reads then run freely and every change needs your approval. [Automations](/agent/schedules) run without an approval step.
+
+## What the agent cannot do
+
+The agent cannot delete a domain, transfer a domain, buy or renew a domain, or change nameservers. It cannot read a transfer authorization code, and it does not set up URL forwarding. Do these in your Name.com account.
+
+Ryze blocks these actions on its side. The Name.com token itself is not limited.
+
+## Troubleshooting
+
+- **Name.com answers 403**: your account has two-factor authentication and **name.com API Access** is off. Switch it on under **Account Settings → Security**.
+- **Credentials rejected**: check the username. A username that ends in `-test` and a development token belong to the sandbox and do not work here.
+
+Still stuck? Email [support@get-ryze.ai](mailto:support@get-ryze.ai).

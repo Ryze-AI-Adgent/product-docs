@@ -1,0 +1,64 @@
+---
+title: "Connect Netlify"
+description: "Connect Netlify with a personal access token so the Ryze agent can read your Netlify DNS zones and records and add or delete one record at a time."
+---
+
+Netlify connects with a **personal access token**. Once connected, the agent can read your Netlify DNS zones and their records, and add or delete a single record.
+
+This only applies to domains that use Netlify DNS. If your domain's DNS is hosted somewhere else, connect that provider instead.
+
+<Warning>
+DNS changes can affect your site and your email. A wrong record can take a site offline or stop mail delivery. Ask the agent to show the current records first, and check what it plans to change before you confirm.
+</Warning>
+
+## Before you start
+
+Create the token from your own Netlify user. It is tied to your personal account.
+
+<Warning>
+A Netlify personal access token cannot be limited to DNS, to one team, or to one site. It acts as you, with your full access to everything your Netlify user can reach. Set an expiration date, and delete the token when you no longer need the connection.
+</Warning>
+
+## Step 1: Create a personal access token
+
+<Steps>
+  <Step title="Open Personal access tokens">
+    In your Netlify user settings, go to **Applications > Personal access tokens**. The direct link is [app.netlify.com/user/applications#personal-access-tokens](https://app.netlify.com/user/applications#personal-access-tokens).
+  </Step>
+  <Step title="Create the token">
+    Select **New access token**. Enter a descriptive name such as `Ryze`. If your team signs in with SAML single sign-on, select **Allow access to my SAML-based Netlify team**. Select an **Expiration** date.
+  </Step>
+  <Step title="Generate and copy">
+    Select **Generate token**. Copy the token and store it somewhere safe. Once you leave the page you cannot see it again. Select **Done**.
+  </Step>
+</Steps>
+
+## Step 2: Connect in Ryze
+
+On the **Integrations** page, open the **Domains & hosting** category and click **Connect** on the **Netlify** card. Paste the personal access token and click **Continue**.
+
+## What the agent can do
+
+- **Read**: your Netlify DNS zones and their records
+- **Add**: one DNS record
+- **Delete**: one DNS record, when you ask
+
+Netlify has no way to edit a DNS record in place. To change a record, the agent adds the new record and deletes the old one.
+
+The agent does not touch NS or SOA records. It changes MX, SPF, DKIM and DMARC records only when you name them in your request.
+
+By default the agent runs its tools on its own: the [**Before the agent acts**](/agent/chat#tool-approvals) setting in **Workspace Settings → Agent** starts on **Don't ask**. For DNS work, switch it to **Ask before changes**. Reads then run freely and every change needs your approval. [Automations](/agent/schedules) run without an approval step.
+
+## What the agent cannot do
+
+The agent cannot delete a domain, transfer a domain, buy or renew a domain, or change nameservers. It cannot delete a DNS zone. It does not read or change your sites, deploys, environment variables or build settings. Do these in the Netlify app.
+
+Ryze blocks these actions on its side and only calls the DNS part of the Netlify API. The token itself is not limited, so treat it like your password.
+
+## Troubleshooting
+
+- **Token rejected after a password reset**: Netlify invalidates every personal access token when you reset your password. Create a new token and connect again.
+- **A team's DNS zones are missing**: the team requires SAML single sign-on and the token was created without **Allow access to my SAML-based Netlify team**. Sign in to the team with SSO, create a new token with that option, and connect again.
+- **Token stopped working**: it reached its expiration date. Create a new one.
+
+Still stuck? Email [support@get-ryze.ai](mailto:support@get-ryze.ai).
