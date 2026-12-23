@@ -1,0 +1,74 @@
+---
+title: "Connect DigitalOcean"
+description: "Connect DigitalOcean with a personal access token limited to domain scopes so the Ryze agent can read your domains and DNS records and change one record at a time."
+---
+
+DigitalOcean connects with a **personal access token**. Custom scopes let you limit the token to domains and DNS records. Once connected, the agent can read your domains and their DNS records, and add, change or delete a single record.
+
+<Warning>
+DNS changes can affect your site and your email. A wrong record can take a site offline or stop mail delivery. Ask the agent to show the current records first, and check what it plans to change before you confirm.
+</Warning>
+
+## Before you start
+
+Create the token in the DigitalOcean team that holds the domain. The scopes you can choose depend on your role in that team.
+
+## Step 1: Create a personal access token
+
+<Steps>
+  <Step title="Open the Tokens tab">
+    Log in to the DigitalOcean Control Panel. In the main menu, click **Account**, then click **API** to open the **Applications & API** page on the **Tokens** tab. In the **Personal access tokens** section, click **Generate New Token**.
+  </Step>
+  <Step title="Name the token and set its expiration">
+    On the **Create A New Personal Access Token** page, enter a **Token name** such as `Ryze` and choose an **Expiration**.
+  </Step>
+  <Step title="Choose custom scopes">
+    Under **Scopes**, choose **Custom Scopes**. Use **Search by resource type** to find `domain` and select these two scopes only:
+
+    | Scope | What it allows |
+    | --- | --- |
+    | `domain:read` | View domains and domain records |
+    | `domain:update` | Create, change and delete domain records |
+
+    Leave `domain:create` and `domain:delete` unselected. They are the scopes that add or remove a whole domain, and the agent does not need them. Do not choose **Full Access**. It gives the token everything your team role allows.
+  </Step>
+  <Step title="Generate and copy">
+    Click **Generate Token**. Copy the token. DigitalOcean shows it only once.
+  </Step>
+</Steps>
+
+<Note>
+For a read-only connection, select `domain:read` only. The agent can then look at records and DigitalOcean refuses any change.
+</Note>
+
+## Step 2: Connect in Ryze
+
+On the **Integrations** page, open the **Domains & hosting** category and click **Connect** on the **DigitalOcean** card. Paste the token into the **Personal access token** field and click **Continue**.
+
+## What the agent can do
+
+- **Read**: your domains and their DNS records
+- **Change**: add one DNS record or change one DNS record
+- **Delete**: one DNS record, when you ask
+
+Ryze refuses to create an NS or SOA record. The agent is instructed not to change or delete an existing one, and to change MX, SPF, DKIM and DMARC records only when you name them in your request.
+
+By default the agent runs its tools on its own: the [**Before the agent acts**](/agent/chat#tool-approvals) setting in **Workspace Settings → Agent** starts on **Don't ask**. For DNS work, switch it to **Ask before changes**. Reads then run freely and every change needs your approval. [Automations](/agent/schedules) run without an approval step.
+
+## What the agent cannot do
+
+The agent cannot delete a domain, transfer a domain, buy or renew a domain, or change nameservers. Do these in the DigitalOcean Control Panel.
+
+The token is the hard limit. With only `domain:read` and `domain:update`, DigitalOcean itself refuses to add or remove a domain, and the token cannot reach Droplets, databases, or any other DigitalOcean resource. Ryze also blocks those actions on its side and only adds, changes or deletes single records.
+
+## The token expires
+
+After the expiration you chose, the token can no longer sign in to the API and disappears from your account. Generate a new token with the same scopes and reconnect DigitalOcean in Ryze. You cannot edit the scopes of an existing token. To change them, create a new token.
+
+## Troubleshooting
+
+- **Token rejected**: the token expired or was deleted. Generate a new one and connect again.
+- **DigitalOcean answers 403 Forbidden**: the token is missing a scope for that action. Create a new token with `domain:read` and `domain:update`.
+- **A scope is not in the list**: the available scopes depend on your team role. Ask a team owner.
+
+Still stuck? Email [support@get-ryze.ai](mailto:support@get-ryze.ai).

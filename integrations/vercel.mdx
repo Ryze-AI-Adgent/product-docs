@@ -1,0 +1,72 @@
+---
+title: "Connect Vercel"
+description: "Connect Vercel with an access token so the Ryze agent can read your domains and DNS records, change one record at a time, and add a redirect rule for AI bots to a project."
+---
+
+Vercel connects with an **access token** from your Vercel account. Once connected, the agent can read your domains and their DNS records, add, change or delete a single record, and add a redirect rule to a project that applies to the bots you name, such as `GPTBot` or `ClaudeBot`.
+
+<Warning>
+DNS changes can affect your site and your email. A wrong record can take a site offline or stop mail delivery. Ask the agent to show the current records first, and check what it plans to change before you confirm.
+</Warning>
+
+## Before you start
+
+You create the token from your personal Vercel account. To reach a team's domains and projects you must be a member of that team. Some teams require two-factor authentication or SAML before you can create a token scoped to them. The dashboard tells you so when you select the team.
+
+## Step 1: Create an access token
+
+<Steps>
+  <Step title="Open the Account Tokens page">
+    In the scope selector at the top left of the Vercel dashboard, make sure you are viewing your personal account, not a team. Then open the [**Account Tokens** page](https://vercel.com/account/tokens). It is also under the Settings area of your account.
+  </Step>
+  <Step title="Name the token and choose its scope">
+    Enter a token name such as `Ryze`. Open **Scope** and select the team that owns the domain. If the team opens a project list, select **All Projects**.
+  </Step>
+  <Step title="Choose an expiration and create">
+    Choose an expiration and select **Create**. Copy the token now. Vercel shows it only once. Personal access tokens begin with `vcp_`.
+  </Step>
+</Steps>
+
+<Warning>
+A Vercel token has no separate permissions for DNS or redirects. The scope is the only limit:
+
+- **Full Account** acts on your personal account and every team you belong to.
+- A **team** scope can read and write that team's resources across all of its projects.
+- A **project** scope is refused on team-level resources, so it is too narrow for DNS work.
+
+Choose the single team that owns the domain. Within that team the token has your full access, not only DNS.
+</Warning>
+
+## Step 2: Connect in Ryze
+
+On the **Integrations** page, open the **Domains & hosting** category and click **Connect** on the **Vercel** card. Paste the token into the **Access token** field and click **Continue**.
+
+## What the agent can do
+
+- **Read**: your domains and their configuration, DNS records, teams, and a project's domains and routing rules
+- **Change**: add one DNS record, change one DNS record, add or change a redirect rule on a project
+- **Delete**: one DNS record or one routing rule, when you ask
+
+The agent does not read your projects themselves, so it does not see environment variables or project settings. Ryze accepts only one kind of routing rule from the agent: a redirect whose condition names bots by their user agent, such as `GPTBot` or `ClaudeBot`. A condition that fits ordinary browsers, a redirect for every visitor, a rewrite or a header rule is refused. Create those in the Vercel dashboard.
+
+Ryze refuses to create an NS or SOA record. The agent is instructed not to change or delete an existing one, and to change MX, SPF, DKIM and DMARC records only when you name them in your request.
+
+By default the agent runs its tools on its own: the [**Before the agent acts**](/agent/chat#tool-approvals) setting in **Workspace Settings → Agent** starts on **Don't ask**. For DNS work, switch it to **Ask before changes**. Reads then run freely and every change needs your approval. [Automations](/agent/schedules) run without an approval step.
+
+## What the agent cannot do
+
+The agent cannot delete a domain, transfer a domain, buy or renew a domain, or change nameservers. It cannot delete a project. Do these in the Vercel dashboard.
+
+Ryze blocks these actions on its side. The Vercel token itself could do them, so keep its scope to one team and set an expiration.
+
+## Redirect rules are published together
+
+A new routing rule on a Vercel project is first staged and then published. Publishing sends out every staged change on that project, including changes you or a teammate staged and did not publish yet. The agent is instructed to look at what is staged first, and to stop and tell you if it finds changes that are not its own. Ryze does not enforce this check, so if you have unpublished routing changes, publish or discard them before you ask the agent for a redirect.
+
+## Troubleshooting
+
+- **Token rejected**: the token is wrong, expired or deleted. Check that it still appears on the **Account Tokens** page. If you lost it, create a new one.
+- **The domain or project is missing**: the token is scoped to another team, or to a single project. Create a token scoped to the team that owns the domain, with **All Projects**.
+- **A team cannot be selected in Scope**: that team requires two-factor authentication or SAML. Turn it on for your account and try again.
+
+Still stuck? Email [support@get-ryze.ai](mailto:support@get-ryze.ai).

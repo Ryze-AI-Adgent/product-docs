@@ -146,6 +146,21 @@
                 ]
               },
               {
+                "group": "Domains & hosting",
+                "pages": [
+                  "integrations/cloudflare",
+                  "integrations/vercel",
+                  "integrations/godaddy",
+                  "integrations/hostinger",
+                  "integrations/ionos",
+                  "integrations/porkbun",
+                  "integrations/name-com",
+                  "integrations/route-53",
+                  "integrations/netlify",
+                  "integrations/digitalocean"
+                ]
+              },
+              {
                 "group": "AI & custom",
                 "pages": [
                   "integrations/anthropic",

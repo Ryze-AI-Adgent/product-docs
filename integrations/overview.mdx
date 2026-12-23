@@ -14,7 +14,7 @@ description: "Connect Google, Meta, your store or CMS, analytics and more so Ryz
 
 Connect your platforms in Ryze so the agent can read your data and act on it — in Ryze, and in Claude or ChatGPT if you've connected them. Most platforms are connected on the **Integrations** page; you can also connect many of them from Claude or ChatGPT with a link (see [below](#connect-from-claude-or-chatgpt-with-a-link)).
 
-Ryze supports **130+ integrations**. They're grouped into eight categories, matching the filters on the Integrations page:
+Ryze supports **130+ integrations**. They're grouped into nine categories, matching the filters on the Integrations page:
 
 - **AI** — Anthropic, Claude MCP, ChatGPT MCP, Grok Bot, Muse, Custom MCP Server
 - **Analytics** — Google Analytics 4, Google Search Console, Google Business Profile, AppsFlyer, Adjust, Ahrefs, Semrush, Mixpanel, Amplitude, PostHog, CallRail, Microsoft Clarity, Triple Whale, PostgreSQL, Ryze Pixel, Google Tag Manager, BrightLocal, WhatConverts, CallTrackingMetrics, Plausible, Yext
@@ -24,6 +24,7 @@ Ryze supports **130+ integrations**. They're grouped into eight categories, matc
 - **Social** — Instagram, Facebook, TikTok, YouTube, LinkedIn, Threads, X (see [Social](/social/overview#connect-your-social-accounts))
 - **Messaging** — Klaviyo, Slack, WhatsApp, iMessage, Mailchimp, Instantly, Omnisend, Attentive, Postscript, RingCentral, Quo, Podium, Gmail, Outlook, Dialpad, Braze, MailerLite, Customer.io, Constant Contact
 - **Files** — Google Drive, Google Docs, Google Sheets, Notion, Canva, Dropbox
+- **Domains & hosting** — Cloudflare, Vercel, GoDaddy, Hostinger, IONOS, Porkbun, Name.com, Route 53, Netlify, DigitalOcean
 
 ## Open Integrations
 
@@ -33,7 +34,7 @@ Use the **Search integrations** box or the filter chips to find any platform:
 
 - **All** — every platform.
 - **Connected** — only what this workspace has already connected, including the Claude, ChatGPT, Grok and Muse connectors. Handy to check what's connected or to disconnect something. If nothing is connected yet, it shows *No integrations connected yet*.
-- **AI**, **Analytics**, **Commerce & CMS**, **CRM**, **Advertising**, **Social**, **Messaging**, **Files** — the categories listed above.
+- **AI**, **Analytics**, **Commerce & CMS**, **CRM**, **Advertising**, **Social**, **Messaging**, **Files**, **Domains & hosting** — the categories listed above.
 
 <Frame>
   <img src="/images/integrations-overview.png" alt="The Integrations page with search, category filters and integration cards" />
@@ -179,6 +180,23 @@ If you want to publish articles to a site Ryze doesn't connect to yet, you still
   <Card title="Omnisend" icon="envelope-open-text" href="/integrations/omnisend">Email and SMS marketing with an API key.</Card>
   <Card title="Instantly" icon="paper-plane" href="/integrations/instantly">Cold email campaigns with a v2 API key.</Card>
   <Card title="Google Drive" icon="google-drive" href="/integrations/google-drive">Hand the agent Sheets, Docs and files you pick.</Card>
+</CardGroup>
+
+### Domains & hosting
+
+These connect with your own API key. The agent can read DNS records and change one record at a time. DNS changes can affect your site and your email.
+
+<CardGroup cols={2}>
+  <Card title="Cloudflare" icon="cloudflare" href="/integrations/cloudflare">DNS records and redirect rules for AI bots with a scoped API token.</Card>
+  <Card title="Vercel" icon="server" href="/integrations/vercel">DNS records and project redirects for AI bots with an access token.</Card>
+  <Card title="GoDaddy" icon="globe" href="/integrations/godaddy">DNS records with a Personal Access Token.</Card>
+  <Card title="Hostinger" icon="server" href="/integrations/hostinger">DNS records with an hPanel API token.</Card>
+  <Card title="IONOS" icon="globe" href="/integrations/ionos">DNS records with an API key.</Card>
+  <Card title="Porkbun" icon="piggy-bank" href="/integrations/porkbun">DNS records with an API key and a secret key.</Card>
+  <Card title="Name.com" icon="at" href="/integrations/name-com">DNS records with your username and an API token.</Card>
+  <Card title="Route 53" icon="aws" href="/integrations/route-53">Amazon Route 53 DNS records with a limited IAM user.</Card>
+  <Card title="Netlify" icon="diamond" href="/integrations/netlify">Netlify DNS records with a personal access token.</Card>
+  <Card title="DigitalOcean" icon="digital-ocean" href="/integrations/digitalocean">DNS records with a token limited to domain scopes.</Card>
 </CardGroup>
 
 ### AI
