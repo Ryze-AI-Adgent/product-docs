@@ -3,7 +3,7 @@ title: "Connect Hostinger"
 description: "Connect Hostinger with an API token so the Ryze agent can read your domains and DNS records and change one record at a time."
 ---
 
-Hostinger connects with an **API token** from hPanel. Once connected, the agent can read your domains and their DNS zone, and add, change or delete single records.
+Hostinger connects with an **API token** from hPanel. Once connected, the agent can read your domains and their DNS zone, and add, change or delete a single record.
 
 <Warning>
 DNS changes can affect your site and your email. A wrong record can take a site offline or stop mail delivery. Ask the agent to show the current records first, and check what it plans to change before you confirm.
@@ -33,13 +33,13 @@ A Hostinger API token cannot be limited to DNS. It has the same permissions as t
 
 ## Step 2: Connect in Ryze
 
-On the **Integrations** page, open the **Domains & hosting** category and click **Connect** on the **Hostinger** card. Paste the API token and click **Continue**.
+On the **Integrations** page, open the **Domains & hosting** category and click **Connect** on the **Hostinger** card. Paste the token into the **API token** field and click **Continue**.
 
 ## What the agent can do
 
 - **Read**: your domains, a domain's DNS records, and its DNS snapshots
 - **Change**: add one DNS record or change one DNS record
-- **Delete**: DNS records that match an exact name, type and value, when you ask
+- **Delete**: one DNS record, named by its exact name, type and value, when you ask
 
 The agent does not touch NS or SOA records. It changes MX, SPF, DKIM and DMARC records only when you name them in your request.
 

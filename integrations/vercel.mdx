@@ -1,9 +1,9 @@
 ---
 title: "Connect Vercel"
-description: "Connect Vercel with an access token so the Ryze agent can read your domains and DNS records, change one record at a time, and add a redirect rule to a project."
+description: "Connect Vercel with an access token so the Ryze agent can read your domains and DNS records, change one record at a time, and add a redirect rule for AI bots to a project."
 ---
 
-Vercel connects with an **access token** from your Vercel account. Once connected, the agent can read your domains and their DNS records, add, change or delete a single record, and add a redirect rule to a project.
+Vercel connects with an **access token** from your Vercel account. Once connected, the agent can read your domains and their DNS records, add, change or delete a single record, and add a redirect rule to a project that applies to the user agents you name, such as AI bots.
 
 <Warning>
 DNS changes can affect your site and your email. A wrong record can take a site offline or stop mail delivery. Ask the agent to show the current records first, and check what it plans to change before you confirm.
@@ -39,13 +39,15 @@ Choose the single team that owns the domain. Within that team the token has your
 
 ## Step 2: Connect in Ryze
 
-On the **Integrations** page, open the **Domains & hosting** category and click **Connect** on the **Vercel** card. Paste the access token and click **Continue**.
+On the **Integrations** page, open the **Domains & hosting** category and click **Connect** on the **Vercel** card. Paste the token into the **Access token** field and click **Continue**.
 
 ## What the agent can do
 
-- **Read**: your domains and their configuration, DNS records, teams, projects, and a project's routing rules
+- **Read**: your domains and their configuration, DNS records, teams, and a project's domains and routing rules
 - **Change**: add one DNS record, change one DNS record, add or change a redirect rule on a project
-- **Delete**: one DNS record, or the routing rules you name, when you ask
+- **Delete**: one DNS record or one routing rule, when you ask
+
+The agent does not read your projects themselves, so it does not see environment variables or project settings. Ryze accepts only one kind of routing rule from the agent: a redirect that has a user agent condition. A redirect for every visitor, a rewrite or a header rule is refused. Create those in the Vercel dashboard.
 
 The agent does not touch NS or SOA records. It changes MX, SPF, DKIM and DMARC records only when you name them in your request.
 
@@ -59,7 +61,7 @@ Ryze blocks these actions on its side. The Vercel token itself could do them, so
 
 ## Redirect rules are published together
 
-A new routing rule on a Vercel project is first staged and then published. Publishing sends out every staged change on that project, including changes you or a teammate staged and did not publish yet. The agent checks what is staged first. If it finds changes that are not its own, it stops and tells you.
+A new routing rule on a Vercel project is first staged and then published. Publishing sends out every staged change on that project, including changes you or a teammate staged and did not publish yet. The agent is instructed to look at what is staged first, and to stop and tell you if it finds changes that are not its own. Ryze does not enforce this check, so if you have unpublished routing changes, publish or discard them before you ask the agent for a redirect.
 
 ## Troubleshooting
 
