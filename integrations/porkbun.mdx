@@ -59,6 +59,8 @@ A key limited to the DNS permission and to your chosen domains is refused by Por
 
 ## Troubleshooting
 
+- **Ryze says Porkbun rejected the API key or the secret key**: one of the two values is wrong, or the key was deleted. Copy both again, or create a new key.
+- **Connecting shows another message**: it is Porkbun's own answer, shown as Porkbun wrote it. Fix what it names in your Porkbun account and connect again.
 - **The key connects but a domain does not work**: **API Access** is not switched on for that domain, or the domain is not in the key's domain list. Switch it on under **Domain Management** > **Details**.
 - **The agent can read records but cannot change them**: the key is **Read-only**. Change its permissions with the gear icon next to the key under **API Access**.
 - **Every request is refused**: the key has an IP address limit. Remove it with the gear icon next to the key.

@@ -3,7 +3,7 @@ title: "Connect Cloudflare"
 description: "Connect Cloudflare with an API token so the Ryze agent can read your DNS records, change one record at a time, and add a redirect rule for AI bots."
 ---
 
-Cloudflare connects with an **API token** that you create and limit yourself. Once connected, the agent can read the DNS records of the zones you chose, add, change or delete a single record, and add a redirect rule that applies to the user agents you name, such as AI bots.
+Cloudflare connects with an **API token** that you create and limit yourself. Once connected, the agent can read the DNS records of the zones you chose, add, change or delete a single record, and add a redirect rule that applies to the bots you name, such as `GPTBot` or `ClaudeBot`.
 
 <Warning>
 DNS changes can affect your site and your email. A wrong record can take a site offline or stop mail delivery. Ask the agent to show the current records first, and check what it plans to change before you confirm.
@@ -58,7 +58,7 @@ On the **Integrations** page, open the **Domains & hosting** category and click 
 - **Change**: add one DNS record, change one DNS record, add one redirect rule, change one redirect rule
 - **Delete**: one DNS record or one redirect rule, when you ask
 
-Ryze accepts only one kind of rule from the agent: a redirect that has a user agent condition, in the zone's redirect rules. A redirect for every visitor, or a rule of another kind such as a block or a rewrite, is refused. Create those in the Cloudflare dashboard.
+Ryze accepts only one kind of rule from the agent: a redirect whose condition names bots by their user agent, such as `GPTBot` or `ClaudeBot`, in the zone's redirect rules. A condition that fits ordinary browsers, a redirect for every visitor, or a rule of another kind such as a block or a rewrite, is refused. Create those in the Cloudflare dashboard.
 
 The agent does not touch NS or SOA records. It changes MX, SPF, DKIM and DMARC records only when you name them in your request.
 
@@ -74,7 +74,7 @@ The token is the hard limit. A token with only the three permissions above, on o
 
 Cloudflare applies Single Redirects only to traffic that passes through its network. The DNS record of the hostname you redirect must be **proxied**, not DNS only. A redirect rule on a DNS-only hostname does nothing.
 
-Plan limits apply per zone. The Free plan allows 10 Single Redirect rules, Pro 25, Business 50 and Enterprise 300. Rules that match with regular expressions need a Business or Enterprise plan.
+Plan limits apply per zone. The Free plan allows 10 Single Redirect rules, Pro 25, Business 50 and Enterprise 300. The agent matches a bot by a word in its user agent, which works on every plan.
 
 ## Troubleshooting
 

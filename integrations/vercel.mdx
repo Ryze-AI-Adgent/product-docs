@@ -3,7 +3,7 @@ title: "Connect Vercel"
 description: "Connect Vercel with an access token so the Ryze agent can read your domains and DNS records, change one record at a time, and add a redirect rule for AI bots to a project."
 ---
 
-Vercel connects with an **access token** from your Vercel account. Once connected, the agent can read your domains and their DNS records, add, change or delete a single record, and add a redirect rule to a project that applies to the user agents you name, such as AI bots.
+Vercel connects with an **access token** from your Vercel account. Once connected, the agent can read your domains and their DNS records, add, change or delete a single record, and add a redirect rule to a project that applies to the bots you name, such as `GPTBot` or `ClaudeBot`.
 
 <Warning>
 DNS changes can affect your site and your email. A wrong record can take a site offline or stop mail delivery. Ask the agent to show the current records first, and check what it plans to change before you confirm.
@@ -47,7 +47,7 @@ On the **Integrations** page, open the **Domains & hosting** category and click 
 - **Change**: add one DNS record, change one DNS record, add or change a redirect rule on a project
 - **Delete**: one DNS record or one routing rule, when you ask
 
-The agent does not read your projects themselves, so it does not see environment variables or project settings. Ryze accepts only one kind of routing rule from the agent: a redirect that has a user agent condition. A redirect for every visitor, a rewrite or a header rule is refused. Create those in the Vercel dashboard.
+The agent does not read your projects themselves, so it does not see environment variables or project settings. Ryze accepts only one kind of routing rule from the agent: a redirect whose condition names bots by their user agent, such as `GPTBot` or `ClaudeBot`. A condition that fits ordinary browsers, a redirect for every visitor, a rewrite or a header rule is refused. Create those in the Vercel dashboard.
 
 The agent does not touch NS or SOA records. It changes MX, SPF, DKIM and DMARC records only when you name them in your request.
 
