@@ -6,7 +6,7 @@ description: "Add the Meta Ad Library by Ryze AI connector to Claude to manage y
 
 Meta Ad Library by Ryze AI lets Claude report on your own Google Ads and Meta Ads accounts and change them when you ask. It can also look up competitors' public Facebook and Instagram ads. Ryze AI makes this connector, not Meta.
 
-The [main Ryze connector](/claude/connect) is separate. Choose it if you want Claude to use everything you connect in Ryze. Choose this one if you only need Google Ads, Meta Ads and competitors' ads.
+The main Ryze connector is separate and covers more platforms. You don't need it to use this one.
 
 ## Before you start
 
@@ -76,7 +76,7 @@ Changes go live right away:
 - Some edits also remove what they replace, such as an ad's old headlines.
 </Warning>
 
-Ryze doesn't ask you to confirm. To have Claude ask first, open this connector in **Customize → Connectors** and set its write and delete tools to **Always ask**. If you don't have that option, choose **Needs approval** and switch the chat from **Auto** to **Manual**.
+The connector doesn't ask you to confirm. To have Claude ask first, open the connector in **Customize → Connectors** and, under **Tool permissions**, set write and delete tools to **Always ask**. If you don't see that option, choose **Needs approval** and keep Claude in **Manual** mode. In **Auto** mode, Claude can change your ads and spend without asking.
 
 ## Where your data goes
 
