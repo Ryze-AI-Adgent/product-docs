@@ -1,0 +1,117 @@
+---
+title: "How to connect Social Media Posting by Ryze AI to Claude"
+sidebarTitle: "Social Media Posting"
+description: "Publish, schedule and measure posts on Instagram, Facebook, TikTok, YouTube, LinkedIn and Threads by asking Claude."
+---
+
+Social Media Posting by Ryze AI is a connector for Claude. It lets Claude publish and schedule posts on your Instagram, Facebook Page, TikTok, YouTube, LinkedIn and Threads accounts, and show how those posts perform. It is made by Ryze AI, not by the social networks.
+
+The main Ryze connector covers all the platforms you connect in Ryze. This one is only for social posts and works on its own. Both use the same Ryze account and plan.
+
+## Before you start
+
+- **Any Claude plan works.** On the Free plan you can add one custom connector, so remove another one first if you already have it.
+- **You need an active Ryze plan or free trial** to read and publish posts. Each request counts toward your plan's included calls, then uses Ryze credits. The Agentic, Local and Social packages include no calls, so they use credits from the start. See [Plans & pricing](/plans/overview) and [Credits & usage](/agent/credits#through-claude-or-chatgpt).
+- **You need the right type of account.** Instagram must be a Business or Creator account. Facebook must be a Page you manage, not a personal profile. Threads must belong to an Instagram Business or Creator account.
+- **Team or Enterprise?** An organization Owner adds the connector once in Claude's **Organization settings → Connectors → Add → Custom → Web** with the URL below. After that, each member finds it in **Customize → Connectors** and starts at step 4.
+
+## Add the connector to Claude
+
+Copy this server URL:
+
+```
+https://social.get-ryze.ai/mcp
+```
+
+<Steps>
+  <Step title="Add a custom connector">
+    Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors). Click **+ Add**, then **Add custom connector**.
+  </Step>
+  <Step title="Enter the URL">
+    Paste the server URL and click **Continue**. Some versions of Claude ask for the name on the same screen.
+  </Step>
+  <Step title="Check the name">
+    If the name is empty, enter `Social Media Posting by Ryze AI`. Keep the sign-in method Claude detected and click **Add**.
+  </Step>
+  <Step title="Sign in to Ryze">
+    Click **Connect**. On the Ryze page that opens, sign in. If you're new, enter your email, then the code we send you and your website. Ryze creates your account.
+  </Step>
+  <Step title="Allow access">
+    If you have several workspaces, choose the ones Claude can use under **Workspaces**. Then click **Allow**.
+  </Step>
+</Steps>
+
+Ryze doesn't ask you to confirm posts. To approve each one yourself, open the connector in **Customize → Connectors** and, under **Tool permissions**, set write and delete tools to **Always ask**. If you don't see that option, choose **Needs approval** and keep Claude in **Manual** mode. In **Auto** mode, Claude can post without asking.
+
+Start a **new chat** when you're done.
+
+## Connect your social accounts
+
+- **In chat.** Ask Claude for a link to connect a network, for example "Connect my Instagram account". The link connects one account and expires after 24 hours. Don't share it.
+- **In Ryze.** Open **Integrations**, pick **Social** and click **Connect** on the network.
+
+For Facebook and LinkedIn, choose the Page or profile to post from if Ryze asks. If you connect several accounts on one network, name the one you want in your request. You need the **Edit** or **Admin** role in the workspace to connect accounts or publish.
+
+## What Claude can do
+
+- **Read:** your connected accounts, your posts and their status, and post results such as views, likes and comments. The numbers differ by network.
+- **Publish and schedule:** posts with text, photos or videos, now or at a time you choose. Instagram and TikTok posts need a photo or video, and YouTube needs a video. Give Claude a public link to the file. A file attached to the chat doesn't work.
+- **Cancel:** scheduled posts, on every network, including posts you scheduled in Ryze.
+- **Delete published posts:** on Facebook, YouTube, LinkedIn and Threads, if they were created through Ryze. Published Instagram and TikTok posts can be deleted only in those apps.
+
+Claude can't edit a post. To change a scheduled post, ask Claude to cancel it and schedule a new one.
+
+<Warning>
+Unless you schedule it, a post goes live on your real account right away. A post scheduled for a time that has already passed also goes out at once, so name the date, time and time zone.
+
+YouTube videos are public unless you ask for unlisted or private. TikTok may allow videos only as public. A deleted post can't be restored.
+</Warning>
+
+## Where your data goes
+
+- **Claude** sends your requests to Ryze and receives the results.
+- **Ryze** runs each request and logs which tool ran, with what input, and whether it worked. It also keeps a copy of your published posts and their results.
+- **A third-party publishing service** connects Ryze to the six networks. It keeps the access you give to your social accounts. It also receives your account details, photos, videos, posts and their results, including posts you published outside Ryze. The network's permission screen may show this service's name instead of Ryze.
+- **The social network** receives the posts you publish.
+
+See the [privacy policy](https://www.get-ryze.ai/privacy) for how Ryze handles your data.
+
+## Try it
+
+Swap in your own details:
+
+> Which social accounts are connected?
+
+> Which of my Instagram posts got the most engagement in the last 90 days?
+
+> Schedule a LinkedIn post for tomorrow at 9:00 Madrid time: "We're open every day over the holidays." Show it to me first.
+
+> Show what I have scheduled on Facebook this week, then cancel Friday's post.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Claude says there's no active Ryze plan, or you're out of credits">
+    Open the link Claude gives you, then ask again. The plan message also appears if your plan doesn't cover the workspace you're using. If the workspace reached its credit cap, the organization owner can raise it.
+  </Accordion>
+  <Accordion title="Claude says a network isn't connected">
+    Ask Claude for a link to connect it. For Facebook and LinkedIn, also check in **Integrations** that a Page or profile is chosen. If you allowed several workspaces, name the one you mean.
+  </Accordion>
+  <Accordion title="Claude can't use my photo or video">
+    The link must start with `https`, work without signing in and open the file itself, not a page around it.
+  </Accordion>
+  <Accordion title="I'm not sure a post went out">
+    Ask Claude to list your recent posts before you try again, so it isn't published twice. Do the same after a scheduled time, because Ryze doesn't alert you in Claude if a post fails.
+  </Accordion>
+  <Accordion title="I can't see my scheduled post in Ryze">
+    Posts scheduled from Claude don't appear in the Ryze Social calendar. Ask Claude to show your scheduled posts.
+  </Accordion>
+  <Accordion title='The sign-in page says "Invalid or expired state"'>
+    You have 10 minutes to finish signing in. Go back to Claude and click **Connect** again.
+  </Accordion>
+  <Accordion title="How do I disconnect?">
+    Ask Claude to cancel your scheduled posts first. Disconnecting the connector or ending your plan doesn't cancel them. Then open the connector in **Customize → Connectors** and click **Disconnect**. Your social accounts stay connected to Ryze until you disconnect them in **Integrations**.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Email [support@get-ryze.ai](mailto:support@get-ryze.ai).
