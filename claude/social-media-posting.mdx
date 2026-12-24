@@ -11,7 +11,7 @@ The main Ryze connector is separate and covers more platforms. You don't need it
 ## Before you start
 
 - **Claude**: any plan works. Free allows one custom connector.
-- **Ryze**: you need an active [plan or trial](/plans/overview) to read and publish posts. Without one, you can still connect your accounts. Each request counts toward your plan's included calls, then uses [Ryze credits](/agent/credits#through-claude-or-chatgpt). The Agentic, Local and Social packages include no calls, so they use credits from the start.
+- **Ryze**: you need an active [plan or trial](/plans/overview) to read and publish posts. Without one, you can still connect your accounts. Each step Claude takes to read or publish uses one of your plan's included calls, then [Ryze credits](/agent/credits#through-claude-or-chatgpt). On their own, the Agentic, Local and Social packages include no calls and use credits from the start.
 - **Social accounts**: Instagram must be a Business or Creator account. Facebook must be a Page you manage, not a personal profile. Threads must belong to an Instagram Business or Creator account.
 
 ## Add the connector to Claude
@@ -86,7 +86,7 @@ The connector doesn't ask you to confirm. To have Claude ask first, open the con
 - **A third-party publishing service** connects Ryze to the six networks. It keeps the access you give to your social accounts. It receives your account details, photos, videos, posts and their results, including posts you published outside Ryze. The network's permission screen may show this service's name instead of Ryze.
 - **The social network** receives the posts you publish.
 
-Connected accounts belong to your Ryze workspace. Disconnecting the connector in Claude doesn't disconnect them or cancel scheduled posts. Cancel the posts first, then disconnect the accounts in Ryze, under **Integrations**. See the [Ryze privacy policy](https://www.get-ryze.ai/privacy).
+Connected accounts belong to your Ryze workspace. Disconnecting the connector in Claude, or ending your plan, doesn't cancel scheduled posts. Ask Claude to cancel them first. Your accounts stay connected until you disconnect them in Ryze, under **Integrations**. See the [Ryze privacy policy](https://www.get-ryze.ai/privacy).
 
 ## Try it
 
@@ -100,13 +100,13 @@ Connected accounts belong to your Ryze workspace. Disconnecting the connector in
 
 ## Troubleshooting
 
-- **No active plan, or out of credits**: open the link Claude shows, then ask again.
+- **No active plan, or out of credits**: open the link Claude shows, then ask again. If there's no link, ask the organization owner to raise the credit cap.
 - **Account not connected**: ask Claude for a link. With several workspaces, name the right one.
 - **Wrong account**: with several accounts on one network, name the one you want.
 - **Photo or video doesn't work**: the link must start with `https`, work without signing in and open the file itself.
-- **Not sure a post went out**: ask Claude to list your recent posts before you try again, so it isn't published twice.
+- **Not sure a post went out**: ask Claude to list your recent posts before you try again, so it isn't published twice. Check scheduled posts the same way, because you don't get an alert if one fails.
 - **Scheduled post missing in Ryze**: posts scheduled from Claude don't show in the Ryze Social calendar. Ask Claude to list them.
 - **Can't publish, delete or connect accounts**: you need the [Edit or Admin role](/workspaces/invite-teammates#roles) in Ryze. Ask a workspace admin.
-- **"Invalid or expired state"**: you have 10 minutes to finish signing in. Click **Connect** in Claude again.
+- **"Invalid or expired state"**: you have 10 minutes to sign in, connect accounts and click **Allow**. Click **Connect** in Claude again.
 
 For help, or to report a security concern, email [support@get-ryze.ai](mailto:support@get-ryze.ai).
