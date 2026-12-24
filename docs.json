@@ -53,10 +53,10 @@
             "group": "MCP",
             "pages": [
               "claude/connect",
+              "claude/social-media-posting",
               "chatgpt/connect",
               "grok/connect",
               "muse/connect",
-              "claude/social-media-posting",
               "claude/permissions",
               "claude/faq",
               "agent-api"
