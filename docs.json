@@ -53,6 +53,7 @@
             "group": "MCP",
             "pages": [
               "claude/connect",
+              "claude/meta-ad-library",
               "chatgpt/connect",
               "grok/connect",
               "muse/connect",

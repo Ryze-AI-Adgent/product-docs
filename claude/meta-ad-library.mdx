@@ -1,0 +1,109 @@
+---
+title: "Meta Ad Library by Ryze AI: connector for Claude"
+sidebarTitle: "Claude: Meta Ad Library"
+description: "Add the Meta Ad Library by Ryze AI connector to Claude to manage your own Google Ads and Meta Ads accounts and look up competitors' public ads. Setup, access and limits."
+---
+
+Meta Ad Library by Ryze AI lets Claude report on your own Google Ads and Meta Ads accounts and change them when you ask. It can also look up competitors' public Facebook and Instagram ads. Ryze AI makes this connector, not Meta.
+
+The [main Ryze connector](/claude/connect) is separate. Choose it if you want Claude to use everything you connect in Ryze. Choose this one if you only need Google Ads, Meta Ads and competitors' ads.
+
+## Before you start
+
+- **Claude**: any plan works. Free allows one custom connector.
+- **Ryze**: you need an active [plan or trial](/plans/overview). Without one, Claude can only list your workspaces and connected accounts, and help you connect more.
+- **Credits**: each ad search uses [Ryze credits](/agent/credits#through-claude-or-chatgpt). Requests to your own ad accounts use them only after your plan's included calls, and some plans include none.
+- **Google or Meta**: use a login that has access to your ad account. You don't need one to look up competitors' ads.
+
+## Add the connector to Claude
+
+Server URL:
+
+```
+https://adlibrary.get-ryze.ai/mcp
+```
+
+<Steps>
+  <Step title="Add a custom connector">
+    Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors), click **Add** and choose **Add custom connector**. On Team and Enterprise plans, an Owner [adds it for everyone](https://claude.ai/admin-settings/connectors), and you start at step 3.
+  </Step>
+  <Step title="Paste the server URL">
+    Paste the URL above and click **Continue**. If Claude asks for a name, enter `Meta Ad Library by Ryze AI`. Leave the other settings as they are and click **Add**.
+  </Step>
+  <Step title="Connect and sign in">
+    Click **Connect**, then sign in to Ryze. New to Ryze? Enter your email, type the code we send you, add your website and click **Finish setup**.
+  </Step>
+  <Step title="Allow access">
+    On **Allow access to your Ryze data**, connect your ad accounts if you like, then click **Allow**. If you have several workspaces, first check **Workspaces**: one is already selected, and you can choose up to 20. Then start a new chat in Claude.
+  </Step>
+</Steps>
+
+## Connect your ad accounts
+
+Connect Google Ads or Meta Ads in one of three ways:
+
+- **While you connect**: use **Connect your accounts** before you click **Allow**. It shows only with one workspace selected.
+- **In a chat**: ask Claude for a link and open it.
+- **In Ryze**: under **Integrations**. See [Google Ads](/integrations/google-ads) and [Meta Ads](/integrations/meta-ads).
+
+You don't need to add the connector again.
+
+<Warning>
+A link from a chat works once and expires after 24 hours. Anyone who has it can add an account to your workspace without signing in to Ryze.
+</Warning>
+
+## What Claude can do
+
+**Read**
+
+- **Your ad accounts**: campaigns, ads, keywords, audiences, results and change history. This can include personal data, such as teammates' emails or, where Meta allows it, lead form answers.
+- **Competitors' ads**: text, images or videos, landing pages and dates, but not spend, reach or targeting. Results can be incomplete or up to three days old.
+
+**Create, change and delete** (only what your logins can manage)
+
+- Create and edit campaigns, budgets, bids, targeting, ads and audiences.
+- Upload images from a public web address, and apply Google Ads recommendations.
+- Add people's contact details to Meta audiences.
+- Delete campaigns, ads and other items, plus Meta audiences.
+- On Meta, change or delete other things too, such as Instagram comments, lead forms and product catalogs.
+
+<Warning>
+Changes go live right away:
+
+- Turning on a campaign, raising a budget or bid, or applying a recommendation can increase your ad spend.
+- A new campaign can start active. Ask Claude to create it paused.
+- A deleted campaign, or an archived Meta one, can't be turned back on. If you might need it again, pause it instead.
+- Some edits also remove what they replace, such as an ad's old headlines.
+</Warning>
+
+Ryze doesn't ask you to confirm. To have Claude ask first, open this connector in **Customize → Connectors** and set its write and delete tools to **Always ask**. If you don't have that option, choose **Needs approval** and switch the chat from **Auto** to **Manual**.
+
+## Where your data goes
+
+- **Ryze** runs and logs each request from Claude, including the details you give it.
+- **Google Ads and Meta Ads** requests go from Ryze directly to Google and Meta.
+- **Competitors' ads** are collected from the public Meta Ad Library by a third-party provider, not through Meta's official API. The provider receives what you search for, such as a website, Facebook Page or keyword.
+
+Connected accounts belong to your Ryze workspace. Disconnecting the connector in Claude doesn't disconnect them. Do that in Ryze, under **Integrations**. The [Ryze privacy policy](https://www.get-ryze.ai/privacy) lists our providers and how long data is kept.
+
+## Try it
+
+> Compare my Google Ads and Meta Ads spend and conversions for the last 7 days.
+
+> Which of my Meta ads had the best return on ad spend in the last 30 days?
+
+> What image ads is competitor.com running in the US? Show the longest-running first.
+
+> Pause my "Summer sale" campaign in Google Ads. Show me the change before you make it.
+
+## Troubleshooting
+
+- **No active plan, or it has ended**: if you already pay for Ryze, your plan may not cover this workspace. Ask your organization's owner to check **Organization Settings → Billing** before you open the link Claude shows, because it can start a new subscription.
+- **Ad account not found**: check that it's connected under **Integrations** and that the login you used can open it. With several workspaces, name the right one.
+- **No ads found**: by default Claude looks for active image ads in the US. Ask for another country or for videos, or give it both the website and the brand's Facebook name.
+- **Image not uploaded**: give Claude a public link to the image. Files attached to the chat can't be uploaded.
+- **Can't make changes or connect accounts**: you need the [Edit or Admin role](/workspaces/invite-teammates#roles) in Ryze. Ask a workspace admin.
+- **"The result is unknown"**: the change may already be live. Ask Claude to check before you repeat it.
+- **"Invalid or expired state"**: sign-in took more than 10 minutes. Go back to Claude and click **Connect** again.
+
+For help, or to report a security concern, email [support@get-ryze.ai](mailto:support@get-ryze.ai).
