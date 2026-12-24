@@ -53,6 +53,7 @@
             "group": "MCP",
             "pages": [
               "claude/connect",
+              "claude/local-seo",
               "chatgpt/connect",
               "grok/connect",
               "muse/connect",
