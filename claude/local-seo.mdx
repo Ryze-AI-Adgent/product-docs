@@ -1,0 +1,119 @@
+---
+title: "Local SEO connector for Claude"
+sidebarTitle: "Claude: Local SEO"
+description: "Let Claude manage your Google Business Profile and read your Google Analytics and Google Ads data."
+---
+
+This connector (an add-on for Claude) lets Claude read and update your Google Business Profile. Claude can also read, but not change, your Google Analytics 4 and Google Ads data. The main Ryze connector is separate: it covers more platforms and can change ads. You don't need it to use this one.
+
+Claude can also look up Google Search and Maps results, keywords and competitors.
+
+## Before you start
+
+- **Claude**: any plan. Free allows one custom connector.
+- **Ryze**: the company behind this connector. It's paid: you need an active [plan or trial](/plans/overview). Your business in Ryze is called a workspace.
+- **Google**: an account with access to your Business Profile, Analytics or Ads.
+
+## Add the connector
+
+Server URL:
+
+```
+https://localseo.get-ryze.ai/mcp
+```
+
+<Steps>
+  <Step title="Add a custom connector">
+    Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors), click **Add** and choose **Add custom connector**.
+
+    On Team and Enterprise, an Owner adds it for everyone in [Organization settings → Connectors](https://claude.ai/admin-settings/connectors) with **Add → Custom → Web**, and pastes the URL as in step 2. Each member then finds it in [their connectors](https://claude.ai/customize/connectors/yours) and starts at step 3.
+  </Step>
+  <Step title="Paste the URL">
+    Paste the server URL above and click **Continue**. If asked, name it `Local SEO by Ryze AI`. Click **Add**. No API key or client ID needed.
+  </Step>
+  <Step title="Sign in">
+    Next to **Local SEO by Ryze AI**, click **Connect** and sign in to Ryze. New here? Enter your email, the emailed code and your website, then click **Finish setup**.
+  </Step>
+  <Step title="Allow access">
+    With several workspaces, choose up to 20. Link Google under **Connect your accounts** (shown with one workspace selected and the Edit or Admin role). Click **Allow**.
+  </Step>
+  <Step title="Make Claude ask before changes">
+    The connector doesn't ask you to confirm. To have Claude ask first, open the connector in **Customize → Connectors** and, under **Tool permissions**, set write and delete tools to **Always ask**. If you don't see that option, choose **Needs approval** and keep Claude in **Manual** mode: in **Auto** mode, **Needs approval** doesn't always make Claude ask.
+
+    Then start a new chat.
+  </Step>
+</Steps>
+
+## Link your Google accounts
+
+Skipped this in step 4? Ask Claude for a link, or open **Integrations** in Ryze. No need to re-add the connector.
+
+Tick every permission on Google's screen. For Business Profile, it may name the third-party connection service Ryze uses, not Ryze. That's expected. If Ryze asks, choose your **Location** or **Property** and click **Save**.
+
+Step 4 doesn't ask. If your Google account has several Business Profile locations, open **Integrations** in Ryze within 15 minutes of linking and save a **Location** there. Each link covers one location.
+
+Claude can read every Analytics property and ad account your Google login can open, not only those you choose. Google Ads has no read-only permission, so you give Ryze full access. This connector still can't change your ads.
+
+Workspace members, the Ryze app and other Ryze connectors can also use linked accounts. Members with the Edit or Admin role can change your ads through the Ryze app or the main Ryze connector.
+
+<Warning>
+A link from Claude works once and expires in 24 hours. Don't share it: anyone with it can add an account to your workspace without a Ryze sign-in.
+</Warning>
+
+## What Claude can do
+
+**Read**
+
+- **Google Business Profile**: listing details, attributes, reviews, published posts, photos, videos, performance and search keywords.
+- **Google Analytics 4**: reports, realtime data and property settings.
+- **Google Ads**: reports, recommendations, keyword ideas, change history with user emails, leads with contact details, plus messages and call recordings from Local Services Ads.
+- **Search data**: Google Search and Maps results, business listings, keywords, competitors, backlinks and page checks. Needs no linked account. Each lookup uses credits.
+
+**Publish, change and delete** (Business Profile only)
+
+- Publish or schedule posts, reply to reviews, add photos from a public web address.
+- Edit listing details such as hours, description, categories, phone, website, attributes and open or closed status.
+- Delete published posts.
+
+<Warning>
+Changes are public. This connector can't undo them:
+
+- Deleted posts can't be restored.
+- Scheduled posts can't be listed or canceled here, so check text and time first.
+- Photos and replies can't be deleted here. A new reply replaces the old one.
+- New hours, phone numbers or categories replace the whole list.
+</Warning>
+
+**Costs**: calls to linked accounts use your plan's included calls (some packages have none), then [credits](/agent/credits#through-claude-or-chatgpt). With auto top-up, a low balance charges your saved card. Listing workspaces and linking accounts is free.
+
+## Where your data goes
+
+- **Ryze** logs each request with its text, keeps large results up to a day, and syncs data from linked accounts. See the [privacy policy](https://www.get-ryze.ai/privacy).
+- **Business Profile**: what you read, publish and change goes through the third-party connection service, not straight to Google.
+- **Analytics and Ads**: Ryze contacts Google directly.
+- **Search lookups**: keywords, places, domains and page addresses go to a third-party search data provider.
+
+Disconnecting in Claude doesn't unlink accounts. Do that in Ryze under **Integrations**. For Analytics and Ads, also remove Ryze from your [Google Account's third-party connections](https://myaccount.google.com/connections).
+
+## Try it
+
+> List my Google reviews that have no reply yet and draft a reply to each. Publish a reply only after I approve its text.
+
+> Compare my Business Profile calls, direction requests and website clicks for the last two months.
+
+> How much did each Google Ads campaign spend last month, and how many key events did Google Analytics record from paid search in the same period?
+
+> Which businesses come up first on Google Maps for "emergency plumber" in Austin, Texas?
+
+## Troubleshooting
+
+- **No plan or credits**: open the link Claude shows. No link? Ask your organization owner.
+- **Account not connected**: ask Claude for a new link. With several workspaces, name the right one.
+- **No location is selected**: in Ryze, save a **Location** under **Integrations**, or reconnect.
+- **No performance data**: Google shares it only for verified listings, 2–3 days late.
+- **Can't publish, delete or link**: you need the [Edit or Admin role](/workspaces/invite-teammates#roles). Ask a workspace admin.
+- **Totals look too low**: large results are cut. Ask for a shorter period or fewer fields.
+- **"The result is unknown"**: the change may be saved. Ask Claude to check before repeating. It can't see scheduled posts, so wait until the planned time has passed. New posts can take 24–48 hours to appear on Google.
+- **"Invalid or expired state"**: you have 10 minutes to sign in, link accounts and click **Allow**. Click **Connect** in Claude again.
+
+For help or security concerns, email [support@get-ryze.ai](mailto:support@get-ryze.ai).
