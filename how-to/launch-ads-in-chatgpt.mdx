@@ -12,7 +12,7 @@ import { RunInRyze } from "/snippets/run-in-ryze.jsx";
 
 ## Short answer
 
-Sign up at [ads.openai.com](https://ads.openai.com/), create an API key and connect **OpenAI Ads** in Ryze **Integrations**. Set the approvals button to **Writes**, ask the agent to plan a campaign, and it proposes ad groups, ads, a bid, a total budget and one conversion event. After you approve, it creates everything **paused** in your OpenAI Ads account. Two weeks later, ask for spend, purchases and ROAS by ad group.
+Sign up at [ads.openai.com](https://ads.openai.com/), create an API key and connect **OpenAI Ads** in Ryze **Integrations**. Set **Before the agent acts** to **Ask before changes** in **Workspace Settings → Agent**, ask the agent to plan a campaign, and it proposes ad groups, ads, a bid, a total budget and one conversion event. After you approve, it creates everything **paused** in your OpenAI Ads account. Two weeks later, ask for spend, purchases and ROAS by ad group.
 
 <CardGroup cols={3}>
   <Card title="1. Connect" icon="plug">
@@ -52,7 +52,7 @@ ChatGPT ads reach people while they are asking about a product or a problem, so 
     Buying ChatGPT inventory through Thrad instead? Connect **Thrad** the same way with a key from **Settings → API keys** in the Thrad Platform — see [Connect Thrad](/integrations/thrads). The rest of this workflow works the same.
   </Step>
   <Step title="Make the agent ask before it builds anything">
-    At the bottom of the message box on **Home**, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. The button then shows **Writes**: the agent reads OpenAI Ads freely but stops before it creates, changes or archives anything. See [Tool approvals](/agent/chat#tool-approvals).
+    Open **Workspace Settings → Agent** and set **Before the agent acts** to **Ask before changes** (the default is **Don't ask**). The agent then reads OpenAI Ads freely but stops before it creates, changes or archives anything. See [Tool approvals](/agent/chat#tool-approvals).
   </Step>
   <Step title="Ask for a campaign plan">
     There's no ready template for ChatGPT ads yet, so ask in your own words on **Home**. Name your goal — Purchase, Lead, Sign up, Start trial and the other goals each map to one OpenAI Ads conversion event. The agent reads your site and your ad account and proposes ad groups, three ads for each (title, text, image and link), a max bid, a total budget and the conversion event. Nothing is built yet.
@@ -66,7 +66,7 @@ ChatGPT ads reach people while they are asking about a product or a problem, so 
     Correct anything in plain words — "only the gift sets", "send clicks to the collection page", "keep it under $500". The agent rewrites the plan before it builds.
   </Step>
   <Step title="Approve the build">
-    Say "create it paused". Because the button is on **Writes**, the agent lists what it will create — the campaign, the ad groups, the ads and the product images it uploads — and stops above the message box with **Agent wants to run N tools**. Click **Review** to see each call, then **Approve all**, or **Deny all** to stop.
+    Say "create it paused". Because changes need your approval, the agent lists what it will create — the campaign, the ad groups, the ads and the product images it uploads — and stops above the message box with **Agent wants to run N tools**. Click **Review** to see each call, then **Approve all**, or **Deny all** to stop.
 
     <Frame caption="The agent waits for your approval before it writes to OpenAI Ads">
       <img src="/images/how-to/chatgptads-approve.png" alt="Agent reply listing a campaign with a $900 budget, three ad groups, nine ads and everything paused, with the approval bar showing Review, Deny all and Approve all" />
@@ -89,7 +89,7 @@ ChatGPT ads reach people while they are asking about a product or a problem, so 
 
 ## Approvals and autopilot
 
-- **What changes:** only what you approve while the button is on **Writes**. Ask for everything to be created paused, and nothing spends until it's activated.
+- **What changes:** only what you approve while **Before the agent acts** is on **Ask before changes**. Ask for everything to be created paused, and nothing spends until it's activated.
 - **Undo:** pause any campaign, ad group or ad in the Ads Manager or ask the agent to — pausing can be reversed. OpenAI Ads has no delete: removing something archives it, and archived objects can't be restored, so pause rather than remove.
 - **Repeat the check:** after the first results, ask the agent to run the same report every week. It becomes an [automation](/agent/schedules) that sends the result by email or Slack; changes it proposes still need your approval.
 - **See ChatGPT next to other channels:** OpenAI Ads spend, clicks and results show up on the **Ads Performance** dashboard — see [Analytics dashboards](/analytics/performance).
@@ -108,7 +108,7 @@ ChatGPT ads reach people while they are asking about a product or a problem, so 
 - **The agent asks which ad account to use.** Several are connected. Answer in chat, or set an [agent default account](/integrations/multiple-accounts#agent-default-accounts).
 - **Conversions show zero.** The campaign has no conversion event, or the event doesn't fire on your site. Ask the agent to list your conversion events and which campaign each is attached to — and see [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
 - **A Thrad campaign stays paused.** New Thrad campaigns go into review first and start only after approval; Thrad also needs a default card in its billing before a campaign can be created.
-- **It built something without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete** for next time.
+- **It built something without asking.** **Before the agent acts** is on **Don't ask**. Switch it to **Ask before changes** in **Workspace Settings → Agent** for next time.
 
 ## FAQ
 

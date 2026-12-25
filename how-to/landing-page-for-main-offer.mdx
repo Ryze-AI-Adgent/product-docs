@@ -66,7 +66,7 @@ A high-converting landing page sells one offer to one kind of buyer and asks for
     <RunInRyze label="Or ask in your own words" prompt="Write a landing page for my main offer for people who click my Google Ads. Use the promise from my best-performing ads in the headline, take the proof from my site, and show me the outline first." />
   </Step>
   <Step title="Let the agent ask before it changes your site">
-    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. The button then shows **Writes**: the agent reads freely but asks before it creates or changes anything. See [Tool approvals](/agent/chat#tool-approvals).
+    Open **Workspace Settings → Agent** and set **Before the agent acts** to **Ask before changes** (the default is **Don't ask**). The agent then reads freely but asks before it creates or changes anything. See [Tool approvals](/agent/chat#tool-approvals).
   </Step>
   <Step title="Get the full copy and the draft page">
     Reply in the panel — for example, *“Looks good. Write the full copy and create it as a draft page in WordPress.”* Approve the request when it appears above the message box.
@@ -92,7 +92,7 @@ A high-converting landing page sells one offer to one kind of buyer and asks for
 
 ## Approvals and autopilot
 
-With the approvals button on **Writes**, nothing in your site is created or changed until you click **Approve**. On **Skip**, the agent acts on its own — so switch before you ask for the page. Publishing is a separate step you control.
+With **Before the agent acts** set to **Ask before changes**, nothing in your site is created or changed until you click **Approve**. With **Don't ask**, the agent acts on its own — so switch before you ask for the page. Publishing is a separate step you control.
 
 A landing page isn't a repeating task. What's worth putting on a schedule is the check: set **Weekly site and funnel report** on Templates to **Every week** to see visits, conversions and top landing pages against the week before. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack.
 
@@ -108,7 +108,7 @@ A landing page isn't a repeating task. What's worth putting on a schedule is the
 - **The offer in the one-liner is wrong.** Your site doesn't say it clearly — which is worth fixing too. Tell the agent the offer in one sentence and ask it to rebuild the outline.
 - **The agent pasted copy instead of creating the page.** Your site isn't connected through WordPress, Shopify or GitHub, or the connection can't write. Connect one, or paste the copy into your builder.
 - **WordPress says "Sorry, you are not allowed to…".** The connected user's role is too low to create pages. Reconnect WordPress with an administrator account.
-- **The page went live straight away.** You didn't ask for a draft, and the approvals button was on **Skip**. Unpublish it in your site and switch to **Approve write & delete**.
+- **The page went live straight away.** You didn't ask for a draft, and **Before the agent acts** was on **Don't ask**. Unpublish it in your site and switch to **Ask before changes**.
 
 ## FAQ
 

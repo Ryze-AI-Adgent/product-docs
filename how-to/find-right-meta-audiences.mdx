@@ -43,7 +43,7 @@ Most Meta accounts don't need more audiences. They need to know which ones actua
     Audiences built from your site only fill up if Meta receives your events. Not sure it does? Follow [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking) first; if events are missing, add the **Meta Ads** destination in [Ryze Pixel](/paid-ads/ryze-pixel).
   </Step>
   <Step title="Ask before anything is created">
-    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. The button shows **Writes**: the agent reads freely but asks before it creates an audience or an ad set. See [Tool approvals](/agent/chat#tool-approvals).
+    Open **Workspace Settings → Agent** and set **Before the agent acts** to **Ask before changes** (the default is **Don't ask**). The agent then reads freely but asks before it creates an audience or an ad set. See [Tool approvals](/agent/chat#tool-approvals).
   </Step>
   <Step title="Start Create audience plan">
     On **Home** (or in a **New chat**), click **Launch a campaign** under the message box. In **Campaign playbooks to start from**, click **Create audience plan** — its prompt goes into the message box. Edit it if you like, then send.
@@ -71,7 +71,7 @@ Most Meta accounts don't need more audiences. They need to know which ones actua
     <RunInRyze label="Or ask in your own words" prompt="Which of my Meta audiences bring purchases at the lowest cost? Compare my prospecting ad sets by audience type — broad, lookalike and interests — over the last 90 days, and tell me which one to put more budget into and which to stop." />
   </Step>
   <Step title="Approve the build">
-    Reply "yes". Because approvals are on **Writes**, you see **Agent wants to run N tools** — click **Review** to check each call, or **Approve all**. The agent creates the lookalike, the campaign and one ad set per audience with the exclusions, all paused. It sets **Advantage+ audience** on or off explicitly on every ad set it creates, so you know which targeting is a hard limit.
+    Reply "yes". Because changes need your approval, you see **Agent wants to run N tools** — click **Review** to check each call, or **Approve all**. The agent creates the lookalike, the campaign and one ad set per audience with the exclusions, all paused. It sets **Advantage+ audience** on or off explicitly on every ad set it creates, so you know which targeting is a hard limit.
 
     <Frame caption="The agent asks before it creates anything in Meta">
       <img src="/images/how-to/audiences-approve.png" alt="Chat listing the lookalike, campaign, three ad sets and ads to create, with Review, Deny all and Approve all" />
@@ -98,7 +98,7 @@ Most Meta accounts don't need more audiences. They need to know which ones actua
 
 ## Approvals and autopilot
 
-- On **Writes**, every audience, ad set and change waits for your click. On **Skip**, the agent acts on its own — fine once you trust it, not for the first test.
+- With **Ask before changes**, every audience, ad set and change waits for your click. With **Don't ask**, the agent acts on its own — fine once you trust it, not for the first test.
 - Click **Every month** on **Stop my ad sets bidding against each other** to make it repeat. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack; the card then shows **Active** and **Manage**.
 - When a test has a winner, **Scale my winning campaign** in **Templates → Ads** raises its budget safely and widens the audience.
 
@@ -114,7 +114,7 @@ Most Meta accounts don't need more audiences. They need to know which ones actua
 - **The audiences are tiny or empty.** Meta isn't receiving your site events. Check them with [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking) and add the Meta destination in [Ryze Pixel](/paid-ads/ryze-pixel).
 - **The agent can't create anything.** Your Meta connection needs Admin access on the ad account — see [Meta Ads](/integrations/meta-ads).
 - **You asked for a saved audience.** Ryze can't create saved audiences in Meta. The agent puts the same targeting on the ad set itself, which works the same for delivery.
-- **The agent created things without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete**.
+- **The agent created things without asking.** **Before the agent acts** is on **Don't ask**. Switch it to **Ask before changes** in **Workspace Settings → Agent**.
 
 ## FAQ
 

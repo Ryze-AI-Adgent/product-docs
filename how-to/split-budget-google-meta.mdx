@@ -68,10 +68,10 @@ Google and Meta each count the same sale when a buyer touched both, so their own
     <RunInRyze label="Or ask in your own words" prompt="I spend about $9,000 a month on Google and Meta. How should I split it next month? Use my store's orders, not what each platform claims, show which campaigns can take more money and which should give some back, and change nothing yet." />
   </Step>
   <Step title="Approve the budget changes">
-    Set the approvals button in the message box to **Approve write & delete**, then tell the agent to apply the plan. It changes daily budgets in Google Ads and Meta directly, and asks first: **Agent wants to run 4 tools** appears above the message box. Click **Review** to see each change, then **Approve all** or **Deny all** — or approve them one by one.
+    Set **Before the agent acts** to **Ask before changes** in **Workspace Settings → Agent**, then tell the agent to apply the plan. It changes daily budgets in Google Ads and Meta directly, and asks first: **Agent wants to run 4 tools** appears above the message box. Click **Review** to see each change, then **Approve all** or **Deny all** — or approve them one by one.
 
-    <Frame caption="With Writes on, every budget change waits for your approval">
-      <img src="/images/how-to/split-approve.png" alt="Chat with the Writes approval mode and a panel Agent wants to run 4 tools with Review, Deny all and Approve all" />
+    <Frame caption="With Ask before changes on, every budget change waits for your approval">
+      <img src="/images/how-to/split-approve.png" alt="Chat with the panel Agent wants to run 4 tools with Review, Deny all and Approve all" />
     </Frame>
 
     Move money in steps. A budget change of more than about 20% at once restarts learning on both platforms and makes results noisy for several days. To grow the campaign that wins, see [How to scale your ad budget without raising CPA with Ryze](/how-to/scale-ad-budget-without-raising-cpa).
@@ -87,7 +87,7 @@ Google and Meta each count the same sale when a buyer touched both, so their own
 
 ## Approvals and autopilot
 
-Templates only read your accounts. Budget changes depend on the approvals button in the message box: **Skip** lets the agent act on its own, **Approve write & delete** asks before every change — see [Tool approvals](/agent/chat#tool-approvals). For budgets, **Approve write & delete** is the safer choice. To undo a change, ask the agent to put the old budget back.
+Templates only read your accounts. Budget changes depend on **Before the agent acts** in **Workspace Settings → Agent**: **Don't ask** lets the agent act on its own, **Ask before changes** asks before every change — see [Tool approvals](/agent/chat#tool-approvals). For budgets, **Ask before changes** is the safer choice. To undo a change, ask the agent to put the old budget back.
 
 Ryze's background checks also watch both accounts. A campaign that converts well and runs out of budget, or one that spends with no sales, arrives on **Home → Needs you** as a proposal with evidence; **Approve**, **Reject** or **Revert** it there — see [Inbox and approvals](/agent/approvals). Scheduled templates run as [automations](/agent/schedules) and send the result by email or Slack.
 

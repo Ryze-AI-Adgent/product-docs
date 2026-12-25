@@ -65,7 +65,7 @@ Average order value is revenue divided by orders, and it grows when more orders 
     <RunInRyze label="Or ask in your own words" prompt="What's my average order value for the last 90 days, and which products do customers most often buy together? Suggest two bundles and a free-shipping threshold just above my typical order, with the expected lift of each." />
   </Step>
   <Step title="Approve what goes into your store">
-    Reply with the ideas you want. Before writing anything, the agent lists exactly what it will change — for example, a new bundle product and a "Complete the set" line on product pages. With the approvals button in the message box on **Writes**, you then click **Approve all**, or **Review** to go through each change.
+    Reply with the ideas you want. Before writing anything, the agent lists exactly what it will change — for example, a new bundle product and a "Complete the set" line on product pages. With **Before the agent acts** set to **Ask before changes**, you then click **Approve all**, or **Review** to go through each change.
 
     <Frame caption="The agent lists the store changes and waits for approval">
       <img src="/images/how-to/aov-approve.png" alt="Agent panel listing a new bundle product and an add-on line on mug pages, with Agent wants to run 2 tools and Approve all" />
@@ -84,7 +84,7 @@ Average order value is revenue divided by orders, and it grows when more orders 
 
 ## Approvals and autopilot
 
-Nothing changes in your store until you say so. The template ends with "Set up in the store only what I approve", and in chat the approvals button decides the rest: **Skip** lets the agent act on its own, **Writes** (**Approve write & delete**) asks before every change. See [Tool approvals](/agent/chat#tool-approvals).
+Nothing changes in your store until you say so. The template ends with "Set up in the store only what I approve", and in chat **Before the agent acts** decides the rest: **Don't ask** lets the agent act on its own, **Ask before changes** asks before every change. See [Tool approvals](/agent/chat#tool-approvals).
 
 **Raise my average order** is a one-off task. To revisit it regularly, open its **Run** menu and pick **Every month** under **Repeat** — each run looks at your latest orders and proposes what to try next. The **Weekly store report** arrives by email or Slack; recipients are set on the automation, see [Automations](/agent/schedules).
 

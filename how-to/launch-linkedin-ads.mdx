@@ -12,7 +12,7 @@ import { RunInRyze } from "/snippets/run-in-ryze.jsx";
 
 ## Short answer
 
-Connect LinkedIn Ads in **Integrations**, set the approvals button to **Writes**, and run the **Launch a LinkedIn campaign** template from **Automations → Templates → SaaS**. The agent reads your site, proposes who to target by job title, seniority and company size, writes three ads with a Lead Gen form or demo page, and builds everything as a **draft** in Campaign Manager only after you approve. Two weeks later, ask for cost per lead by audience and a conversion tracking check.
+Connect LinkedIn Ads in **Integrations**, set **Before the agent acts** to **Ask before changes** in **Workspace Settings → Agent**, and run the **Launch a LinkedIn campaign** template from **Automations → Templates → SaaS**. The agent reads your site, proposes who to target by job title, seniority and company size, writes three ads with a Lead Gen form or demo page, and builds everything as a **draft** in Campaign Manager only after you approve. Two weeks later, ask for cost per lead by audience and a conversion tracking check.
 
 <CardGroup cols={3}>
   <Card title="1. Connect" icon="plug">
@@ -43,7 +43,7 @@ LinkedIn clicks cost more than on Google or Meta, but you can reach people by jo
     Open **Integrations** in the sidebar, pick **Advertising** and click **Connect** on **LinkedIn Ads**. Sign in with the LinkedIn login that has access to your ad accounts in Campaign Manager and approve every permission. Ryze sees every ad account that login can reach — choose the one the agent uses by default under [Agent default accounts](/integrations/multiple-accounts#agent-default-accounts), or name it in your message.
   </Step>
   <Step title="Make the agent ask before it builds anything">
-    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. The button then shows **Writes**: the agent reads LinkedIn Ads freely but stops before it creates, edits or deletes anything. See [Tool approvals](/agent/chat#tool-approvals).
+    Open **Workspace Settings → Agent** and set **Before the agent acts** to **Ask before changes** (the default is **Don't ask**). The agent then reads LinkedIn Ads freely but stops before it creates, edits or deletes anything. See [Tool approvals](/agent/chat#tool-approvals).
   </Step>
   <Step title="Run the LinkedIn template">
     Open **Automations** in the sidebar and click **Templates**. In the banner at the top, find **Pipeline that turns into revenue** and click **Explore 21 tasks** — that's the **SaaS** collection. Pick the **Ads** chip, click the arrow on **Run** on **Launch a LinkedIn campaign** and choose **Run once**.
@@ -66,7 +66,7 @@ LinkedIn clicks cost more than on Google or Meta, but you can reach people by jo
     <RunInRyze label="Or ask in your own words" prompt="Plan a LinkedIn Ads campaign for my offer. Take the ideal customer from my site and propose targeting by job title, seniority and company size, three ads with a Lead Gen form, and a daily budget. Build nothing until I approve the plan." />
   </Step>
   <Step title="Approve the draft">
-    Say "build it as a draft". Because the button is on **Writes**, the agent lists what it will create — the campaign group, the campaigns, the Lead Gen form and the ads — and stops above the message box with **Agent wants to run N tools**. Click **Review** to see each change, then **Approve all**, or **Deny all** to stop.
+    Say "build it as a draft". Because changes need your approval, the agent lists what it will create — the campaign group, the campaigns, the Lead Gen form and the ads — and stops above the message box with **Agent wants to run N tools**. Click **Review** to see each change, then **Approve all**, or **Deny all** to stop.
 
     <Frame caption="The agent waits for your approval before it writes to LinkedIn Ads">
       <img src="/images/how-to/linkedin-approve.png" alt="Agent reply listing a campaign group, three campaigns, a Lead Gen form and single-image ads, with the approval bar showing Review, Deny all and Approve all" />
@@ -89,7 +89,7 @@ LinkedIn clicks cost more than on Google or Meta, but you can reach people by jo
 
 ## Approvals and autopilot
 
-- **What changes:** only what you approve while the button is on **Writes**. New campaigns are built as drafts and don't spend until they're launched.
+- **What changes:** only what you approve while **Before the agent acts** is on **Ask before changes**. New campaigns are built as drafts and don't spend until they're launched.
 - **Undo:** pause anything in Campaign Manager, or ask the agent to pause it. Only draft campaigns can be deleted outright — a live campaign is paused instead.
 - **Repeat the check:** after the first results, ask the agent to run the same report every week. It becomes an [automation](/agent/schedules) that sends the result by email or Slack; changes it proposes still need your approval.
 - **See LinkedIn next to other channels:** spend, clicks and CPC from LinkedIn appear on the **Ads Performance** dashboard — see [Analytics dashboards](/analytics/performance).
@@ -106,7 +106,7 @@ LinkedIn clicks cost more than on Google or Meta, but you can reach people by jo
 - **The agent asks which ad account to use.** Several are connected. Answer in chat, or set an [agent default account](/integrations/multiple-accounts#agent-default-accounts).
 - **An ad account is missing.** The login you connected has no access to it in Campaign Manager. Ask the account owner to add you, or connect another login with **Add one more account** — see [Connect other ad platforms](/integrations/ad-platforms#troubleshooting-all-platforms).
 - **The card shows Reconnect needed.** LinkedIn revoked access, for example after a password change. Click **Reconnect** and sign in again.
-- **It built something without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete** for next time.
+- **It built something without asking.** **Before the agent acts** is on **Don't ask**. Switch it to **Ask before changes** in **Workspace Settings → Agent** for next time.
 - **Leads show up but website conversions are zero.** The LinkedIn Insight Tag isn't on your site, or the conversion rule points at the wrong page. The agent tells you which rule records nothing — add the tag in your site's code, or see [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
 
 ## FAQ

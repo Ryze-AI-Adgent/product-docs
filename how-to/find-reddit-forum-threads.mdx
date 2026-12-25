@@ -1,7 +1,7 @@
 ---
 title: "How to find Reddit and forum threads where buyers ask for a tool like yours with Ryze"
 sidebarTitle: "Find Reddit and forum threads"
-description: "Run the Find threads where buyers ask for a tool like mine template and Ryze searches Reddit and forums from the last 30 days, explains what each person needs and drafts a helpful reply in your voice — you post it yourself."
+description: "Ask Ryze in chat and it searches Reddit and forums from the last 30 days, explains what each person needs and drafts a helpful reply in your voice — you post it yourself."
 ---
 
 import { RunInRyze } from "/snippets/run-in-ryze.jsx";
@@ -12,13 +12,13 @@ import { RunInRyze } from "/snippets/run-in-ryze.jsx";
 
 ## Short answer
 
-Open the SaaS collection in **Templates** and run **Find threads where buyers ask for a tool like mine**. Ryze searches the web for Reddit and forum threads from the last 30 days where people ask for a tool like yours or complain about a competitor, and gives you the link, what the person needs and a reply drafted in your voice. It posts nothing — you reply from your own account. Set it to **Every month** to get a fresh list.
+Copy the prompt below into the **AI Marketer** chat. Ryze searches the web for Reddit and forum threads from the last 30 days where people ask for a tool like yours or complain about a competitor, and gives you the link, what the person needs and a reply drafted in your voice. It posts nothing — you reply from your own account. Ask for the same list every month and it becomes an automation.
 
 <CardGroup cols={3}>
-  <Card title="1. Open SaaS" icon="layer-group">
-    Templates → SaaS collection.
+  <Card title="1. Ask in chat" icon="message">
+    One prompt, no setup.
   </Card>
-  <Card title="2. Find threads" icon="magnifying-glass">
+  <Card title="2. Check the list" icon="magnifying-glass">
     Links, needs and draft replies.
   </Card>
   <Card title="3. Reply and repeat" icon="rotate">
@@ -34,55 +34,38 @@ Open the SaaS collection in **Templates** and run **Find threads where buyers as
 | Your website in the workspace | The agent learns what you sell and who it's for from your site | Yes |
 | [Slack](/integrations/slack) | To get the monthly list in a channel instead of email | Optional |
 
-The template card shows the OpenAI logo, but it doesn't need an OpenAI connection: the threads come from web search.
-
 ## Steps
 
 <Steps>
-  <Step title="Open the SaaS collection">
-    Open **Automations** in the sidebar and click **Templates**. A workspace set up as SaaS sees **Pipeline that turns into revenue** first in the banner; otherwise use the arrows. Click **Explore 21 tasks**.
+  <Step title="Ask Ryze to find the threads">
+    Open **AI Marketer** in the sidebar and send this prompt:
 
-    This template isn't in the main list or its search, only in the SaaS collection.
+    <RunInRyze label="Find the threads" prompt="Find Reddit and forum threads from the last 30 days where people ask for a tool like mine or complain about a competitor. Take what I sell and who it is for from my site. For each thread give me the link, what the person needs and a reply drafted in my voice that helps first and mentions my product only where it fits. Post nothing; I will reply myself." />
 
-    <Frame caption="Templates: the SaaS collection in the banner">
-      <img src="/images/how-to/threads-banner.png" alt="Templates page with the SaaS banner Pipeline that turns into revenue and the Explore 21 tasks button" />
-    </Frame>
-  </Step>
-  <Step title="Run Find threads where buyers ask for a tool like mine">
-    It's the first card in **What matters most**. Its main button is **Every month**. Click the arrow next to it and choose **Run once** to see the result now.
-
-    <Frame caption="Templates → SaaS: Run once is in the button's menu">
-      <img src="/images/how-to/threads-saas.png" alt="SaaS templates page, What matters most, Find threads where buyers ask for a tool like mine with the Run once menu open" />
-    </Frame>
-
-    The agent panel opens on the right. Ryze takes your product from your site, searches Reddit and forums for threads from the last 30 days and reads the ones that fit. It looks for two kinds of threads: people asking for a tool like yours, and people complaining about a competitor.
+    Ryze takes your product from your site, searches Reddit and forums for threads from the last 30 days and reads the ones that fit. It looks for two kinds of threads: people asking for a tool like yours, and people complaining about a competitor.
   </Step>
   <Step title="Read the threads and the drafted replies">
     For each thread you get the link, what the person needs and a reply drafted in your voice. Each reply answers the question first and mentions your product only where it fits.
 
     <Frame caption="Example result: threads from the last 30 days and a drafted reply">
-      <img src="/images/how-to/threads-panel.png" alt="Agent panel with a table of Reddit and forum threads, what each person needs, and a drafted reply for r/shopify" />
+      <img src="/images/how-to/threads-panel.png" alt="Agent reply with a table of Reddit and forum threads, what each person needs, and a drafted reply for r/shopify" />
     </Frame>
 
     Ask for changes in the same chat — shorter, less salesy, a different angle — before you post anything.
 
-    <RunInRyze label="Or ask in your own words" prompt="Search r/SaaS, r/startups and Indie Hackers for threads from the last 30 days where people ask for a tool that does what my product does. For each thread give me the link, what the person needs and a short reply that helps first and mentions my product only if it really fits. Post nothing." />
+    <RunInRyze label="Or name the communities yourself" prompt="Search r/SaaS, r/startups and Indie Hackers for threads from the last 30 days where people ask for a tool that does what my product does. For each thread give me the link, what the person needs and a short reply that helps first and mentions my product only if it really fits. Post nothing." />
   </Step>
   <Step title="Reply from your own account">
     Open each link and post the reply yourself. Communities remove posts that look like ads, so post only where the reply helps, and say that you work on the product when you mention it.
   </Step>
   <Step title="Get a fresh list every month">
-    Back on the card, click the main button **Every month**. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack. The card then shows **Active** and **Manage**; use **Manage** to run it now, change the schedule or pause it.
-
-    <Frame caption="The card after Every month: Active and Manage">
-      <img src="/images/how-to/threads-active.png" alt="Find threads where buyers ask for a tool like mine card marked Active with a Manage button" />
-    </Frame>
+    In the same chat, write "send me this list every month". The agent asks when it should run and who should get it, then creates an [automation](/agent/schedules) that sends the result by email or Slack. Open **Automations** in the sidebar to change the schedule or pause it.
   </Step>
 </Steps>
 
 ## Approvals and autopilot
 
-This workflow only reads public pages. Ryze doesn't post on Reddit or forums: the template says "Post nothing", and you reply yourself. Ryze connects to Reddit only for ads ([How to run Reddit ads](/how-to/run-reddit-ads)). Automations run without an approval step and deliver the list by email or Slack.
+This workflow only reads public pages. Ryze doesn't post on Reddit or forums: the prompt says "Post nothing", and you reply yourself. Ryze connects to Reddit only for ads ([How to run Reddit ads](/how-to/run-reddit-ads)). Automations run without an approval step and deliver the list by email or Slack.
 
 ## What you get
 
@@ -108,13 +91,13 @@ This workflow only reads public pages. Ryze doesn't post on Reddit or forums: th
     They can, as one of the sources answers draw on. Ryze doesn't measure this for one thread. You can track whether assistants name you over time with [AI Visibility](/seo/ai-visibility). See [How to track your brand in ChatGPT](/how-to/track-brand-in-chatgpt) and [How to get recommended by ChatGPT and AI search](/how-to/get-recommended-by-chatgpt-ai-overviews).
   </Accordion>
   <Accordion title="Will Ryze post the replies for me?">
-    No. Ryze has no Reddit or forum posting. The template drafts replies only, and you post them from your own account.
+    No. Ryze has no Reddit or forum posting. It drafts replies only, and you post them from your own account.
   </Accordion>
   <Accordion title="I sell a service, not software. Is there a version for me?">
     Yes. In the **Services** collection, pick the **Social** chip and run **Answer questions where my buyers ask**. It finds Reddit, Quora and LinkedIn threads from the last 30 days where your kind of client asks a question you can answer well, with a reply drafted for each. Any other business can use the prompt above.
   </Accordion>
   <Accordion title="Does this use my credits?">
-    Yes, templates and automations are billed like any agent work — see [Credits](/agent/credits).
+    Yes, chats and automations are billed like any agent work — see [Credits](/agent/credits).
   </Accordion>
 </AccordionGroup>
 

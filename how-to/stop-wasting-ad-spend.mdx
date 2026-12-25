@@ -57,11 +57,7 @@ A finding only reaches you if it's worth acting on: at least $100 a month of mea
     </Frame>
   </Step>
   <Step title="Decide what the agent may change on its own">
-    At the bottom of the message box on **Home**, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**: reads run freely, changes need your approval. The button then shows **Writes**. See [Tool approvals](/agent/chat#tool-approvals).
-
-    <Frame caption="The approvals menu in the message box">
-      <img src="/images/how-to/waste-tool-appr.png" alt="Approvals menu with Approve write and delete selected" />
-    </Frame>
+    Open **Workspace Settings → Agent** and set **Before the agent acts** to **Ask before changes** (the default is **Don't ask**): reads run freely, changes need your approval. See [Tool approvals](/agent/chat#tool-approvals).
   </Step>
   <Step title="Run the Google Ads deep clean">
     Open **Automations** in the sidebar and click **Templates**, pick the **Ads** chip and type `waste` in the search. On **Find Google Ads waste**, click the arrow on the main button and choose **Run once**. It looks for campaigns spending over $500 a week with ROAS under 2, their worst search terms and whether Smart Bidding pays off.
@@ -113,7 +109,7 @@ A finding only reaches you if it's worth acting on: at least $100 a month of mea
 
 - **No cards in Needs you.** Either there is no waste above the threshold yet, or the account has little history. Run the templates by hand — they report whatever they find.
 - **"No conversions" everywhere.** Tracking is probably broken. Fix it first: [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
-- **The agent changed something without asking.** The approvals button in the message box is on **Skip**. Switch it to **Approve write & delete**, and use **Revert** on the applied change.
+- **The agent changed something without asking.** **Before the agent acts** is on **Don't ask**. Switch it to **Ask before changes** in **Workspace Settings → Agent**, and use **Revert** on the applied change.
 
 ## FAQ
 
@@ -122,7 +118,7 @@ A finding only reaches you if it's worth acting on: at least $100 a month of mea
     Usually one of three things: search terms that don't match buyer intent, a landing page that doesn't convert, or conversion tracking that doesn't fire. **Negative keyword sweep** covers the first, **Fix what happens after the click** in Templates covers the page, and the background checks flag broken tracking as money burning.
   </Accordion>
   <Accordion title="Will Ryze pause my campaigns on its own?">
-    Not from **Needs you** — those are proposals until you click **Approve**. In chat, it depends on the approvals button in the message box: **Skip** lets the agent act on its own, **Writes** asks before every change. In [Managed Campaigns](/paid-ads/managed-campaigns) the agent works only on its own "[Managed by Ryze]" campaign and never edits yours.
+    Not from **Needs you** — those are proposals until you click **Approve**. In chat, it depends on **Before the agent acts** in **Workspace Settings → Agent**: **Don't ask** lets the agent act on its own, **Ask before changes** asks before every change. In [Managed Campaigns](/paid-ads/managed-campaigns) the agent works only on its own "[Managed by Ryze]" campaign and never edits yours.
   </Accordion>
   <Accordion title="How do I fix a disapproved Google ad?">
     Add **Catch rejected ads the same day** from Templates. Every day it checks ads, sitelinks and other assets, and tells you what was rejected, why and the exact fix.

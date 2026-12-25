@@ -43,7 +43,7 @@ Competitor clicks are expensive, so make sure conversions are counted first: [Ho
   <Step title="Connect Google Ads">
     Open **Integrations** in the sidebar, pick **Advertising** and connect **Google Ads**. If several ad accounts are connected, the agent asks which one to use before it creates anything — see [Multiple accounts](/integrations/multiple-accounts).
 
-    Then, at the bottom of the message box, click the approvals button — **Skip** by default — and choose **Approve write & delete**. The button shows **Writes**: the agent reads your account freely but stops before it creates anything. See [Tool approvals](/agent/chat#tool-approvals).
+    Open **Workspace Settings → Agent** and set **Before the agent acts** to **Ask before changes** (the default is **Don't ask**). The agent then reads your account freely but stops before it creates anything. See [Tool approvals](/agent/chat#tool-approvals).
   </Step>
   <Step title="Decide who you're bidding on">
     Two or three direct competitors are enough to start. The template uses the competitors saved in your workspace or, if there are none, the top ones in the live search results, and names them in one line before it goes on. To be sure, name them yourself in the chat. **Ads → Competitor Ads** shows how they advertise today — see [How to turn competitors' ads into better creatives](/how-to/competitor-ads-into-better-creatives).
@@ -71,7 +71,7 @@ Competitor clicks are expensive, so make sure conversions are counted first: [Ho
     </Frame>
   </Step>
   <Step title="Approve the build">
-    Say yes and the agent prepares the budget, campaign, ad groups, keywords and ads. Because the button is on **Writes**, it stops above the message box with **Agent wants to use …** (or **Agent wants to run N tools**). Click **Review** to see what will be created, then **Approve all** — or **Deny all** to stop.
+    Say yes and the agent prepares the budget, campaign, ad groups, keywords and ads. Because changes need your approval, it stops above the message box with **Agent wants to use …** (or **Agent wants to run N tools**). Click **Review** to see what will be created, then **Approve all** — or **Deny all** to stop.
 
     <Frame caption="The agent waits for your approval before it writes to Google Ads">
       <img src="/images/how-to/compbid-approve.png" alt="Approval bar with Review, Deny all and Approve all above the message box" />

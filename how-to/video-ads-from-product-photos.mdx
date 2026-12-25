@@ -82,7 +82,7 @@ If you sell a service and have nothing to hold — a plumber, a cleaner, a clini
     </Frame>
   </Step>
   <Step title="Launch it on Meta or TikTok">
-    Ask the agent to upload the video you picked as a new ad — on Meta it fits Reels and Stories placements, on TikTok it goes in as a video ad. Set the approvals button in the message box to **Approve write & delete** first (it then shows **Writes**), so the chat stops with **Approve** / **Deny** before anything changes in your ad account. See [Tool approvals](/agent/chat#tool-approvals).
+    Ask the agent to upload the video you picked as a new ad — on Meta it fits Reels and Stories placements, on TikTok it goes in as a video ad. Set **Before the agent acts** to **Ask before changes** in **Workspace Settings → Agent** first, so the chat stops with **Approve** / **Deny** before anything changes in your ad account. See [Tool approvals](/agent/chat#tool-approvals).
 
     <RunInRyze label="Or ask in your own words" prompt="Upload the travel mug video we just made to Meta as a new ad in my prospecting ad set, with the primary text and headline you wrote. Keep it paused and show me the plan before you change anything." />
   </Step>
@@ -90,7 +90,7 @@ If you sell a service and have nothing to hold — a plumber, a cleaner, a clini
 
 ## Approvals and autopilot
 
-- **Rendering doesn't touch your ads.** Making videos only spends credits; uploading or launching them is a change in your ad account and waits for your click when the approvals button shows **Writes**. With **Skip**, the default, the agent acts on its own.
+- **Rendering doesn't touch your ads.** Making videos only spends credits; uploading or launching them is a change in your ad account and waits for your click when **Before the agent acts** is on **Ask before changes**. With **Don't ask**, the default, the agent acts on its own.
 - **Only finished videos launch.** The agent won't upload a video that is still rendering.
 - **Keep a fresh supply.** On the template card, open the **Run** button and pick **Every month** under **Repeat**: Ryze sets it up as an [automation](/agent/schedules) and sends new scripts by email or Slack. You still choose which ones get rendered.
 
@@ -108,7 +108,7 @@ Each video costs 20 credits — see [Credits](/agent/credits).
 - **The label on the product looks wrong.** The photo was small, angled or busy, or the label has too much fine print. Upload a sharp, front-facing shot to **Media** and ask again.
 - **The agent says the render was rejected.** The brief or the photo tripped content moderation. Retrying the same brief fails the same way — make the brief clearly brand-safe or use another photo.
 - **The video isn't in Ad Creatives yet.** Rendering takes up to five minutes; the card shimmers until it's done.
-- **The agent changed an ad without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete**.
+- **The agent changed an ad without asking.** **Before the agent acts** is on **Don't ask**. Switch it to **Ask before changes** in **Workspace Settings → Agent**.
 
 ## FAQ
 

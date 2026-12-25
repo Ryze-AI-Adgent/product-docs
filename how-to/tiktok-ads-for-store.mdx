@@ -43,7 +43,7 @@ On TikTok the video does the targeting: an ad that looks like a creator's post a
     Open **Integrations** in the sidebar, pick **Advertising** and click **Connect** on **TikTok Ads**. Sign in with your TikTok for Business login and approve every permission. Ryze sees every advertiser account that login can reach — choose the one the agent uses by default under [Agent default accounts](/integrations/multiple-accounts#agent-default-accounts), or name it in your message.
   </Step>
   <Step title="Make the agent ask before it changes anything">
-    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. The button then shows **Writes**: the agent reads TikTok Ads freely but stops before it uploads, creates, edits or deletes anything. See [Tool approvals](/agent/chat#tool-approvals).
+    Open **Workspace Settings → Agent** and set **Before the agent acts** to **Ask before changes** (the default is **Don't ask**). The agent then reads TikTok Ads freely but stops before it uploads, creates, edits or deletes anything. See [Tool approvals](/agent/chat#tool-approvals).
   </Step>
   <Step title="Get creator-style scripts">
     Open **Automations** in the sidebar and click **Templates**, then open the **Online store** collection and pick the **Social** chip. On **Creator-style ads for TikTok**, open the **Run** button and choose **Run once**.
@@ -68,7 +68,7 @@ On TikTok the video does the targeting: an ad that looks like a creator's post a
 
     <RunInRyze label="Or ask in your own words" prompt="Launch my two newest videos in Media as TikTok ads for my best seller. Check first that my TikTok pixel records purchases. United States, $40 a day, send people to the product page. Create the campaign, ad group and ads switched off and show me the plan before you change anything." />
 
-    Because the button is on **Writes**, the agent lists what it will create — the video uploads, the campaign, the ad group and the ads — and stops above the message box with **Agent wants to run N tools**. Click **Review** to see each change, then **Approve all**, or **Deny all** to stop.
+    Because changes need your approval, the agent lists what it will create — the video uploads, the campaign, the ad group and the ads — and stops above the message box with **Agent wants to run N tools**. Click **Review** to see each change, then **Approve all**, or **Deny all** to stop.
 
     <Frame caption="The agent waits for your approval before it writes to TikTok Ads">
       <img src="/images/how-to/tiktok-approve.png" alt="Agent reply confirming the pixel records purchases and listing two video uploads, a campaign, an ad group and two video ads, with the approval bar showing Review, Deny all and Approve all" />
@@ -91,7 +91,7 @@ On TikTok the video does the targeting: an ad that looks like a creator's post a
 
 ## Approvals and autopilot
 
-- **What changes:** only what you approve while the button is on **Writes**. Ask for new campaigns, ad groups and ads to be created switched off, as in the prompt above.
+- **What changes:** only what you approve while **Before the agent acts** is on **Ask before changes**. Ask for new campaigns, ad groups and ads to be created switched off, as in the prompt above.
 - **Undo:** pause anything in TikTok Ads Manager, or ask the agent to pause it. Deleting on TikTok is permanent, so pause rather than delete.
 - **Repeat the check:** ask the agent to send the same report every Monday. It becomes an [automation](/agent/schedules) that sends the result by email or Slack; changes it proposes still need your approval.
 - **Fresh scripts every month:** on **Creator-style ads for TikTok**, open the **Run** button and pick **Every month** under **Repeat**.
@@ -110,7 +110,7 @@ On TikTok the video does the targeting: an ad that looks like a creator's post a
 - **The agent can't create the ad because there's no identity.** TikTok ads post as a TikTok account. Link your brand's TikTok account to the ad account in TikTok Ads Manager, then ask again.
 - **The agent asks which ad account to use.** Several are connected. Answer in chat, or set an [agent default account](/integrations/multiple-accounts#agent-default-accounts).
 - **An advertiser account is missing.** The login you connected can't reach it. Ask the owner to add you in TikTok Business Center, or connect another login — see [Connect other ad platforms](/integrations/ad-platforms#troubleshooting-all-platforms).
-- **It built something without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete** for next time.
+- **It built something without asking.** **Before the agent acts** is on **Don't ask**. Switch it to **Ask before changes** in **Workspace Settings → Agent** for next time.
 
 ## FAQ
 

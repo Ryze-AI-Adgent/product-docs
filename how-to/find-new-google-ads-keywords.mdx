@@ -41,7 +41,7 @@ Search terms are judged by conversions, so tracking has to work. If you're not s
 
 <Steps>
   <Step title="Decide what the agent may change on its own">
-    On **Home**, click the approvals button at the bottom of the message box. It shows **Skip** by default. Choose **Approve write & delete**, and the button then shows **Writes**. The agent reads your account freely but asks before it adds a single keyword. See [Tool approvals](/agent/chat#tool-approvals).
+    Open **Workspace Settings → Agent** and set **Before the agent acts** to **Ask before changes** (the default is **Don't ask**). The agent reads your account freely but asks before it adds a single keyword. See [Tool approvals](/agent/chat#tool-approvals).
   </Step>
   <Step title="Mine the search terms that already sell">
     Open **Automations** in the sidebar and click **Templates**, pick the **Ads** chip and type `keyword` in the search. On **Find searches worth their own ads**, click the arrow on the **Every week** button and choose **Run once**.
@@ -68,9 +68,9 @@ Search terms are judged by conversions, so tracking has to work. If you're not s
     Ask it to cut what doesn't fit: competitor brand names, "free", "wholesale", or any word your search terms already show doesn't sell. With Search Console connected, you can also ask for organic queries with many impressions that you don't bid on yet.
   </Step>
   <Step title="Approve the keywords you want">
-    Say which ones to add and with what match type, for example "add the top 12, phrase match". The agent tells you where each keyword goes, and whether it needs a new ad group with its own ad. Because the button is on **Writes**, it stops above the message box with **Agent wants to use …**, or **Agent wants to run N tools** when there are several changes. Click **Review** to see exactly what it will create, then **Approve all**, or **Deny all** to stop.
+    Say which ones to add and with what match type, for example "add the top 12, phrase match". The agent tells you where each keyword goes, and whether it needs a new ad group with its own ad. Because changes need your approval, it stops above the message box with **Agent wants to use …**, or **Agent wants to run N tools** when there are several changes. Click **Review** to see exactly what it will create, then **Approve all**, or **Deny all** to stop.
 
-    <Frame caption="Writes mode: the agent waits for your approval before adding keywords">
+    <Frame caption="Ask before changes: the agent waits for your approval before adding keywords">
       <img src="/images/how-to/gadskw-approve.png" alt="Agent plan to add 12 keywords and a new ad group, with the Agent wants to run 3 tools bar and Approve all" />
     </Frame>
   </Step>
@@ -86,7 +86,7 @@ Search terms are judged by conversions, so tracking has to work. If you're not s
 ## Approvals and Autopilot
 
 - **Templates and Keyword Planner questions only read.** Both prompts end with "add nothing" until you say so.
-- **Adding keywords, ad groups or ads** is a write. On **Writes**, each one waits for **Approve** in the chat. On **Skip**, the agent acts on its own, so switch before you say "add them".
+- **Adding keywords, ad groups or ads** is a write. With **Ask before changes**, each one waits for **Approve** in the chat. With **Don't ask**, the agent acts on its own, so switch before you say "add them".
 - **Changing your mind:** ask the agent to pause the keywords it added. Pausing keeps their history, so you can turn them back on later.
 - **On schedule:** **Find searches worth their own ads** runs **Every week** and **Negative keyword sweep** blocks the opposite side, searches that spend and never convert. A scheduled run reports and suggests. To add anything, reply in chat and approve.
 
@@ -102,7 +102,7 @@ Search terms are judged by conversions, so tracking has to work. If you're not s
 - **"No search terms convert" or an empty list.** Either the account has little history, or conversion tracking doesn't fire. Check tracking first, then run the template over 90 days instead of 30.
 - **Keyword Planner returns few or broad ideas.** The seeds are too general. Give a specific product page and two or three exact keywords instead of your homepage.
 - **The agent asks which account to use.** Several Google Ads accounts are connected. Pick the default one for this workspace. See [Multiple accounts](/integrations/multiple-accounts).
-- **Keywords were added without asking.** The approvals button was on **Skip**. Switch it to **Approve write & delete**, and ask the agent to pause anything you don't want.
+- **Keywords were added without asking.** **Before the agent acts** was on **Don't ask**. Switch it to **Ask before changes** in **Workspace Settings → Agent**, and ask the agent to pause anything you don't want.
 
 ## FAQ
 

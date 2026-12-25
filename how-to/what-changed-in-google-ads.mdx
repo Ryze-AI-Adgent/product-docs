@@ -70,7 +70,7 @@ Connect Google Ads and run the **What changed in Google Ads this week** template
     </Frame>
   </Step>
   <Step title="Act on the real shifts">
-    For each real shift, ask the agent to fix it in the same chat. It can roll back a budget or match-type change, add negative keywords or draft a new headline. With the approvals button on **Writes**, nothing changes until you approve it.
+    For each real shift, ask the agent to fix it in the same chat. It can roll back a budget or match-type change, add negative keywords or draft a new headline. With **Before the agent acts** set to **Ask before changes**, nothing changes until you approve it.
 
     <RunInRyze label="Or ask in your own words" prompt="My Google Ads cost per conversion went up this week. Find the campaign that caused it, check the change history and the search terms, and propose the fix. Change nothing until I approve." />
   </Step>
@@ -78,7 +78,7 @@ Connect Google Ads and run the **What changed in Google Ads this week** template
 
 ## Approvals and Autopilot
 
-The template only reads your account and changes nothing on its own. When you ask for a fix, the approvals button in the message box decides what happens. **Skip** lets the agent act on its own, while **Approve write & delete** (the button shows **Writes**) asks before every change. See [Tool approvals](/agent/chat#tool-approvals). Proposals from Ryze's background checks land in **Home → Needs you**, and applied changes there have **Revert**. See [Inbox and approvals](/agent/approvals).
+The template only reads your account and changes nothing on its own. When you ask for a fix, **Before the agent acts** in **Workspace Settings → Agent** decides what happens. **Don't ask** lets the agent act on its own, while **Ask before changes** asks before every change. See [Tool approvals](/agent/chat#tool-approvals). Proposals from Ryze's background checks land in **Home → Needs you**, and applied changes there have **Revert**. See [Inbox and approvals](/agent/approvals).
 
 To get the comparison every week, click the main **Every week** button on the card instead of **Run once**. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack. The card then shows **Active** and a **Manage** menu with **Run now**, **Change schedule**, **Pause** and **Open in Automations**.
 

@@ -12,7 +12,7 @@ import { RunInRyze } from "/snippets/run-in-ryze.jsx";
 
 ## Short answer
 
-Connect Pinterest Ads in **Integrations**, set the approvals button to **Writes**, and ask the agent on **Home** to plan a Pinterest test for your best sellers. It proposes ad groups by interest and search keyword, makes a vertical 2:3 Pin for each from your real products, and builds nothing until you approve. Then it creates the board, Pins, campaign, ad groups and ads in Pinterest Ads **paused**. Two weeks later, ask for results by ad group and keep the ones that pay.
+Connect Pinterest Ads in **Integrations**, set **Before the agent acts** to **Ask before changes** in **Workspace Settings → Agent**, and ask the agent on **Home** to plan a Pinterest test for your best sellers. It proposes ad groups by interest and search keyword, makes a vertical 2:3 Pin for each from your real products, and builds nothing until you approve. Then it creates the board, Pins, campaign, ad groups and ads in Pinterest Ads **paused**. Two weeks later, ask for results by ad group and keep the ones that pay.
 
 <CardGroup cols={3}>
   <Card title="1. Connect" icon="plug">
@@ -51,7 +51,7 @@ You also need a Pinterest business account with an ad account and a payment meth
     If the login reaches several ad accounts, pick the one the agent uses by default under [Agent default accounts](/integrations/multiple-accounts#agent-default-accounts), or name it in your message.
   </Step>
   <Step title="Make the agent ask before it builds anything">
-    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. The button then shows **Writes**: the agent reads Pinterest Ads freely but stops before it creates, edits or removes anything. See [Tool approvals](/agent/chat#tool-approvals).
+    Open **Workspace Settings → Agent** and set **Before the agent acts** to **Ask before changes** (the default is **Don't ask**). The agent then reads Pinterest Ads freely but stops before it creates, edits or removes anything. See [Tool approvals](/agent/chat#tool-approvals).
   </Step>
   <Step title="Ask for a plan">
     There's no Pinterest template, so ask in your own words in the chat on **Home**. The agent reads your store and your Pinterest ad account, then proposes the ad groups to test — each with its interests or search keywords, a Pin idea and a daily budget — plus the result that would justify scaling. Nothing is built yet.
@@ -95,7 +95,7 @@ You also need a Pinterest business account with an ad account and a payment meth
 
 ## Approvals and autopilot
 
-- **What changes:** only what you approve while the button is on **Writes**. The agent can create and edit campaigns, ad groups, ads, Pins and boards, change budgets and pause or resume any of them.
+- **What changes:** only what you approve while **Before the agent acts** is on **Ask before changes**. The agent can create and edit campaigns, ad groups, ads, Pins and boards, change budgets and pause or resume any of them.
 - **Undo:** pausing and resuming are reversible at any time. Pinterest has no delete for campaigns, ad groups and ads — they're archived, which ends them for good, so pause instead if you might come back. A deleted Pin or board can't be restored.
 - **Repeat the check:** after the first results, ask the agent to run the same report every week. It becomes an [automation](/agent/schedules) that sends the result by email or Slack; changes it proposes still need your approval.
 
