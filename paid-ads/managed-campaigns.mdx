@@ -1,6 +1,6 @@
 ---
 title: "Managed Campaigns"
-description: "Set a daily budget and a goal — the agent builds, launches and keeps reviewing its own campaign in your ad accounts."
+description: "Set a daily budget and a goal — the agent builds, launches and keeps reviewing its own campaign, in your ad account or on a Ryze Managed Account."
 ---
 
 <video
@@ -12,7 +12,7 @@ description: "Set a daily budget and a goal — the agent builds, launches and k
   title="What is Managed Campaigns?"
 />
 
-Managed Campaigns are autonomous. You set the mandate — budget, platforms, conversion goal, location, landing page — and the agent does the rest: creates the ads, launches them on your connected ad accounts, and keeps reviewing performance.
+Managed Campaigns are autonomous. You set the mandate — budget, platforms, conversion goal, location, landing page — and the agent does the rest: creates the ads, launches them, and keeps reviewing performance. The campaign runs in your own ad account or, where offered, on a **Ryze Managed Account** — an ad account Ryze owns and pays for.
 
 Find them under **Ads → Managed Campaigns** in the sidebar. You can also ask AI Marketer in chat to set up a campaign: it proposes the budget, platforms, goal and landing page, and once you agree, it builds and launches the campaign right in the chat.
 
@@ -42,7 +42,7 @@ Click **New Managed Campaign**. The dialog has two steps.
   <Step title="Where should your ads run?">
     Enter the daily budget in US dollars under **How much per day?** — whole dollars, at least $5 a day for each platform. If your ad accounts have spent recently, the field is pre-filled with a suggested start based on that spend; change it anytime. The estimated monthly ad spend for that budget shows right under the field. For budgets of $250/day and more, the dialog reminds you that the budget is in USD, not in your local currency.
 
-    Under **Where should your ads run?**, tick the platforms and pick the ad account for each. Only platforms with a connected ad account are shown — connect them under [Integrations](/integrations/overview) first, or pick **Connect your own *platform* account** in the account list. One platform is pre-selected as a starting point. With two or more platforms, set each platform's share of the budget; the shares must add up to 100%.
+    Under **Where should your ads run?**, tick the platforms and pick the ad account for each. You see the platforms you've connected and any platform where a **Ryze Managed Account** is available — that one needs no ad account of your own. The account list groups them as **Ryze Managed Account** and **Your accounts**. To use another account of yours, connect it under [Integrations](/integrations/overview) first, or pick **Connect your own *platform* account** in the list. If you don't see **Ryze Managed Account**, it isn't available for that platform right now. One platform is pre-selected as a starting point. With two or more platforms, set each platform's share of the budget; the shares must add up to 100%.
 
     If Ryze has no access to run ads in a selected account, the dialog says the account isn't ready to run ads — fix it in the ad platform and click **Re-check**.
   </Step>
@@ -68,6 +68,8 @@ Click **New Managed Campaign**. The dialog has two steps.
 Creating the campaign authorizes the agent to build and launch it — setup starts on its own right away. To review it before it goes live, see [Can I review the campaign before it goes live?](#faq) below.
 
 ## What happens in your ad account
+
+This section is about campaigns in your own ad account. For the other option, see [Ryze Managed Account](#ryze-managed-account).
 
 - The agent creates its own campaign on each platform, named "*your campaign name* [Managed by Ryze]" (plus a short id if that name is already taken), in the exact ad account you picked. Ad sets and ads inside it get plain descriptive names.
 - Your existing campaigns are never paused, edited or reused. Before building, the agent reads the last 90 days of the account — what spent, what converted, top ads, converting search terms — to learn from it.
@@ -99,7 +101,7 @@ You may also see **Blocked** with an **I fixed it** button when something outsid
 
 ## Platforms
 
-Managed Campaigns run on Meta, Google Ads, LinkedIn, Microsoft Ads, TikTok, Snapchat, Reddit, Pinterest and OpenAI Ads — on whichever of them you've connected under **Integrations**.
+Managed Campaigns run on Meta, Google Ads, LinkedIn, Microsoft Ads, TikTok, Snapchat, Reddit, Pinterest and OpenAI Ads — on whichever of them you've connected under **Integrations**. Where a [Ryze Managed Account](#ryze-managed-account) is available, you can run ads without connecting your own.
 
 ## What the agent will never do
 
@@ -135,9 +137,9 @@ If nothing on your site reports results to the ad platform, the agent launches (
 
 ## Pricing
 
-Managed Campaigns come with your Paid Ads plan. The agents that set up and run a Managed Campaign — setup, reviews, new creatives, your **Tell agent** messages — don't use your credits. See [Credits & Usage](/agent/credits). Ad spend itself is billed by the ad platforms to your ad account, as usual.
+Managed Campaigns come with your Paid Ads plan. The agents that set up and run a Managed Campaign — setup, reviews, new creatives, your **Tell agent** messages — don't use your credits. See [Credits & Usage](/agent/credits). In your own ad account, the ad platform bills the ad spend to you, as usual. On a Ryze Managed Account, Ryze pays the platform and charges you — see [Ryze Managed Account](#ryze-managed-account).
 
-**Ryze fee.** For the campaigns it runs, Ryze charges a share of their ad spend, separately from your plan:
+**Ryze fee.** For the campaigns it runs in your own ad accounts, Ryze charges a share of their ad spend, separately from your plan:
 
 - **5%** of the first \$300 a day. Spend above that is charged at a lower rate, down to 0.8%. For example, \$50 a day is about \$1,500 a month in ad spend and \$75 in fees.
 - It applies to ad spend **from January 1, 2027**. Earlier months are never charged.
@@ -145,7 +147,14 @@ Managed Campaigns come with your Paid Ads plan. The agents that set up and run a
 - It's charged to the card on your plan each time it reaches \$50, at most once a day. Smaller amounts carry over. If a charge is declined, all your Managed Campaigns pause; once it goes through, they turn back on.
 - To stop the fee, **Pause** or **Archive** the campaign. If you then turn its ads back on in your ad account yourself, that spend still counts.
 
-Campaigns on a **Ryze Managed Account** work differently: Ryze pays the ad platform and charges your card the ad spend plus 10%. The fee above doesn't apply to that spend.
+### Ryze Managed Account
+
+A Ryze Managed Account is an ad account Ryze owns and pays for, so you can run ads without one of your own.
+
+- **What you pay:** the ad spend plus 10%. The Ryze fee above doesn't apply to that spend.
+- **When you're charged:** the card on your Ryze plan is charged when ad spend reaches \$25, then \$50, then every \$100. For example, \$100 of ad spend costs you \$110.
+- **If the card is declined:** campaigns on this account pause. They turn back on once an admin of the organization updates the card in the billing settings and the charge goes through.
+- **What you can't do:** change the account or disconnect it yourself — contact support to close it. A running campaign can't move to your own ad account; create a new campaign there instead. A campaign with ads on this account can't be deleted, so choose **Archive**.
 
 ## FAQ
 
@@ -167,7 +176,7 @@ A budget-raise approval comes in two cases: the campaign is winning — it beats
 The campaign shows "Ryze needs your input" with its questions. Answer in the reply box — or tell your agent in chat, and it passes your answer on to the campaign — and the agent picks up exactly where it stopped. The organization owner also gets an email with the agent’s questions and a link to the campaign — and a message in your default Slack channel if Slack is connected. Campaigns waiting for you also show up in the **Needs you** list on Home.
 
 **Whose ad accounts does it use?**
-Yours. The agent works inside the ad accounts you connected — spend goes to the ad platforms as usual, and everything it builds is visible in each platform's own ads manager. See [What happens in your ad account](#what-happens-in-your-ad-account).
+The one you pick when you create the campaign. In your own ad account, the platform bills you directly and everything the agent builds is visible in the platform's own ads manager — see [What happens in your ad account](#what-happens-in-your-ad-account). On a **Ryze Managed Account**, Ryze owns the account, pays the platform and charges you the ad spend plus 10%; you follow the campaign on its page in Ryze — see [Ryze Managed Account](#ryze-managed-account).
 
 **What happens to my campaigns if I cancel Paid Ads?**
 When the Paid Ads subscription for the workspace ends, Ryze pauses each running Managed Campaign on the ad platforms, and the campaign page says why it was paused. Nothing is deleted. While the plan is inactive the **Ads** section is locked; once an admin of the organization makes the plan active again in the billing settings, the campaigns Ryze paused come back on by themselves.
