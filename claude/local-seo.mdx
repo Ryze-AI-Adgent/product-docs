@@ -6,8 +6,6 @@ description: "Let Claude manage your Google Business Profile and read your Googl
 
 This connector (an add-on for Claude) lets Claude read and update your Google Business Profile. Claude can also read, but not change, your Google Analytics 4 and Google Ads data. The main Ryze connector is separate: it covers more platforms and can change ads. You don't need it to use this one.
 
-Claude can also look up Google Search and Maps results, keywords and competitors.
-
 ## Before you start
 
 - **Claude**: any plan. Free allows one custom connector.
@@ -67,7 +65,6 @@ A link from Claude works once and expires in 24 hours. Don't share it: anyone wi
 - **Google Business Profile**: listing details, attributes, reviews, published posts, photos, videos, performance and search keywords.
 - **Google Analytics 4**: reports, realtime data and property settings.
 - **Google Ads**: reports, recommendations, keyword ideas, change history with user emails, leads with contact details, plus messages and call recordings from Local Services Ads.
-- **Search data**: Google Search and Maps results, business listings, keywords, competitors, backlinks and page checks. Needs no linked account. Each lookup uses credits.
 
 **Publish, change and delete** (Business Profile only)
 
@@ -91,7 +88,6 @@ Changes are public. This connector can't undo them:
 - **Ryze** logs each request with its text, keeps large results up to a day, and syncs data from linked accounts. See the [privacy policy](https://www.get-ryze.ai/privacy).
 - **Business Profile**: what you read, publish and change goes through the third-party connection service, not straight to Google.
 - **Analytics and Ads**: Ryze contacts Google directly.
-- **Search lookups**: keywords, places, domains and page addresses go to a third-party search data provider.
 
 Disconnecting in Claude doesn't unlink accounts. Do that in Ryze under **Integrations**. For Analytics and Ads, also remove Ryze from your [Google Account's third-party connections](https://myaccount.google.com/connections).
 
@@ -103,8 +99,6 @@ Disconnecting in Claude doesn't unlink accounts. Do that in Ryze under **Integra
 
 > How much did each Google Ads campaign spend last month, and how many key events did Google Analytics record from paid search in the same period?
 
-> Which businesses come up first on Google Maps for "emergency plumber" in Austin, Texas?
-
 ## Troubleshooting
 
 - **No plan or credits**: open the link Claude shows. No link? Ask your organization owner.
@@ -112,6 +106,7 @@ Disconnecting in Claude doesn't unlink accounts. Do that in Ryze under **Integra
 - **No location is selected**: in Ryze, save a **Location** under **Integrations**, or reconnect.
 - **No performance data**: Google shares it only for verified listings, 2–3 days late.
 - **Can't publish, delete or link**: you need the [Edit or Admin role](/workspaces/invite-teammates#roles). Ask a workspace admin.
+- **Claude can't find a new category**: it can't look up categories here and may pick the wrong one. Add it in your Google Business Profile.
 - **Totals look too low**: large results are cut. Ask for a shorter period or fewer fields.
 - **"The result is unknown"**: the change may be saved. Ask Claude to check before repeating. It can't see scheduled posts, so wait until the planned time has passed. New posts can take 24–48 hours to appear on Google.
 - **"Invalid or expired state"**: you have 60 minutes to sign in, link accounts and click **Allow**. Click **Connect** in Claude again.
