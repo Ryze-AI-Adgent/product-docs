@@ -84,7 +84,7 @@ Your logo and colors from **Brand → Visual** and the files in **Media** are us
     </Frame>
   </Step>
   <Step title="Put the new versions live">
-    Ask the agent to upload the creative you picked to Meta — either as a new ad in an ad set, or as a replacement on the tired ad from step 2. Before you do, set the approvals button in the message box to **Approve write & delete** (it then shows **Writes**): the chat stops with **Approve** / **Deny** before anything changes in your account. See [Tool approvals](/agent/chat#tool-approvals).
+    Ask the agent to upload the creative you picked to Meta — either as a new ad in an ad set, or as a replacement on the tired ad from step 2. Before you do, set **Before the agent acts** to **Ask before changes** in **Workspace Settings → Agent**: the chat stops with **Approve** / **Deny** before anything changes in your account. See [Tool approvals](/agent/chat#tool-approvals).
 
     <RunInRyze label="Or ask in your own words" prompt="Swap the creative on my tired Meta ads for the new versions we just made. Show me the plan ad by ad and change nothing until I approve." />
   </Step>
@@ -92,7 +92,7 @@ Your logo and colors from **Brand → Visual** and the files in **Media** are us
 
 ## Approvals and autopilot
 
-- **Reading runs freely, writing waits for you.** With **Writes** on, every upload or swap in Meta waits for your click. With **Skip**, the default, the agent acts on its own — fine for generating images, not for touching live ads.
+- **Reading runs freely, writing waits for you.** With **Ask before changes** on, every upload or swap in Meta waits for your click. With **Don't ask**, the default, the agent acts on its own — fine for generating images, not for touching live ads.
 - **Make the fatigue check weekly.** On **Catch tired ads before they waste money**, open the **Every week** button and choose **Every week** under **Repeat**. Ryze sets it up as an [automation](/agent/schedules) and sends the result by email or Slack; the card then shows **Active** and **Manage**.
 - **Pair it with a performance check.** **Which ads work and why** runs weekly too — see [How to find which ads bring sales with Ryze](/how-to/find-ads-that-bring-sales).
 
@@ -111,7 +111,7 @@ Each finished creative costs 2.5 credits, each generated photo 1.5 credits and a
 - **The product looks wrong or generic.** The agent had no good source photo. Upload clean shots to **Media** or connect your store, then ask again.
 - **A card says "Generation failed" or "Blocked by the safety filter".** Reword the request — usually a claim, a person or a logo that can't be generated — and try again.
 - **The fatigue check finds nothing.** Ads with little spend or a short history don't show clear fatigue yet. Run it again in a week, or ask about a specific campaign.
-- **The agent changed an ad without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete**.
+- **The agent changed an ad without asking.** **Before the agent acts** is on **Don't ask**. Switch it to **Ask before changes** in **Workspace Settings → Agent**.
 
 ## FAQ
 

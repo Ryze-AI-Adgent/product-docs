@@ -87,9 +87,9 @@ For each issue you get the money it wasted and the expected ROAS uplift if it's 
     You can also ask in chat who changed what in the account recently: Ryze reads the Google Ads change history for the last 30 days.
   </Step>
   <Step title="Approve the fixes">
-    Before fixing anything, set the approvals button at the bottom of the message box to **Approve write & delete** — it then shows **Writes**. Reply in the panel with the fixes you want, for example "Fix #3 and #2". Ryze lists exactly what it will change and shows **Agent wants to run N tools** above the message box. Click **Review** to see each change, then **Approve all** or **Deny all**.
+    Before fixing anything, set **Before the agent acts** to **Ask before changes** in **Workspace Settings → Agent**. Reply in the panel with the fixes you want, for example "Fix #3 and #2". Ryze lists exactly what it will change and shows **Agent wants to run N tools** above the message box. Click **Review** to see each change, then **Approve all** or **Deny all**.
 
-    <Frame caption="With Writes on, every change waits for your approval">
+    <Frame caption="With Ask before changes on, every change waits for your approval">
       <img src="/images/how-to/gads-audit-approve.png" alt="Agent panel listing three Google Ads changes with the Agent wants to run tools bar and Approve all button" />
     </Frame>
 
@@ -107,7 +107,7 @@ For each issue you get the money it wasted and the expected ROAS uplift if it's 
 ## Approvals and autopilot
 
 - **The audit itself only reads.** Nothing changes in Google Ads until you ask for a fix.
-- **In chat**, the approvals button decides: **Writes** asks before every change, **Skip** lets the agent act on its own. For an account you haven't audited before, keep **Writes**. See [Tool approvals](/agent/chat#tool-approvals).
+- **In chat**, **Before the agent acts** decides: **Ask before changes** asks before every change, **Don't ask** lets the agent act on its own. For an account you haven't audited before, keep **Ask before changes**. See [Tool approvals](/agent/chat#tool-approvals).
 - **Between audits**, Ryze's background checks look for waste, rejected ads and broken tracking and put proposals in **Home → Needs you** without using your credits. Each applied change there has **Revert** — see [Inbox and approvals](/agent/approvals).
 - **Monthly runs** send the new top 5 by email or Slack. Changes a run wants to make still need your approval.
 
@@ -138,7 +138,7 @@ For each issue you get the money it wasted and the expected ROAS uplift if it's 
     A full audit once a month, plus weekly checks on tracking and search terms. Set **Account health audit** to **Every month** and **Conversion tracking check** and **Negative keyword sweep** to **Every week**.
   </Accordion>
   <Accordion title="Does Ryze change anything during the audit?">
-    No. The audit only reads. Changes happen only when you ask for a fix, and with the approvals button on **Writes** each one waits for your click.
+    No. The audit only reads. Changes happen only when you ask for a fix, and with **Before the agent acts** set to **Ask before changes** each one waits for your click.
   </Accordion>
   <Accordion title="Does an audit cost credits?">
     Running a template or an automation is billed like any agent work — see [Credits](/agent/credits). The background checks that fill **Needs you** don't use credits.

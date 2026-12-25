@@ -57,7 +57,7 @@ Connect Google Analytics 4 and run the **Find junk traffic** template: Ryze list
     </Frame>
   </Step>
   <Step title="Trace the paid junk back to Google Ads">
-    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**, so the button shows **Writes** and every change waits for you. Then ask:
+    Open **Workspace Settings → Agent** and set **Before the agent acts** to **Ask before changes** (the default is **Don't ask**), so every change waits for you. Then ask:
 
     <RunInRyze label="Prompt" prompt="Which Google Ads placements, networks and search terms send clicks that leave at once and never convert? Show clicks and cost for each, and propose what to exclude." />
 
@@ -86,7 +86,7 @@ Connect Google Analytics 4 and run the **Find junk traffic** template: Ryze list
 
 ## Approvals and Autopilot
 
-The GA4 part only reads data: the connection is read-only, so Ryze can't create data filters or internal traffic rules, and there's nothing to approve. Google Ads changes follow the approvals button in the message box: on **Writes** the agent asks before every change, on **Skip** it acts on its own. See [Tool approvals](/agent/chat#tool-approvals).
+The GA4 part only reads data: the connection is read-only, so Ryze can't create data filters or internal traffic rules, and there's nothing to approve. Google Ads changes follow **Before the agent acts** in **Workspace Settings → Agent**: with **Ask before changes** the agent asks before every change, with **Don't ask** it acts on its own. See [Tool approvals](/agent/chat#tool-approvals).
 
 ## What you get
 
@@ -99,7 +99,7 @@ The GA4 part only reads data: the connection is read-only, so Ryze can't create 
 
 - **"No junk found", but numbers still look off.** Ask for a narrower cut: one landing page, one country or the days of the spike. If conversions look odd, run [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
 - **The agent can't match paid clicks to sessions.** Google Ads and GA4 aren't linked, or auto-tagging is off, so paid visits arrive without a campaign. Link them in GA4 under **Admin → Product links**.
-- **The agent changed a campaign without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete**.
+- **The agent changed a campaign without asking.** **Before the agent acts** is on **Don't ask**. Switch it to **Ask before changes** in **Workspace Settings → Agent**.
 
 ## FAQ
 

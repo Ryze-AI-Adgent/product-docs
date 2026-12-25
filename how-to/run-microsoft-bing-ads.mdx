@@ -12,7 +12,7 @@ import { RunInRyze } from "/snippets/run-in-ryze.jsx";
 
 ## Short answer
 
-Connect Microsoft Ads in **Integrations**, set the approvals button to **Writes**, and ask the agent what you need in plain words: an account audit, a conversion tracking check, or a copy of your best Google Search campaign built **paused** in Microsoft Ads. The agent reads campaigns, search terms, keywords, conversion goals and Microsoft's own bid and budget suggestions, and stops for your approval before it changes anything.
+Connect Microsoft Ads in **Integrations**, set **Before the agent acts** to **Ask before changes** in **Workspace Settings → Agent**, and ask the agent what you need in plain words: an account audit, a conversion tracking check, or a copy of your best Google Search campaign built **paused** in Microsoft Ads. The agent reads campaigns, search terms, keywords, conversion goals and Microsoft's own bid and budget suggestions, and stops for your approval before it changes anything.
 
 <CardGroup cols={3}>
   <Card title="1. Connect" icon="plug">
@@ -49,7 +49,7 @@ Microsoft Advertising shows your ads on Bing, Yahoo and DuckDuckGo. Clicks are o
     One login can open several Microsoft Advertising accounts. Pick the one the agent should use by default under [Agent default accounts](/integrations/multiple-accounts#agent-default-accounts), or name the account in your message.
   </Step>
   <Step title="Make the agent ask before it changes your account">
-    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. The button then shows **Writes**: the agent reads Microsoft Ads freely but stops before it creates, edits or deletes anything. See [Tool approvals](/agent/chat#tool-approvals).
+    Open **Workspace Settings → Agent** and set **Before the agent acts** to **Ask before changes** (the default is **Don't ask**). The agent then reads Microsoft Ads freely but stops before it creates, edits or deletes anything. See [Tool approvals](/agent/chat#tool-approvals).
   </Step>
   <Step title="Audit the account">
     Ask for an audit in the chat on **Home**. The agent runs Microsoft Ads reports for campaigns, search terms and keywords, and reads Microsoft's budget and bid suggestions. You get spend, conversions and cost per conversion by campaign, search terms that spend without converting, keywords with a low quality score and campaigns that run out of budget.
@@ -76,7 +76,7 @@ Microsoft Advertising shows your ads on Bing, Yahoo and DuckDuckGo. Clicks are o
 
     <RunInRyze label="Or ask in your own words" prompt="Copy my best Google Search campaign to Microsoft Ads: same ad groups, keywords, ads and negatives, $20/day, United States. Create it paused." />
 
-    Because the button is on **Writes**, the agent stops above the message box with **Agent wants to run N tools**. Click **Review** to see exactly what it will create, then **Approve all** — or **Deny all** to stop.
+    Because changes need your approval, the agent stops above the message box with **Agent wants to run N tools**. Click **Review** to see exactly what it will create, then **Approve all** — or **Deny all** to stop.
 
     <Frame caption="The agent waits for your approval before it writes to Microsoft Ads">
       <img src="/images/how-to/bing-approve.png" alt="Approval bar with Agent wants to run 4 tools, Review, Deny all and Approve all above the message box" />
@@ -91,8 +91,8 @@ Microsoft Advertising shows your ads on Bing, Yahoo and DuckDuckGo. Clicks are o
 
 ## Approvals and autopilot
 
-- **What changes:** only what you approve while the button is on **Writes**. New campaigns are created paused when you ask for it.
-- **Undo:** pause or remove anything in Microsoft Ads, or ask the agent to undo a change. Deletions in Microsoft Ads can't be reversed — on **Writes** the agent asks before every delete, so prefer pausing.
+- **What changes:** only what you approve while **Before the agent acts** is on **Ask before changes**. New campaigns are created paused when you ask for it.
+- **Undo:** pause or remove anything in Microsoft Ads, or ask the agent to undo a change. Deletions in Microsoft Ads can't be reversed — with **Ask before changes** the agent asks before every delete, so prefer pausing.
 - **Let the agent run a campaign:** [Managed Campaigns](/paid-ads/managed-campaigns) work on Microsoft Ads too. Under **Ads → Managed Campaigns → New Managed Campaign**, pick **Microsoft** in **Where should it run?** — the agent builds and runs its own campaign and never edits yours.
 - **Repeat the check:** after an audit, ask the agent to run it every week. It becomes an [automation](/agent/schedules) that sends the result by email or Slack; changes it wants to make still need your approval.
 
@@ -108,7 +108,7 @@ Microsoft Advertising shows your ads on Bing, Yahoo and DuckDuckGo. Clicks are o
 - **"Microsoft Advertising knows this email under a different sign-in type…"** You picked the wrong tab. Connect again and choose how you really sign in at ads.microsoft.com: **Google account** or **Microsoft account**.
 - **"Your organization's Microsoft 365 settings block Ryze…"** Your work account needs admin approval. Sign in with the personal Microsoft account that owns your Microsoft Advertising login, or ask your admin — details in [Connect other ad platforms](/integrations/ad-platforms#microsoft-ads).
 - **The agent asks which account to use.** Several accounts are connected. Answer in chat, or set an [agent default account](/integrations/multiple-accounts#agent-default-accounts).
-- **It changed something without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete** for next time.
+- **It changed something without asking.** **Before the agent acts** is on **Don't ask**. Switch it to **Ask before changes** in **Workspace Settings → Agent** for next time.
 - **Zero conversions everywhere.** The UET tag or the goals are broken. Run the tracking check in step 4 first.
 
 ## FAQ

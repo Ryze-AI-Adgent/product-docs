@@ -61,9 +61,9 @@ For Klaviyo, use a **Full Access** private key. With a read-only key Ryze can st
     <RunInRyze label="Or ask in your own words" prompt="Plan my email campaigns for next month: one a week. Use what sold in the last 60 days and which of my last campaigns earned the most per recipient. For each one give me the send date, the topic, two subject lines, the offer and the segment. Write the first two emails in full and don't create anything yet." />
   </Step>
   <Step title="Create the campaigns as drafts">
-    When the plan is right, ask the agent to create the campaigns as drafts in your email tool, each with its segment, subject line, preview text and send date. Creating campaigns is a change, so with **Approve write & delete** (shown as **Writes** in the message box) the agent stops with **Agent wants to run** and the **Review**, **Deny all** and **Approve all** buttons.
+    When the plan is right, ask the agent to create the campaigns as drafts in your email tool, each with its segment, subject line, preview text and send date. Creating campaigns is a change, so with **Ask before changes** the agent stops with **Agent wants to run** and the **Review**, **Deny all** and **Approve all** buttons.
 
-    <Frame caption="With Writes on, creating the draft campaigns waits for your approval">
+    <Frame caption="With Ask before changes on, creating the draft campaigns waits for your approval">
       <img src="/images/how-to/emailplan-drafts.png" alt="Agent panel with the first email written in full, a request to create four drafts in Klaviyo and the approval bar with Review, Deny all and Approve all" />
     </Frame>
 
@@ -83,8 +83,8 @@ For Klaviyo, use a **Full Access** private key. With a read-only key Ryze can st
 ## Approvals and autopilot
 
 - **The template plans and waits.** Its instructions say to show you the plan before scheduling anything, and the monthly run sends you that plan.
-- **In chat, the approvals button decides.** With **Skip all approvals**, the default, the agent creates what you ask without stopping. With **Approve write & delete** it asks before every change. See [Tool approvals](/agent/chat#tool-approvals).
-- **Klaviyo reports count as changes.** Klaviyo serves campaign results through requests Ryze treats as changes, so with **Approve write & delete** on you're also asked to approve those reads.
+- **In chat, Before the agent acts decides.** With **Don't ask**, the default, the agent creates what you ask without stopping. With **Ask before changes** it asks before every change. See [Tool approvals](/agent/chat#tool-approvals).
+- **Klaviyo reports count as changes.** Klaviyo serves campaign results through requests Ryze treats as changes, so with **Ask before changes** on you're also asked to approve those reads.
 - **Turning it off.** Open **Automations** in the sidebar and pause or delete the automation. See [Automations](/agent/schedules).
 
 ## What you get
@@ -114,7 +114,7 @@ For Klaviyo, use a **Full Access** private key. With a read-only key Ryze can st
     Yes. Ask the agent to create the planned campaigns as drafts. Each gets its segment, subject line, preview text and send date. You check the design and send a test in Klaviyo before you schedule it.
   </Accordion>
   <Accordion title="Will Ryze send emails to my customers without asking?">
-    Not from this template: it plans and shows you the plan. In chat, set the approvals button to **Approve write & delete** to confirm every change before it happens, including creating or scheduling a campaign.
+    Not from this template: it plans and shows you the plan. Set **Before the agent acts** to **Ask before changes** in **Workspace Settings → Agent** to confirm every change before it happens, including creating or scheduling a campaign.
   </Accordion>
   <Accordion title="Does planning campaigns cost credits?">
     Each run is billed like any agent work, and a monthly automation is one run a month. See [Credits](/agent/credits).

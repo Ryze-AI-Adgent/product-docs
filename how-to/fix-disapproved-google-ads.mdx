@@ -51,7 +51,7 @@ The most common cause of a disapproval is a broken destination: the product URL 
     Open **Integrations** in the sidebar, pick **Advertising** and connect **Google Ads**. If you manage several accounts, pick the default one for this workspace — see [Multiple accounts](/integrations/multiple-accounts).
   </Step>
   <Step title="Decide what the agent may change on its own">
-    At the bottom of the message box on **Home**, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. Reads run freely, every edit waits for your approval. See [Tool approvals](/agent/chat#tool-approvals).
+    Open **Workspace Settings → Agent** and set **Before the agent acts** to **Ask before changes** (the default is **Don't ask**). Reads run freely, every edit waits for your approval. See [Tool approvals](/agent/chat#tool-approvals).
   </Step>
   <Step title="Ask Ryze what is disapproved and why">
     In the chat on **Home**, ask for every rejected or limited item. Ryze checks ads, sitelinks, callouts and other assets, and answers with a table: what is down, its status, the policy Google cited and the exact fix. It also tells you when a rejected ad was the only one in its ad group, so you know which groups stopped serving.
@@ -63,7 +63,7 @@ The most common cause of a disapproval is a broken destination: the product URL 
     <RunInRyze label="Or ask in your own words" prompt="Some of my Google ads were disapproved. Find everything that is rejected or limited, tell me why and fix what you can." />
   </Step>
   <Step title="Approve the fixes">
-    Tell the agent which fixes to make. Typical ones: a new final URL for a dead page, headlines rewritten without the claim Google flagged, new sitelink text that matches the page. With **Approve write & delete** on, each edit asks you first.
+    Tell the agent which fixes to make. Typical ones: a new final URL for a dead page, headlines rewritten without the claim Google flagged, new sitelink text that matches the page. With **Ask before changes** on, each edit asks you first.
 
     Ryze also checks your ad account in the background. When it finds a disapproved ad that matters, the proposal lands on **Home → Needs you** with the **Proposed changes** (before and after), the **Evidence** and the **Expected impact**. Click **Approve** or **Reject**.
 
@@ -84,7 +84,7 @@ The most common cause of a disapproval is a broken destination: the product URL 
 
 ## Approvals and Autopilot
 
-- **What the agent changes:** final URLs, headlines and descriptions, sitelink and other asset text — only after you approve when the approvals button is on **Writes**.
+- **What the agent changes:** final URLs, headlines and descriptions, sitelink and other asset text — only after you approve when **Before the agent acts** is on **Ask before changes**.
 - **What it won't do on its own:** remove ads. Removing is permanent in Google Ads, so the agent lists items first and waits for an explicit yes on each one; to stop an ad serving it pauses it instead.
 - **Undo:** changes approved from **Needs you** have **Revert** once applied. See [Inbox and approvals](/agent/approvals).
 - **Autopilot:** the daily template runs as an [automation](/agent/schedules) and sends its result by email or Slack. Fixes it suggests still need your approval.

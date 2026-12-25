@@ -52,7 +52,7 @@ It sorts the list by spend, so the first fixes are the ones that save the most m
     Open **Integrations** in the sidebar, pick **Advertising** and connect **Google Ads**. If you manage several accounts, pick the default one for this workspace — see [Multiple accounts](/integrations/multiple-accounts).
   </Step>
   <Step title="Decide what the agent may change on its own">
-    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. Reads run freely, every change to your account waits for your approval. The button then shows **Writes**. See [Tool approvals](/agent/chat#tool-approvals).
+    Open **Workspace Settings → Agent** and set **Before the agent acts** to **Ask before changes** (the default is **Don't ask**). Reads run freely, every change to your account waits for your approval. See [Tool approvals](/agent/chat#tool-approvals).
   </Step>
   <Step title="Run the Pay less per click template">
     Open **Automations** in the sidebar and click **Templates**, pick the **Ads** chip and type `quality` in the search. On **Pay less per click**, click the arrow on the main button and choose **Run once**.
@@ -71,7 +71,7 @@ It sorts the list by spend, so the first fixes are the ones that save the most m
     <RunInRyze label="Or ask in your own words" prompt="Which of my Google Ads keywords have a low Quality Score and cost me the most? Tell me which part is weak and how to fix each one." />
   </Step>
   <Step title="Approve the ad fixes">
-    Tell the agent which fixes to make. Typical ones: a new ad group for a keyword that shares an ad with dozens of others, headlines that repeat the search, a more specific final URL. With **Writes** on, a bar **Agent wants to run N tools** appears above the message box — click **Review** to see each change, then **Approve all** or **Deny all**.
+    Tell the agent which fixes to make. Typical ones: a new ad group for a keyword that shares an ad with dozens of others, headlines that repeat the search, a more specific final URL. With **Ask before changes** on, a bar **Agent wants to run N tools** appears above the message box — click **Review** to see each change, then **Approve all** or **Deny all**.
 
     <Frame caption="The agent lists the changes and waits for your approval">
       <img src="/images/how-to/qscore-approve.png" alt="Agent panel listing new ad groups, a new final URL and new headlines, with the Agent wants to run tools bar and Approve all button" />
@@ -93,7 +93,7 @@ It sorts the list by spend, so the first fixes are the ones that save the most m
 
 ## Approvals and Autopilot
 
-- **What the agent changes:** ad groups, keywords, responsive search ad headlines and descriptions, final URLs — only after you approve when the approvals button is on **Writes**.
+- **What the agent changes:** ad groups, keywords, responsive search ad headlines and descriptions, final URLs — only after you approve when **Before the agent acts** is on **Ask before changes**.
 - **What it won't do on its own:** remove keywords or ads. To retire one it pauses it, so you can turn it back on in one click.
 - **Undo:** paused keywords and ads can be re-enabled in Google Ads or by asking the agent. See [Inbox and approvals](/agent/approvals).
 - **Autopilot:** the monthly run sends you the new list; any change it suggests still waits for your approval.
@@ -109,7 +109,7 @@ It sorts the list by spend, so the first fixes are the ones that save the most m
 - **The score hasn't changed yet.** Google updates Quality Score from fresh impressions, so give it a couple of weeks of traffic after the change before judging.
 - **Some keywords show no score.** Google only scores keywords with enough recent searches. Ryze skips them; they rarely cost much.
 - **The weak part is still the landing page.** Ad changes can't fix a slow or off-topic page. Change the page or point the ad to a better one.
-- **The agent changed something without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete**.
+- **The agent changed something without asking.** **Before the agent acts** is on **Don't ask**. Switch it to **Ask before changes** in **Workspace Settings → Agent**.
 
 ## FAQ
 

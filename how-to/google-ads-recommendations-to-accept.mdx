@@ -40,8 +40,8 @@ If you manage several Google Ads accounts, pick the default one for this workspa
 ## Steps
 
 <Steps>
-  <Step title="Set approvals to Writes">
-    On **Home**, click the approvals button at the bottom of the message box — it shows **Skip** by default — and choose **Approve write & delete**. The agent then reads your account freely but asks before it applies or dismisses anything. See [Tool approvals](/agent/chat#tool-approvals).
+  <Step title="Make the agent ask before it changes your account">
+    Open **Workspace Settings → Agent** and set **Before the agent acts** to **Ask before changes** (the default is **Don't ask**). The agent then reads your account freely but asks before it applies or dismisses anything. See [Tool approvals](/agent/chat#tool-approvals).
   </Step>
   <Step title="Run the template once">
     Open **Automations** in the sidebar and click **Templates**, pick the **Ads** chip and type `suggestions` in the search. On **Which Google suggestions to accept**, click the arrow on the **Every week** button and choose **Run once**.
@@ -68,7 +68,7 @@ If you manage several Google Ads accounts, pick the default one for this workspa
   <Step title="Apply the good ones, dismiss the rest">
     Tell the agent which numbers to apply and which to dismiss. Before it writes to Google Ads, it stops and shows a bar such as **Agent wants to run 2 tools** above the message box. Click **Review** to see exactly what will change, then **Approve all** or **Deny all**.
 
-    <Frame caption="With Writes on, nothing is applied or dismissed until you approve">
+    <Frame caption="With Ask before changes on, nothing is applied or dismissed until you approve">
       <img src="/images/how-to/gadsrec-approve.png" alt="Agent panel listing recommendations to apply and dismiss, with the tool approval bar: Review, Deny all, Approve all" />
     </Frame>
 
@@ -85,9 +85,9 @@ If you manage several Google Ads accounts, pick the default one for this workspa
 
 ## Approvals and autopilot
 
-- **In chat**, the approvals button decides: **Writes** asks before every apply or dismiss, **Skip** lets the agent act on its own. For recommendations, keep it on **Writes** — many of them change budgets, bids or match types.
+- **In chat**, **Before the agent acts** decides: **Ask before changes** asks before every apply or dismiss, **Don't ask** lets the agent act on its own. For recommendations, keep it on **Ask before changes** — many of them change budgets, bids or match types.
 - **The template itself** ends with "Apply nothing until I approve", so a run only reports. Applying happens when you answer in the same chat.
-- **Weekly runs** send you the verdicts by email or Slack. To apply any of them, tell the agent in chat which ones — with **Writes** on it still asks before each change.
+- **Weekly runs** send you the verdicts by email or Slack. To apply any of them, tell the agent in chat which ones — with **Ask before changes** on it still asks before each change.
 
 ## What you get
 
@@ -99,7 +99,7 @@ If you manage several Google Ads accounts, pick the default one for this workspa
 
 - **"No open recommendations."** Google has nothing pending for this account right now, or Ryze is looking at another account. Ask the agent which account it used and name the right one.
 - **Every verdict says "skip, no conversions".** Conversion tracking is probably broken, so the agent can't judge anything by results. Fix it first: [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
-- **The agent applied something without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete**, then ask the agent to put the changed setting back.
+- **The agent applied something without asking.** **Before the agent acts** is on **Don't ask**. Switch it to **Ask before changes** in **Workspace Settings → Agent**, then ask the agent to put the changed setting back.
 
 ## FAQ
 
@@ -114,7 +114,7 @@ If you manage several Google Ads accounts, pick the default one for this workspa
     Google Ads can apply some recommendation types on its own, which can change match types or budgets without you seeing it. Ask the agent which auto-apply types are on in your account; it can turn off the ones you don't want after you approve.
   </Accordion>
   <Accordion title="Can Ryze apply recommendations automatically?">
-    Not on its own from the template — every run ends with "Apply nothing until I approve". You decide in the chat which ones to apply, and with **Writes** on you approve the change before it reaches Google Ads.
+    Not on its own from the template — every run ends with "Apply nothing until I approve". You decide in the chat which ones to apply, and with **Ask before changes** on you approve the change before it reaches Google Ads.
   </Accordion>
   <Accordion title="Can I do this from Claude or ChatGPT?">
     Yes. Connect Ryze to [Claude](/claude/connect) or [ChatGPT](/chatgpt/connect) and ask the same prompt there.

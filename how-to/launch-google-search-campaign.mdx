@@ -47,7 +47,7 @@ A Search campaign with no working conversion tracking can't tell good keywords f
     </Frame>
   </Step>
   <Step title="Make the agent ask before it changes your account">
-    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. The button then shows **Writes**: the agent reads your account freely but stops before it creates anything. See [Tool approvals](/agent/chat#tool-approvals).
+    Open **Workspace Settings → Agent** and set **Before the agent acts** to **Ask before changes** (the default is **Don't ask**). The agent then reads your account freely but stops before it creates anything. See [Tool approvals](/agent/chat#tool-approvals).
   </Step>
   <Step title="Run the template">
     Open **Automations** in the sidebar and click **Templates**, pick the **Ads** chip and type `search campaign`. On **Create Google Search campaign**, click **Run** and choose **Run once**. The agent opens in a side panel and starts on your main product.
@@ -68,7 +68,7 @@ A Search campaign with no working conversion tracking can't tell good keywords f
     </Frame>
   </Step>
   <Step title="Approve the build">
-    Say yes and the agent prepares the budget, the campaign, the ad groups, keywords, ads and negatives. Because the button is on **Writes**, it stops above the message box with **Agent wants to use …** (or **Agent wants to run N tools** when there are several). Click **Review** to see exactly what it will create, then **Approve** (**Approve all**) — or **Deny** to stop.
+    Say yes and the agent prepares the budget, the campaign, the ad groups, keywords, ads and negatives. Because changes need your approval, it stops above the message box with **Agent wants to use …** (or **Agent wants to run N tools** when there are several). Click **Review** to see exactly what it will create, then **Approve** (**Approve all**) — or **Deny** to stop.
 
     <Frame caption="The agent waits for your approval before it writes to Google Ads">
       <img src="/images/how-to/searchcampaign-approve.png" alt="Approval bar with Review, Deny all and Approve all above the message box" />
@@ -110,7 +110,7 @@ To check it before it goes live, write "Don't launch without my approval" in **A
 ## If it didn't work
 
 - **The agent asks which account to use.** Several Google Ads accounts are connected. Answer in the chat, or set a default under [Multiple accounts](/integrations/multiple-accounts).
-- **It built the campaign without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete** for next time — the campaign is still paused, so nothing has spent.
+- **It built the campaign without asking.** **Before the agent acts** is on **Don't ask**. Switch it to **Ask before changes** in **Workspace Settings → Agent** for next time — the campaign is still paused, so nothing has spent.
 - **The plan is built around the wrong product.** The template starts from your main product. Tell the agent which product, page or service the campaign is for, and it redoes the plan.
 - **Live, but no impressions.** See the FAQ below.
 
@@ -130,7 +130,7 @@ To check it before it goes live, write "Don't launch without my approval" in **A
     The search terms report shows the actual searches that triggered your ads. Terms that convert are worth their own keywords; terms that spend and never convert become negatives. **Find searches worth their own ads** in Templates does the first, **Negative keyword sweep** the second.
   </Accordion>
   <Accordion title="Will Ryze change my existing campaigns?">
-    Not with this template — it creates a new campaign. If you ask for changes to existing campaigns in chat, the approvals button decides: **Writes** asks before every change.
+    Not with this template — it creates a new campaign. If you ask for changes to existing campaigns in chat, **Before the agent acts** decides: **Ask before changes** asks before every change.
   </Accordion>
 </AccordionGroup>
 

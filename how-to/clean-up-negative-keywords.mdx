@@ -39,8 +39,8 @@ Broad and phrase keywords keep matching new searches, so a negative list is neve
 ## Steps
 
 <Steps>
-  <Step title="Set approvals to Writes">
-    On **Home**, click the approvals button at the bottom of the message box — it shows **Skip** by default — and choose **Approve write & delete**. The agent then reads your account freely but asks before adding or removing a single keyword. See [Tool approvals](/agent/chat#tool-approvals).
+  <Step title="Make the agent ask before it changes your account">
+    Open **Workspace Settings → Agent** and set **Before the agent acts** to **Ask before changes** (the default is **Don't ask**). The agent then reads your account freely but asks before adding or removing a single keyword. See [Tool approvals](/agent/chat#tool-approvals).
   </Step>
   <Step title="Run the Negative keyword sweep">
     Open **Automations** in the sidebar and click **Templates**, pick the **Ads** chip and type `negative` in the search. On **Negative keyword sweep**, click the arrow on the **Every week** button and choose **Run once**.
@@ -65,7 +65,7 @@ Broad and phrase keywords keep matching new searches, so a negative list is neve
   <Step title="Approve the change">
     Before it writes to Google Ads, the agent stops and shows a bar such as **Agent wants to run 2 tools** above the message box. Click **Review** to see exactly what will be added, then **Approve all** or **Deny all**.
 
-    <Frame caption="With Writes on, nothing is added until you approve">
+    <Frame caption="With Ask before changes on, nothing is added until you approve">
       <img src="/images/how-to/negkw-approve.png" alt="Agent panel with the tool approval bar: Review, Deny all, Approve all" />
     </Frame>
 
@@ -78,7 +78,7 @@ Broad and phrase keywords keep matching new searches, so a negative list is neve
 
 ## Approvals and autopilot
 
-- **In chat**, the approvals button decides: **Writes** asks before every change, **Skip** lets the agent add negatives on its own. For negatives, keep it on **Writes**.
+- **In chat**, **Before the agent acts** decides: **Ask before changes** asks before every change, **Don't ask** lets the agent add negatives on its own. For negatives, keep it on **Ask before changes**.
 - **From the background checks**, proposals land on **Home → Needs you** without using your credits. A card such as "Add 6 negative keywords to Search – Travel mugs" shows the campaign, the list **Before** and **After**, the evidence and the expected saving. Click **Approve** or **Reject**; an applied change has **Revert**. See [Inbox and approvals](/agent/approvals).
 
 <Frame caption="A negative keyword proposal in Needs you">
@@ -99,7 +99,7 @@ Broad and phrase keywords keep matching new searches, so a negative list is neve
 - **The sweep found nothing.** The account may have little traffic in the last 30 days, or the terms are already blocked. Ask for 90 days instead.
 - **Everything shows zero conversions.** Tracking is probably broken, and blocking terms now would cut searches that do sell. Fix it first: [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
 - **Sales dropped after adding negatives.** A broad or phrase negative may contain a word your buyers use. Ask the agent which negatives match your keywords or recent converting searches, and remove those.
-- **The agent added negatives without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete**.
+- **The agent added negatives without asking.** **Before the agent acts** is on **Don't ask**. Switch it to **Ask before changes** in **Workspace Settings → Agent**.
 
 ## FAQ
 
