@@ -1,9 +1,9 @@
 ---
 title: "Connect Vercel"
-description: "Connect Vercel with an access token so the Ryze agent can read your domains and DNS records, change one record at a time, and add a redirect rule for AI bots to a project."
+description: "Connect Vercel with an access token so the Ryze agent can read your domains and DNS records, change one record at a time, and add a rewrite rule for AI bots to a project."
 ---
 
-Vercel connects with an **access token** from your Vercel account. Once connected, the agent can read your domains and their DNS records, add, change or delete a single record, and add a redirect rule to a project that applies to the bots you name, such as `GPTBot` or `ClaudeBot`.
+Vercel connects with an **access token** from your Vercel account. Once connected, the agent can read your domains and their DNS records, add, change or delete a single record, and add a rewrite rule to a project that serves another page to the AI bots you name, such as `GPTBot` or `ClaudeBot`.
 
 <Warning>
 DNS changes can affect your site and your email. A wrong record can take a site offline or stop mail delivery. Ask the agent to show the current records first, and check what it plans to change before you confirm.
@@ -28,7 +28,7 @@ You create the token from your personal Vercel account. To reach a team's domain
 </Steps>
 
 <Warning>
-A Vercel token has no separate permissions for DNS or redirects. The scope is the only limit:
+A Vercel token has no separate permissions for DNS or routing rules. The scope is the only limit:
 
 - **Full Account** acts on your personal account and every team you belong to.
 - A **team** scope can read and write that team's resources across all of its projects.
@@ -44,10 +44,10 @@ On the **Integrations** page, open the **Domains & hosting** category and click 
 ## What the agent can do
 
 - **Read**: your domains and their configuration, DNS records, teams, and a project's domains and routing rules
-- **Change**: add one DNS record, change one DNS record, add or change a redirect rule on a project
+- **Change**: add one DNS record, change one DNS record, add or change a rewrite rule for AI bots on a project
 - **Delete**: one DNS record or one routing rule, when you ask
 
-The agent does not read your projects themselves, so it does not see environment variables or project settings. Ryze accepts only one kind of routing rule from the agent: a redirect whose condition names bots by their user agent, such as `GPTBot` or `ClaudeBot`. A condition that fits ordinary browsers, a redirect for every visitor, a rewrite or a header rule is refused. Create those in the Vercel dashboard.
+The agent does not read your projects themselves, so it does not see environment variables or project settings. Ryze accepts only one kind of routing rule from the agent: a rewrite whose condition names known AI bots by their user agent, such as `GPTBot` or `ClaudeBot`. The bot gets another page at the same address, and people see your site as before. A condition that fits ordinary browsers, a rewrite for every visitor, a redirect or a header rule is refused. Create those in the Vercel dashboard.
 
 Ryze refuses to create an NS or SOA record. The agent is instructed not to change or delete an existing one, and to change MX, SPF, DKIM and DMARC records only when you name them in your request.
 
@@ -59,9 +59,9 @@ The agent cannot delete a domain, transfer a domain, buy or renew a domain, or c
 
 Ryze blocks these actions on its side. The Vercel token itself could do them, so keep its scope to one team and set an expiration.
 
-## Redirect rules are published together
+## Routing rules are published together
 
-A new routing rule on a Vercel project is first staged and then published. Publishing sends out every staged change on that project, including changes you or a teammate staged and did not publish yet. The agent is instructed to look at what is staged first, and to stop and tell you if it finds changes that are not its own. Ryze does not enforce this check, so if you have unpublished routing changes, publish or discard them before you ask the agent for a redirect.
+A new routing rule on a Vercel project is first staged and then published. Publishing sends out every staged change on that project, including changes you or a teammate staged and did not publish yet. The agent is instructed to look at what is staged first, and to stop and tell you if it finds changes that are not its own. Ryze does not enforce this check, so if you have unpublished routing changes, publish or discard them before you ask the agent for a rewrite rule.
 
 ## Troubleshooting
 
