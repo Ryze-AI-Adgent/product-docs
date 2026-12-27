@@ -1,12 +1,12 @@
 ---
 title: "Connect Cloudflare"
-description: "Connect Cloudflare with an API token so the Ryze agent can read your DNS records, change one record at a time, and add a redirect rule for AI bots."
+description: "Connect Cloudflare with an API token so the Ryze agent can read your DNS records, change one record at a time, and add a Worker to your site."
 ---
 
-Cloudflare connects with an **API token** that you create and limit yourself. Once connected, the agent can read the DNS records of the zones you chose, add, change or delete a single record, and add a redirect rule that applies to the bots you name, such as `GPTBot` or `ClaudeBot`.
+Cloudflare connects with an **API token** that you create and limit yourself. Once connected, the agent can read the DNS records of the zones you chose, add, change or delete a single record, and add a Worker with its route, for example one that gives AI assistants a plain text copy of a page.
 
 <Warning>
-DNS changes can affect your site and your email. A wrong record can take a site offline or stop mail delivery. Ask the agent to show the current records first, and check what it plans to change before you confirm.
+DNS changes can affect your site and your email. A wrong record can take a site offline or stop mail delivery. A Worker route applies to every visitor of the addresses it matches. Ask the agent to show the current records and routes first, and check what it plans to change before you confirm.
 </Warning>
 
 ## Before you start
@@ -28,16 +28,22 @@ Both kinds work with Ryze. User tokens start with `cfut_` and Account API tokens
   <Step title="Start a zone policy">
     Select **Create token** and give the token a name such as `Ryze`. Under the policies section, select **Start from scratch**, then **Start with a Zone policy**. For the scope of the policy, choose only the domains Ryze should work with (**Specified Domains** on the Account API token screen).
   </Step>
-  <Step title="Choose three permissions">
-    Select these access levels and nothing else:
+  <Step title="Choose the permissions">
+    In the Zone policy, select these access levels and nothing else:
 
     | Permission | Access level | Used for |
     | --- | --- | --- |
     | **Zone** | **Read** | Listing the zones the token can see |
     | **DNS** | **Edit** | Reading and changing DNS records |
-    | **Single Redirect** | **Edit** | Reading and adding redirect rules |
+    | **Workers Routes** | **Edit** | Adding a Worker route to your site |
 
-    If you do not want the agent to add redirect rules, leave **Single Redirect** out.
+    Then add an **Account policy** for the account that owns the domain, with one permission:
+
+    | Permission | Access level | Used for |
+    | --- | --- | --- |
+    | **Workers Scripts** | **Edit** | Uploading the Worker itself |
+
+    If you only need DNS, leave both Workers permissions out.
   </Step>
   <Step title="Create and copy the token">
     Optionally set **Token expiration**. Leave **Client IP address filtering** empty. Select **Continue to summary** (or **Review token**), then **Create token**. Copy the token now. Cloudflare shows it only once.
@@ -45,7 +51,7 @@ Both kinds work with Ryze. User tokens start with `cfut_` and Account API tokens
 </Steps>
 
 <Note>
-Cloudflare names these permissions differently in some places. Its permission reference lists them as **Zone Read**, **DNS Write** and **Single Redirect Edit**. The API name of the last one is **Dynamic URL Redirects Write**.
+Cloudflare names these permissions differently in some places. Its permission reference lists the edit level as **Write**, for example **DNS Write** and **Workers Scripts Write**.
 </Note>
 
 ## Step 2: Connect in Ryze
@@ -54,11 +60,11 @@ On the **Integrations** page, open the **Domains & hosting** category and click 
 
 ## What the agent can do
 
-- **Read**: the zones the token can see, their DNS records, and their redirect rules (Single Redirects)
-- **Change**: add one DNS record, change one DNS record, add one redirect rule, change one redirect rule
-- **Delete**: one DNS record or one redirect rule, when you ask
+- **Read**: the zones the token can see, their DNS records and Worker routes, and the names of the account's Worker scripts
+- **Change**: add one DNS record, change one DNS record, upload one Worker script, add one Worker route
+- **Delete**: one DNS record, one Worker route or one Worker script, when you ask
 
-Ryze accepts only one kind of rule from the agent: a redirect whose condition names bots by their user agent, such as `GPTBot` or `ClaudeBot`, in the zone's redirect rules. After the bot names, the condition may only add checks on the host and the path, joined by `and`. A condition that fits ordinary browsers, a redirect for every visitor, or a rule of another kind such as a block or a rewrite, is refused. Create those in the Cloudflare dashboard.
+The agent cannot read the code or the settings of your Workers. Uploading a script replaces a script with the same name, so the agent is instructed to list your scripts and routes first, not to use a name that is already yours, and not to add a route over one that another Worker covers. Ryze does not enforce this check.
 
 Ryze refuses to create an NS or SOA record. The agent is instructed not to change or delete an existing one, and to change MX, SPF, DKIM and DMARC records only when you name them in your request.
 
@@ -66,22 +72,22 @@ By default the agent runs its tools on its own: the [**Before the agent acts**](
 
 ## What the agent cannot do
 
-The agent cannot delete a domain, transfer a domain, buy or renew a domain, or change nameservers. It cannot delete a zone or a whole set of rules, it cannot import or replace records in bulk, and it cannot read or change firewall, cache or other rules. Do these in the Cloudflare dashboard.
+The agent cannot delete a domain, transfer a domain, buy or renew a domain, or change nameservers. It cannot delete a zone, it cannot import or replace records in bulk, and it cannot read or change redirect, firewall, cache or other rules. Do these in the Cloudflare dashboard.
 
-The token is the hard limit. A token with only the three permissions above, on only the zones you chose, cannot reach anything else in your Cloudflare account.
+The token is the hard limit. A token with only the permissions above cannot reach anything else in your Cloudflare account. **Workers Scripts** covers every Worker of the account, not only the ones for the zones you chose.
 
-## Redirect rules need a proxied hostname
+## Workers need a proxied hostname
 
-Cloudflare applies Single Redirects only to traffic that passes through its network. The DNS record of the hostname you redirect must be **proxied**, not DNS only. A redirect rule on a DNS-only hostname does nothing.
+A Worker route applies only to traffic that passes through Cloudflare. The DNS record of the hostname must be **proxied**, not DNS only. A route on a DNS-only hostname does nothing.
 
-Plan limits apply per zone. The Free plan allows 10 Single Redirect rules, Pro 25, Business 50 and Enterprise 300. The agent matches a bot by a word in its user agent, which works on every plan.
+Every request that matches the route counts toward your Workers limit. The Workers Free plan allows 100,000 requests a day for the whole account.
 
 ## Troubleshooting
 
 - **Ryze refuses to connect** when the token cannot see any zone. Edit the token in Cloudflare so its zone policy includes your domain with **Zone** Read, then connect again.
 - **The agent can read records but cannot change them**: the token has DNS read access only. Set **DNS** to **Edit**.
-- **The agent cannot add a redirect rule**: the token has no **Single Redirect** Edit permission, or the zone has reached its plan limit.
-- **A redirect rule does not fire**: the hostname is not proxied. See above.
+- **The agent cannot add a Worker**: the token has no **Workers Scripts** Edit permission in an Account policy, or no **Workers Routes** Edit permission in the Zone policy. Create a new token with both and connect again. A token made for an earlier version of this page has neither.
+- **A Worker does not run**: the hostname is not proxied. See above.
 - **The token stopped working**: it expired or was deleted. Create a new one and reconnect.
 
 Still stuck? Email [support@get-ryze.ai](mailto:support@get-ryze.ai).
