@@ -23,7 +23,7 @@ If our defaults work for you, the default connection is faster. Otherwise, let t
 
 ## Fastest way: let AI Marketer set it up
 
-Open AI Marketer in the full chat view (from the sidebar, click **Open as full chat** first) and ask, for example:
+On the **Integrations** page, open the Shopify connect window, switch to the **Custom app** tab and click **Set up with AI Marketer**. Or open AI Marketer in the full chat view (from the sidebar, click **Open as full chat** first) and ask, for example:
 
 ```
 Set up a Shopify custom app for theme edits and redirects
@@ -34,9 +34,9 @@ A browser panel opens next to the chat. You do two things:
 1. **Log in to Shopify** in that panel — with a password, Google or an email code. Passkeys don't work in this browser.
 2. **Paste the credentials yourself.** The agent creates and configures the app and opens its **Settings** page with the **Client ID** and **Client secret**. In the Shopify connect form, switch to the **Custom app** tab and paste both values. Ryze never types your secret for you.
 
-If a Shopify connection already exists in the workspace, remove it first — **Reconnect** keeps the old access.
+If the store is already connected to Ryze, leave the connection in place. Connecting the same store on the **Custom app** tab replaces its access and keeps your blog choice.
 
-The agent setup works in the Ryze app only, not from Slack. The manual steps below do the same thing by hand.
+The agent setup works in the Ryze app only, not from Slack. The manual steps below do the same thing by hand. The **I'll do it manually** button in the connect window shows a short version of them, with a **Copy permissions** button.
 
 ## Step 1 — Create a custom app in Shopify
 
@@ -46,7 +46,7 @@ The agent setup works in the Ryze app only, not from Slack. The manual steps bel
 
 <Steps>
   <Step title="Open Settings → Apps">
-    In your Shopify admin, go to **Settings**, then open **Apps and sales channels**.
+    In your Shopify admin, go to **Settings**, then open **Apps**. Some stores show it as **Apps and sales channels**.
     <Frame><img src="/images/shopify-step-1.png" alt="Apps and sales channels in Shopify settings" /></Frame>
   </Step>
   <Step title="Click Develop apps">
@@ -78,11 +78,11 @@ The agent setup works in the Ryze app only, not from Slack. The manual steps bel
     Under **Access → Scopes**, paste this comma-separated list — or trim it to just the features you plan to use. Missing scopes won't block the connection, but the related features will fail later (for example, without `write_content` Ryze can't publish articles to your blog). You can always add scopes later in the same screen — but scopes added later only take effect after you **Release** a new version and **Install/approve** it on your store (Steps below), then reconnect once in Ryze.
 
     ```
-    read_analytics,read_content,read_metaobjects,read_orders,read_products,read_publications,read_reports,read_themes,write_content,write_metaobjects,write_products,write_publications,write_themes
+    read_analytics,read_content,read_customers,read_metaobjects,read_orders,read_products,read_publications,read_reports,read_themes,write_content,write_metaobjects,write_online_store_navigation,write_products,write_publications,write_themes
     ```
 
     <Note>
-      A custom app can also grant scopes our default connection never requests. Add these only if you need them: `read_customers` to bring your store's customers into Ryze Email as contacts, `read_markets,write_markets` for market and domain settings, and `write_online_store_navigation` for URL redirects. Without `read_customers` Ryze cannot read your customers, so Email has no Shopify contacts to send to. Proposals that depend on these scopes stay **Blocked** on the default connection, because those scopes are not part of the standard Ryze app.
+      Two scopes in this list go beyond our default connection: `read_customers` brings your store's customers into Ryze Email as contacts, and `write_online_store_navigation` creates URL redirects. Add `read_markets,write_markets` yourself if you need market and domain settings. Without `read_customers` Ryze cannot read your customers, so Email has no Shopify contacts to send to. Proposals that depend on these scopes stay **Blocked** on the default connection, because those scopes are not part of the standard Ryze app.
     </Note>
     <Frame><img src="/images/shopify-step-7.png" alt="Add the required scopes" /></Frame>
   </Step>
@@ -101,6 +101,8 @@ The agent setup works in the Ryze app only, not from Slack. The manual steps bel
     <Warning>
       Don't skip this step. Without installing the app, the connection fails with **"The custom app exists, but it isn't installed on this store yet…"** — even though your Client ID and Secret are correct. The same message can appear later if the app is uninstalled from the store: install it again, then click **Reconnect** in Ryze.
     </Warning>
+
+    After the install Shopify opens the app's own URL. If you left the default App URL, you see a page called **Example Domain**. That is normal: close it and go on.
   </Step>
 </Steps>
 
@@ -119,7 +121,7 @@ The agent setup works in the Ryze app only, not from Slack. The manual steps bel
 
 ## Step 4 — Connect in Ryze
 
-On the **Integrations** page, click **Connect** on the Shopify card and switch to the **Custom app** tab, then fill in:
+On the **Integrations** page, click **Connect** on the Shopify card, switch to the **Custom app** tab and click **I'll do it manually**. If the store is already connected, open the same window with **View** → **Add one more account** and enter the same store: Ryze updates that connection and doesn't add a second one. Fill in:
 
 - **Store domain** — e.g. `yourstore.myshopify.com`
 - **Client ID** — the Client ID you copied
@@ -135,6 +137,8 @@ To revoke access later, uninstall the app in your Shopify admin. To rotate the s
 - **"Shopify has no app with this Client ID on this store…"** — check that the store domain is this store's `.myshopify.com` address and that you copied the **Client ID** from this app's **Settings → Credentials**. Or connect on the **Shopify app** tab instead, without keys.
 - **"Shopify refuses custom-app credentials for this store: the app and the store must belong to the same organization in the Dev Dashboard…"** — the app was created in another organization. Create it again from the organization that owns the store, then connect again. Or use the **Shopify app** tab.
 - **"Shopify has no store at …"** — the domain is wrong. Copy the `.myshopify.com` address from **Settings → Domains** in your Shopify admin and try again.
+
+- **Ryze says the app is "not approved to access the Customer object"** — open the app in the Dev Dashboard, go to **Settings → Protected customer data access → Manage**, and request customer data, name, email and phone. For your own store's app Shopify grants this right away, without a review.
 
 More fixes: [Shopify not connecting](/troubleshooting/shopify-not-connecting).
 
