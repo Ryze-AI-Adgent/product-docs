@@ -1,6 +1,6 @@
 ---
 title: "Connect WordPress"
-description: "Connect a self-hosted site with an application password, or a WordPress.com / Jetpack site with one click."
+description: "Connect a self-hosted site by approving access in your WordPress admin (or with an application password), or a WordPress.com / Jetpack site with one click."
 ---
 
 <video
@@ -14,7 +14,7 @@ description: "Connect a self-hosted site with an application password, or a Word
 
 There are two ways to connect WordPress, depending on where your site lives:
 
-- **Self-hosted site** — your WordPress runs on your own hosting (you log in at `yoursite.com/wp-admin`). Connects with an **application password**.
+- **Self-hosted site** — your WordPress runs on your own hosting (you log in at `yoursite.com/wp-admin`). You enter your site address and approve access in your WordPress admin — no password to create or copy. An **application password** is the fallback.
 - **WordPress.com / Jetpack** — your site is hosted on WordPress.com, or it's self-hosted but connected through the Jetpack plugin. Connects with one click — you're redirected to WordPress.com to authorize access, no passwords to copy.
 
 <Frame>
@@ -43,11 +43,19 @@ For Jetpack sites, make sure the Jetpack **JSON API** module is enabled — Ryze
 
 ## Option B — Self-hosted site
 
-A self-hosted site connects with an **application password** — a special key you generate in WordPress that lets Ryze access your site without sharing your real login.
+### Approve in WordPress (the default)
 
-Create it for a user with the **Editor** or **Administrator** role. **Editor** is enough to publish articles; choose **Administrator** if the agent should also update Yoast SEO or Rank Math fields or add code to your site's `<head>` (see [SEO plugins and Code Snippets](#seo-plugins-and-code-snippets)).
+On the **Integrations** page, click **Connect** on the WordPress card and select the **Self-hosted site** tab. Enter your **Site URL** (for example `https://example.com`) and click **Continue**. Ryze sends you to your own WordPress admin: sign in there and approve access. There is no password to create or copy — WordPress hands Ryze its own key.
 
-### Step 1 — Generate an application password
+Approve as a user with the **Editor** or **Administrator** role. **Editor** is enough to publish articles; choose **Administrator** if the agent should also update Yoast SEO or Rank Math fields or add code to your site's `<head>` (see [SEO plugins and Code Snippets](#seo-plugins-and-code-snippets)).
+
+This needs a site on `https://` with application passwords available. If your site doesn't offer it, Ryze says *This site does not offer one-click approval. Create an application password and enter it here.* and opens the form below on its own.
+
+### Enter an application password instead
+
+Use this when approval isn't available on your site, or click **Enter an application password instead** in the connect window. An application password is a special key you generate in WordPress that lets Ryze access your site without sharing your real login. Create it for a user with the **Editor** or **Administrator** role, as above.
+
+#### Step 1 — Generate an application password
 
 <Steps>
   <Step title="Open your profile">
@@ -66,9 +74,9 @@ Create it for a user with the **Editor** or **Administrator** role. **Editor** i
 The application password is shown only once. If you lose it, just generate a new one.
 </Warning>
 
-### Step 2 — Connect in Ryze
+#### Step 2 — Connect in Ryze
 
-On the **Integrations** page, click **Connect** on the WordPress card, select the **Self-hosted site** tab, and fill in:
+On the **Integrations** page, click **Connect** on the WordPress card, select the **Self-hosted site** tab, click **Enter an application password instead**, and fill in:
 
 - **Site URL** — your site address, e.g. `https://example.com`
 - **Username** — the login you use to sign in to WordPress admin (usually at `/wp-admin`)
@@ -94,13 +102,14 @@ To publish to several WordPress sites, click **View** → **Add one more account
 On a self-hosted site, WordPress doesn't let outside apps write Yoast SEO or Rank Math fields by default. When you ask the agent to update SEO titles or meta descriptions, it adds a small snippet (**Ryze Yoast REST Bridge** or **Ryze Rank Math REST Bridge**) through the free **Code Snippets** plugin, which opens those fields to the REST API. Code you ask the agent to add to every page's `<head>` (tracking tags, pixels, verification tags) goes in through Code Snippets the same way.
 
 - If **Code Snippets** is already active, the agent uses it. If it isn't installed, the agent asks you first before installing it.
-- Installing plugins and snippets needs the **Administrator** role. With a lower role, reconnect with an administrator's application password.
+- Installing plugins and snippets needs the **Administrator** role. With a lower role, reconnect as an administrator.
 - This doesn't work on **WordPress.com** connections — there's no plugin access. Paste head code into your theme's header or a header-scripts plugin yourself.
 
 On pages built with **Elementor**, the agent makes content fixes in the Elementor page data (WordPress keeps a separate copy that Elementor doesn't show) and checks the change on the live page.
 
 ## Troubleshooting
 
+- **"You approved the connection, but the site did not accept the password WordPress created for it…"** — a security plugin or your host blocks application passwords, often by removing the Authorization header. Allow them, then try again.
 - **"WordPress rejected the credentials. Check the username and application password."** (self-hosted) — double-check the username and application password.
 - **"WordPress never received the login…"** — one of four things: the site isn't on `https://` (application passwords need it), application passwords are turned off on the site, none has been created yet, or the host strips the Authorization header. Fix the one that applies, then connect again.
 - **"WordPress has no user with this username…"** — enter the WordPress login name of the user who created the application password.

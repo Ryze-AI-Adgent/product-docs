@@ -136,7 +136,8 @@
                   "integrations/klaviyo",
                   "integrations/mailchimp",
                   "integrations/omnisend",
-                  "integrations/instantly"
+                  "integrations/instantly",
+                  "integrations/csv"
                 ]
               },
               {
