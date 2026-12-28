@@ -21,13 +21,13 @@ Find them under **Content Plan** in the SEO sidebar.
 Above the article list, Ryze shows cards for anything that needs your attention:
 
 <Frame>
-  <img src="/images/seo-content-plan.png" alt="Content Plan list view with the drafts-to-approve, publishing destination and recommendations cards above the All, Planned, Drafted and Published tabs" />
+  <img src="/images/seo-content-plan.png" alt="Content Plan list view with the drafts-to-approve, publishing destination and recommendations cards above the article tabs" />
 </Frame>
 
 - **Where articles go live** — the platform your articles publish to, with **Open blog**, **Change destination**, **Connect custom domain** and **Turn on auto-publish**. If nothing is connected yet, you see **Connect your blog** instead: articles are being written, but they have nowhere to go.
 - **N drafts to approve** — shown when **Publishing mode** is **Manual**. Nothing goes live until you approve the drafts.
 - **Recommendations** — **Add brand reference images** and **Add writing instructions**. Both open [SEO → Preferences](/seo/preferences) on the **Content** tab.
-- **Problems** — **N articles didn't publish** (open them on the **Failed** tab to see why and publish again) and **N articles published with warnings** (on the **Warnings** tab: the article is live, but the sitemap, page status or image needs a look).
+- **Problems** — **N articles didn't publish** (open them on the **Failed** tab to see why and publish again) and **N articles published with warnings** (on the **Published with issues** tab: the article is live, but the sitemap, page status or image needs a look).
 
 ## Article types
 
@@ -45,25 +45,28 @@ Topics come from your keywords, your Search Console queries and pages, your comp
 
 ## Article statuses
 
-You'll see articles move through states, available as tabs:
+Each article shows one of these statuses:
 
 | Status | Meaning |
 |--------|---------|
 | **Planned** | The topic is planned; the body isn't written yet. |
-| **Drafted** | The full article is written and waits for its publish date (or your approval in Manual mode). |
+| **Writing** | The draft is being written. |
+| **Draft** | The full article is written and waits for its publish date. |
+| **Needs you** | The full article is written and waits for your approval (Manual mode). |
 | **Published** | Live on your store or CMS. |
+| **Published with issues** | Live, but something needs a look — see [Publish](#publish). |
 | **Failed** | Writing or publishing hit an error — open the article to see why and click **Retry**. |
 
-The **Failed** and **Warnings** tabs appear only when they have articles in them. **Warnings** lists articles that are live but need a look — see [Publish](#publish).
+The tabs are **All**, **Upcoming** (planned, writing and draft articles), **Published**, **Needs you** (drafts to approve, articles published with issues and failed ones), **Published with issues** and **Failed**. A tab other than **All** appears only when it has articles in it. There is no **Drafted** tab: written drafts are under **Upcoming**, or under **Needs you** when they wait for your approval.
 
 ## How articles get written
 
 You don't need to start anything. Ryze writes each planned article automatically: the nightly run picks up every article whose scheduled date has arrived and writes its body if it isn't written yet. With **Publishing mode** set to **Automatic**, the article is published in the same run; in **Manual** mode it waits as a draft for your approval.
 
-Want a draft sooner? Click **Generate** on a planned article (or **⋯ → Generate now** in the list). The draft is ready in a few minutes, and the article moves to **Drafted**.
+Want a draft sooner? Click **Generate now** on a planned article — in the list or on its page. The draft is ready in a few minutes, and the article's status changes to **Draft** (or **Needs you** in Manual mode).
 
 <Frame>
-  <img src="/images/seo-content-plan-generate.png" alt="Planned tab with the ⋯ menu open on an article showing Generate now" />
+  <img src="/images/seo-content-plan-generate.png" alt="A planned article with Generate now" />
 </Frame>
 
 Every article includes:
@@ -71,38 +74,38 @@ Every article includes:
 - **Body** — a complete article at the length set in **SEO → Preferences → Content → Article length**: **Dynamic** (adapts to search intent), 1,200–1,600, 1,700–2,300 or 2,400–2,800 words.
 - **Meta title** and **meta description** — for search snippets.
 - **Products and buttons** — for a store with up to 200 products, the writer sees your whole catalog and links the right products. Call-to-action buttons can point to your key pages — contact, booking, pricing or services.
-- **Images** — an AI-generated cover plus up to 3 in-article images in your chosen **Image style** (**SEO → Preferences → Content → Visuals**). Add reference images there so they match your brand — Ryze takes only their style (technique, palette, light and mood) from them, not the subject or the composition — or turn **AI images** off to publish without images. You can regenerate or replace the cover on the edit page.
+- **Images** — an AI-generated cover plus up to 3 in-article images in your chosen **Image style** (**SEO → Preferences → Content → Visuals**). Add reference images there so they match your brand — Ryze takes only their style (technique, palette, light and mood) from them, not the subject or the composition — or turn **AI images** off to publish without images. You can regenerate or replace the cover on the article page.
 
 ## The article page
 
 Click an article to open it:
 
 - **Article score** — a score out of 100 based on 9 checks: **Optimal content structure**, **Internal links**, **External links**, **Statistics data points**, **Image alt texts**, **Semantic keywords**, **FAQ section**, **Optimized meta tags** and **JSON-LD schema**.
-- **Details** — **Status**, **Archetype** (the article type), **Primary keyword** and, once published, **Live URL**. The meta title and meta description are edited on the edit page.
+- **Details** — **Status**, **Archetype** (the article type), **Primary keyword** and, once published, **Live URL**. The meta title and meta description are edited under **Search engine listing** on the same page.
 - **Search Performance** — published articles show impressions, clicks, CTR and average position from Search Console. In the list, the **Impressions** and **Trend** columns show the same; click **Refresh** at the top of Content Plan to update them.
-- **Improve This Article** (on drafts) and **Improve Articles** (at the top of Content Plan, for the whole plan) open the agent. It reviews the articles and asks you before changing anything.
+- **Improve This Article** (on written drafts and published articles) and **Improve Articles** (at the top of Content Plan, for the whole plan) open the agent. It reviews the articles and asks you before changing anything.
 
 ## Edit an article
 
-Open an article and click **Edit** (in the list: **⋯ → Edit / Reschedule**). The edit page has:
+Click an article to open it. There is no separate edit page and no **Edit / Reschedule** menu: the article page itself is where you edit.
 
-- **Title**, and on the right a **Details** card with **Slug**, **Meta title**, **Meta description** and **Scheduled date**.
-- **Featured image** — **Replace**, **Remove** or **Regenerate** (describe what should change and the AI reworks the image).
+- **Title**, **Slug**, **Meta title**, **Meta description** and **Scheduled date**.
+- **Cover** — **Replace**, **Remove** or **Regenerate** (describe what should change and the AI reworks the image).
 - A visual editor for the body: headings, lists, tables, links, and Ryze blocks from the **/** menu — **TL;DR**, **Stats**, **FAQ**, **Quote**, **Products** (pick products from your store) and **CTA**.
 
 
 <Frame>
   <img src="/images/seo-edit-article.png" alt="Article edit page with the Details card, the featured image with Regenerate and Replace, and the / menu open in the editor" />
 </Frame>
-Click **Save** when you're done. You can also just ask the agent in chat to make a change.
+**Save** and **Discard** appear once you change something — click **Save** when you're done. You can also just ask the agent in chat to make a change.
 
-To delete an article that isn't published yet, open its **⋯** menu and click **Delete**, then confirm.
+To delete an article that isn't published yet, open it, choose **Delete** from the **⋯** menu and confirm.
 
 ### Edit, move or remove a published article
 
-Published articles stay editable in Ryze. Open the article, click **Edit** and save — then click **Publish edits** in the banner at the top of the article page to update the live copy. The slug of a live article can't change; unpublish it first.
+Published articles stay editable in Ryze. Open the article, make your changes and click **Save and publish** — the edits are saved and sent to the live copy in one step. If the update doesn't reach your site, Ryze tells you, and the article page shows **Publish edits** to send it again. The slug of a live article can't change; unpublish it first.
 
-From the **⋯** menu of a published article in the list you can also:
+From the **⋯** menu on a published article's page you can also:
 
 - **Republish** — push it again, or move it to another connected platform (optionally removing the old copy).
 - **Unpublish** — remove it from your site and return it to drafts.
@@ -125,7 +128,7 @@ With **Publishing mode** set to **Automatic**, each night Ryze publishes every a
 
 Content Plan shows one week at a time, day by day, with **Today** and arrows to move between weeks. Each article sits on the day it goes live, with its status — **Published**, **Published with issues**, **Draft**, **Needs you**, **Planned**, **Writing** or **Failed**. The tabs **All**, **Upcoming**, **Published**, **Needs you**, **Published with issues** and **Failed** filter by status; **Needs you**, **Published with issues** and **Failed** list every such article, not only this week's, and **Upcoming** also shows articles with no date yet. If a week is empty, **Plan this week** asks the agent to plan articles for it from your keywords.
 
-Click an article to open its page. Title, meta, body and image are editable right there, also after the article is published — **Save** pushes the edits to your site. Change the **Scheduled date** on the same page; the slug and the date lock once the article is live.
+Click an article to open its page. Title, meta, body and image are editable right there, also after the article is published — there the button is **Save and publish**, and it pushes the edits to your site. Change the **Scheduled date** on the same page; the slug and the date lock once the article is live.
 
 ### Can I stop Ryze from creating drafts?
 
@@ -137,7 +140,7 @@ There's no switch that pauses the content plan. To stay in control:
 
 ## Publish
 
-On a **Drafted** article, click **Publish now**. A dialog lets you choose where this one article goes live — your workspace default is preselected. Ryze pushes it to your connected store or CMS and, once live, resubmits your sitemap in Google Search Console (this needs Search Console connected; Ryze finds your sitemap through robots.txt and submits the one that lists the article, and skips a page that is set to noindex or doesn't open) and about 30 minutes later checks that the page opens. The article moves to **Published** with a link to the live page.
+On a written article that isn't live yet (**Draft** or **Needs you**), click **Publish now**. A dialog lets you choose where this one article goes live — your workspace default is preselected. Ryze pushes it to your connected store or CMS and, once live, resubmits your sitemap in Google Search Console (this needs Search Console connected; Ryze finds your sitemap through robots.txt and submits the one that lists the article, and skips a page that is set to noindex or doesn't open) and about 30 minutes later checks that the page opens. The article moves to **Published** with a link to the live page.
 
 <Frame>
   <img src="/images/seo-publish-now.png" alt="A drafted article with the Publish now button" />

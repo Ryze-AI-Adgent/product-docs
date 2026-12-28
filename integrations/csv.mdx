@@ -1,0 +1,36 @@
+---
+title: "Upload a CSV file"
+description: "Upload a CSV file — a contact list, an order export — so its rows can be used in dashboards, widgets and email segments."
+---
+
+The **CSV** card on the Integrations page is where you bring your own data as a file: a list of contacts for email, an export of wholesale orders, anything in rows and columns. Ryze copies the rows into your workspace data, where dashboards, widgets and [email segments](/email/campaigns#segments) can read them.
+
+## Upload a file
+
+<Steps>
+  <Step title="Open the CSV page">
+    Open **Integrations** in the sidebar and click the **CSV** card.
+  </Step>
+  <Step title="Add the file">
+    Click **New file** and give it a **Name**. Choose **Upload file** and drop your CSV, or **Paste CSV** and paste the text. Click **Add file**.
+  </Step>
+</Steps>
+
+The first row holds the column names. A file can be up to 25 MB, 200,000 rows and 100 columns, and a workspace holds up to 500 files. The rows are ready to use once the file is copied, usually within a few minutes. Adding files needs the Edit role.
+
+To update a list, open the file's menu and click **Replace file**: the new file takes the place of the old one, and rows missing from it are removed. **Delete** removes the rows from your data, and any widget built on the file becomes empty.
+
+## Send email to the people in the file
+
+Uploading a file doesn't create an email list on its own. You build a [segment](/email/campaigns#segments) over it:
+
+1. Open **Email → Segments** and click **New segment**.
+2. Choose **With AI** and tell the agent which file and which people you want — it finds them and saves the segment. Or choose **Manually** and pick an Analytics widget whose query reads the file and returns an email column.
+
+The file needs a column with email addresses. Every other column, such as first name, can be used in the email as a merge tag like `{{first_name}}`.
+
+<Note>
+**New segment** doesn't take a file, and a CSV attached to a chat is only read by the agent in that chat — it doesn't become an email list. Contacts for email are uploaded here, in **Integrations → CSV**. **Brand → Media** takes only images and videos.
+</Note>
+
+Still stuck? Email [support@get-ryze.ai](mailto:support@get-ryze.ai).
