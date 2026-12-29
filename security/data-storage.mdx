@@ -43,13 +43,13 @@ We rely on a small, vetted set of sub-processors, each operating under strict da
 
 - **Cloud hosting & database** — stores your account data and encrypted access tokens
 - **File storage** — stores files you upload and files Ryze generates for you
-- **AI inference** — powers the AI agent in the Ryze app, automations, reports and content generation, and the tools you call from Claude, ChatGPT or Grok
+- **AI inference** — powers the AI agent in the Ryze app, automations, reports and content generation. Tool calls you make from Claude, ChatGPT or Grok do not go through it
 - **Monitoring & error tracking** — system health and security alerts
 - **Payments** — billing; card details are handled by the payment processor and never stored by Ryze
 
 ## Tenant isolation
 
-Every customer's data is isolated at the database level using row-level security. One customer's data is never accessible to another — isolation is enforced by default, not by configuration.
+Customer data is scoped by workspace. Access checks and row-level security limit users to the workspaces they belong to, and our background services filter data by workspace.
 
 ## Monitoring and response
 
@@ -90,10 +90,10 @@ To request a DPA or our security document, email [support@get-ryze.ai](mailto:su
 
 Delete any account connection or your entire account at any time.
 
-**Automatic deletion**
+**When you delete your account**
 
-If you delete your account, all your data is permanently deleted within 30 days.
+Deleting your account deletes its workspaces and the data stored in them. Data synced from your connected platforms is kept until you ask us to delete it: email [support@get-ryze.ai](mailto:support@get-ryze.ai), and we delete it within 30 days.
 
 **Backups**
 
-We keep encrypted backups for disaster recovery. These are also deleted when you delete your account.
+We keep encrypted backups for disaster recovery. They expire on the hosting provider's retention schedule.
