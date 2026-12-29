@@ -104,6 +104,12 @@ The agent setup works in the Ryze app only, not from Slack. The manual steps bel
 
     After the install Shopify opens the app's own URL. If you left the default App URL, you see a page called **Example Domain**. That is normal: close it and go on.
   </Step>
+  <Step title="Let Shopify share orders and customers">
+    Shopify counts orders as customer data and doesn't share them until you allow it. In the app, open **Settings → Protected customer data access** and click **Manage**. Select customer data, name, email and phone, then click **Request access**. For your own store's app Shopify grants this right away. If you don't want to share contact details, select only customer data.
+  </Step>
+  <Step title="Leave the IP allowlist off">
+    If the app's settings show **Enforce IP allowlist**, leave it off. Ryze doesn't use fixed IP addresses: they belong to our hosting providers and can change, so an allowlist can block Ryze later.
+  </Step>
 </Steps>
 
 ## Step 3 — Allow customer data and copy your credentials
