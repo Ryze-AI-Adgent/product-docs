@@ -1,0 +1,91 @@
+---
+title: "Connect Ryze to Rakazo"
+sidebarTitle: "Rakazo"
+description: "Add Ryze AI to Rakazo, sign in to Ryze in your browser, and your bots can work with your ad, analytics and search data. No API key needed."
+---
+
+[Rakazo](https://rakazo.com) is an open-source platform for AI bots. Each bot has its own computer, connects to your apps, and can run tasks on a schedule. You can use it in Rakazo's cloud or on your own server.
+
+Ryze AI is listed in the [Rakazo integrations](https://rakazo.com/integrations/) catalog. Connect it once and your bots can work with the Google Ads, Meta Ads, Google Analytics, Search Console and store accounts you've linked to Ryze.
+
+<a href="https://rakazo.com/integrations/ryze-ai/">
+  <img className="block dark:hidden" src="/images/available-on-rakazo-light.svg" alt="Available on Rakazo" width="180" noZoom />
+  <img className="hidden dark:block" src="/images/available-on-rakazo-dark.svg" alt="Available on Rakazo" width="180" noZoom />
+</a>
+
+<Note>
+You need an active Ryze plan or free trial (Paid Ads, Agency or an SEO plan). Without one, a bot can list your workspaces and connect platforms, but every other Ryze tool replies that a subscription is required, with a link to start your trial or fix your payment.
+</Note>
+
+## What you can do
+
+**Get a morning ad report.** Ask a bot for a routine, and it reports back in the same chat:
+
+> Every weekday at 8am, pull yesterday's Google Ads and Meta Ads spend and conversions by campaign, and tell me what changed.
+
+**Cut wasted ad spend.** Ask a bot to look first and change things after you say yes:
+
+> Find Google Ads search terms from the last 30 days that spent money and brought no conversions. Suggest negative keywords and wait for my OK before you add them.
+
+## Add Ryze AI
+
+Use Rakazo on the web or in the desktop app.
+
+<Steps>
+  <Step title="Open Integrations">
+    In Rakazo, choose **Connect apps** at the bottom of the sidebar. This opens **Integrations**.
+  </Step>
+  <Step title="Find Ryze AI and connect it">
+    Search for `Ryze AI`, open it, and choose **Connect**.
+  </Step>
+  <Step title="Sign in">
+    Choose **Sign in**. Your browser opens Ryze. Sign in to Ryze if asked.
+  </Step>
+  <Step title="Pick workspaces and allow">
+    Ryze asks **Do you know this app?** and shows the address of the app that wants to connect. Check that it's the address where you use Rakazo, for example `app.rakazo.com`. Under **Workspaces**, select the ones your bots can use, then click **Allow**.
+    <Frame><img src="/images/rakazo-allow.png" alt="The Ryze page that shows app.rakazo.com, a workspace list and the Allow button" /></Frame>
+  </Step>
+  <Step title="Give a bot access">
+    Back in Rakazo, with a bot selected, choose **Use in this bot** on the Ryze AI page.
+  </Step>
+</Steps>
+
+## Can't find Ryze AI in your Rakazo?
+
+The app catalog depends on your Rakazo server, so a self-hosted one may not show it. You can add Ryze by URL instead:
+
+1. In **Integrations**, choose **+**, then **MCP server**.
+2. Enter `Ryze AI` as the name and this address:
+
+   ```
+   https://connector.get-ryze.ai/mcp
+   ```
+3. Choose **OAuth** as the sign-in method, and pick which spaces and bots can use it.
+4. Choose **Save and sign in**, then finish on the Ryze page as in step 4 above.
+
+## Choose what a bot can do without asking
+
+Bots can read your data and also make changes in your ad accounts, so decide how much they do on their own. In Rakazo, open **Settings → Approvals** and pick a mode. With **Ask**, a bot checks with you before any action that changes something, unless you saved an **Always allow** rule for it.
+
+<Warning>
+With **Never ask**, a bot runs its actions without waiting for you. That includes changes to live campaigns and budgets.
+</Warning>
+
+## New to Ryze?
+
+You don't need to sign up separately. On the Ryze sign-in page, enter your email and type the code we send you. Ryze then asks for your website and helps you connect your accounts before you allow the connection.
+
+To use the tools, start your free trial in **Organization Settings → Billing**, or open the link the bot shows when it says a subscription is required.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Connect your platforms" icon="plug" href="/integrations/overview">
+    Link Google, Meta, Analytics and more.
+  </Card>
+  <Card title="Rakazo docs: connect apps" icon="book" href="https://rakazo.com/docs/integrations/">
+    More about apps, accounts and tool permissions in Rakazo.
+  </Card>
+</CardGroup>
+
+Having trouble connecting? Email [support@get-ryze.ai](mailto:support@get-ryze.ai).
