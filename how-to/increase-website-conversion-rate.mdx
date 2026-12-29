@@ -43,7 +43,7 @@ To improve your website conversion rate, find the one step where most people lea
     A conversion rate is only as good as the count behind it. If you haven't checked recently, run **Check that tracking works** on **Templates** first — see [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
   </Step>
   <Step title="Set up your conversions">
-    Open **Website → Conversions** in the sidebar and click **Setup with agent**. The agent checks what you've connected, works out what counts as a conversion for your business and proposes the steps to it:
+    Open **Website → Conversions** in the sidebar and click **Set up with AI Marketer**. The agent checks what you've connected, works out what counts as a conversion for your business and proposes the steps to it:
 
     - a store: **Visits → Product views → Add to cart → Checkout started → Orders**;
     - a service business: visits, the service or contact page, then a sent lead or a call;
@@ -55,13 +55,13 @@ To improve your website conversion rate, find the one step where most people lea
     Each conversion shows its count for the **Last 14 days** against the previous 14. Open one to see the funnel: the share of people who reached each step from the one before, split into **Phone** and **Desktop**. Right after setup the agent walks the main conversion on your live site, on a phone and on desktop, and repeats the walk every week. It looks for things you can point at: a popup over most of the phone screen, a chat bubble covering the main button, a form with more than 6 fields, a phone number you can't tap, shipping shown only at checkout, a layout that breaks on a phone. A problem is filed only after it shows up in two separate page loads.
   </Step>
   <Step title="Approve the fixes">
-    Each problem arrives under **To review** on the Conversions page and in your [Inbox](/agent/approvals). Open a card to see the step and page it affects, what is there now and what it becomes, and the evidence.
+    Each problem arrives under **To review** on the Conversions page and in your [Inbox](/agent/approvals). Open a card, then **What changes**, to see the step and page it affects, what is there now and what it becomes, and the evidence.
 
     <Frame caption="A Conversions change: entity, before and after, evidence">
       <img src="/images/how-to/cro-change.png" alt="Change card in Conversions proposing to show a 10% offer as a bottom bar instead of a full-screen popup on phones, with entity, before and after, and evidence" />
     </Frame>
 
-    Click **Approve**, **Approve with a note** to tell the agent what to do differently, or **Reject**. On Shopify, WordPress or a GitHub-built site, the agent changes only what the card names and checks the result. When the element lives in a tool Ryze can't edit — a form or popup app, the hosted checkout, a Webflow or Wix site — the card is **Blocked** and says where to make the change; then click **Acknowledge**.
+    Click **Approve**, **Approve with a note** to tell the agent what to do differently, or **Reject**. On Shopify, WordPress or a GitHub-built site, the agent changes only what the card names and checks the result. When the element lives in a tool Ryze can't edit — a form or popup app, the hosted checkout, a Webflow or Wix site — the card shows **Needs you** and says where to make the change; when it's made, click **Thanks, done!**.
   </Step>
   <Step title="Fix the pages that bring traffic but don't convert">
     The funnel shows where people leave; this shows which entry pages waste the most visits. Open **Automations** in the sidebar and click **Templates**, pick the **Website** chip and on **Landing page CRO** choose **Run once** from the arrow on **Run**.
@@ -111,7 +111,7 @@ To watch the funnel every week, search Templates for `funnel` and set **Weekly s
 
 ## If it didn't work
 
-- **Setup can't find any steps.** Neither Google Analytics nor PostHog is connected, or they have no recent data. Connect one and click **Setup with agent** again.
+- **Setup can't find any steps.** Neither Google Analytics nor PostHog is connected, or they have no recent data. Connect one and click **Set up with AI Marketer** again.
 - **A note says a step could not be counted.** Ask the agent in chat to check how that step is counted.
 - **Every card is marked Needs you.** No site connection can write the change. Connect Shopify, WordPress or the GitHub repository your site is built from, or make the change in your site builder and click **I applied it**.
 
