@@ -59,6 +59,7 @@
               "chatgpt/connect",
               "grok/connect",
               "muse/connect",
+              "rakazo/connect",
               "claude/permissions",
               "claude/faq",
               "agent-api"
