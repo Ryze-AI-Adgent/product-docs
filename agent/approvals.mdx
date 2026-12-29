@@ -14,10 +14,10 @@ description: "The agent finds improvements in your accounts on its own and bring
 
 Approvals flip the direction of work. Instead of you checking dashboards for problems, the agent continuously researches your connected accounts — SEO and paid — and when it finds something worth fixing, it files a proposal. You review the exact change, approve or reject, and on approval the agent applies it.
 
-Proposals land on **Home**, in the **Needs you** list — the badge on Home shows how many are waiting. Click **View all** to open the **Inbox** with everything that needs your decision.
+Proposals land on **Home**, in the **Needs you** list — the badge on Home shows how many are waiting. Click **View all** to open your Inbox: the full list of everything that needs your decision. **Back to chat** closes it.
 
 <Frame>
-  <img src="/images/approvals-inbox.png" alt="The Inbox with everything that needs your decision" />
+  <img src="/images/approvals-inbox.png" alt="The full Needs you list on Home: site issues with a Review button, a proposal that needs Google Analytics connected, and proposals with Reject and Approve" />
 </Frame>
 
 ## What a proposal looks like
@@ -25,32 +25,36 @@ Proposals land on **Home**, in the **Needs you** list — the badge on Home show
 Every proposal is specific and grounded in your data — never "consider improving X". Open one to see:
 
 - **Title and description** at the top — what's wrong, what it costs you, and why it matters, with real numbers from your accounts.
+- **Timeline** — when the agent found it and every step since.
+
+Open the details line under the description — **What changes** or **How we calculated this**, for example — to see the rest:
+
+- **Expected impact**, when there's a figure — an estimate (**est.**) or a measured one (**measured**). Some cards show their main figure at the top instead.
 - **Entity** — the exact account and campaigns the change touches.
 - **Proposed changes** — a before/after table of every change the agent wants to make.
 - **Evidence** — the data the agent pulled to reach its conclusion.
 
-Each proposal is labeled **SEO**, **Paid Ads**, **Local SEO**, **Conversions** or **Social**, so you can tell at a glance which part of your marketing it touches.
+Each proposal carries the icon of the platform it touches — Shopify, Google Ads or Search Console, for example. The open card also shows the platform's name.
 
 ## Approve or reject
 
-- **Approve** — the agent applies the change to your account and verifies it landed. Use the arrow next to the button to pick **Approve with a note** when you want something done differently — for example "keep the daily budget at €20" or "apply only to the UK campaign". The agent reads your note before touching anything.
-- **Reject** — nothing is touched. You can add an optional reason, which helps the agent propose better changes next time.
+- **Approve** — the agent applies the change to your account and verifies it landed. Click the button and pick **Approve without a note**, or **Approve with a note** when you want something done differently — for example "keep the daily budget at €20" or "apply only to the UK campaign". The agent reads your note before touching anything.
+- **Reject** — nothing is touched. You can pick a reason or type your own — both optional — which helps the agent propose better changes next time. If the idea is right but the details aren't, pick **Right idea, change the details** and approve it with a note instead.
 
 ## After you decide
 
 - An approved card moves to **Applying**, then to **Applied** or **Failed** — either way with an **Agent note** on what was done or why it didn't work. **Already resolved** means the agent re-checked and the problem was already gone.
 - Your note from **Approve with a note** is shown on the card as **Your note**.
-- **Expected impact** shows the estimated effect (**est.**) or, once there's data, the measured one (**measured**).
-- **Tracing** → **View research run**, **View apply run** or **View revert run** opens the agent's chat for that card, so you can see exactly what it looked at and did.
+- **Timeline** lists each step with its date. Click a step that's a link, such as **We made the change**, to open the agent's chat for it and see exactly what it did. The link shows for the person whose chat it is.
 - On a **Conversions** card, **Before and after** shows the conversion rate of the **Funnel step** the change fixed — before the change and after it, on **Phone**, **Desktop** or both. In the Inbox list, the row shows **Too little data** until enough visitors have passed through.
 
-Every card carries one status: **Proposed**, **Applying**, **Applied**, **Failed**, **Already resolved**, **Rejected**, **Acknowledged** or **Reverted**.
+Every card carries one status: **Proposed**, **Applying**, **Applied**, **Failed**, **Already resolved**, **Rejected**, **Acknowledged**, **Reverted** or **Expired** (nobody answered in time).
 
 ## Undo an applied change
 
 Changed your mind about a change the agent applied? Open the **Applied** card and click **Revert**, then confirm in **Revert this change**. The agent puts back the value from before the change. If someone has edited it since, it leaves everything as it is and tells you.
 
-While it works, the card shows **Reverting**; when it's done, the status turns to **Reverted**. If the old value couldn't be confirmed, you'll see **Revert failed** and the change is treated as still live. **View revert run** under **Tracing** shows what the agent did. **Revert** is available on applied fixes — not on blocked items or opportunities — and only once per card.
+While it works, the card shows **Reverting**; when it's done, the status turns to **Reverted**. If the old value couldn't be confirmed, you'll see **Revert failed** and the change is treated as still live. The revert step in the **Timeline** opens the chat where the agent did it. **Revert** is available on applied fixes — not on blocked items or opportunities — and only once per card.
 
 ## Decide from a chat
 
@@ -64,20 +68,24 @@ Sometimes the agent finds a real problem but can't fix it from its side — a ta
 - **Thanks, done!** — the card lists the steps to take outside Ryze, one per line, and where to click. Do them, then click the button; Ryze makes the change, unless your step already was the change.
 - **Answer** — the agent has a question. Pick a choice or type your own, then click **Send answer**.
 
+If Ryze checks after you've connected something or done the steps and the problem is still there, the card comes back marked **Not done yet**, with what it found.
+
 Click **Won't do** if you don't want to do it.
 
 ## Opportunities
 
-Besides fixes, the agent files a second kind of proposal: an **Opportunity** — demand you aren't capturing yet rather than something that's broken. Today these are SEO cards: a search query with real volume where you're outside the top 20, or a question AI assistants keep answering without naming you.
+Besides fixes, the agent files a second kind of proposal: an **Opportunity** — demand you aren't capturing yet rather than something that's broken. Most are SEO cards: a search query with real volume where you're outside the top 20, or a question AI assistants keep answering without naming you. With Google Ads or Meta Ads connected, you can also get a proposal for a new [managed campaign](/paid-ads/managed-campaigns).
 
-Each opportunity proposes **one new article for your Content Plan**. Instead of a before/after table, the card shows **Setup**:
+An SEO opportunity proposes **one new article for your Content Plan**. Instead of a before/after table, the card shows **Setup**:
 
 - **Title**, **Primary keyword** and **Archetype** (the type of article)
 - **Monthly searches**, when there's volume data
 - **What it must cover** — the points the article has to answer
 - **Replaces** and **Replaced topic searches** — when the article takes the place of a topic already planned
 
-Under **Who can apply it**, the card says **Can be applied by Ryze**: click **Approve** and Ryze writes the article and publishes it like any other Content Plan article. Click **Reject** to skip it.
+A paid ads opportunity shows the campaign instead: its platform, account, goal, daily budget, location and landing page, and the Ryze fee. Approving it launches the campaign.
+
+Under **Who can apply it**, the card says **Can be applied by Ryze**: click **Approve** on an article and Ryze writes it and publishes it like any other Content Plan article. Click **Reject** to skip it.
 
 The agent keeps a short backlog, so you see at most a couple of opportunities at a time.
 
@@ -91,11 +99,11 @@ On **Home**, click **Edit** next to **Needs you** (or next to **Back to chat** i
 
 ## Auto-apply
 
-In the same **Edit** drawer, **Auto-apply** lists the kinds of fixes, grouped by product — for example **Titles and descriptions**, **Internal links**, **Blocked searches** or **Review replies**. Turn a group on and Ryze applies new fixes of that kind without asking, up to 20 a day for the workspace. Use **What should Ryze skip?** to rule things out, for example "Never touch the homepage." A card applied this way shows **Approved automatically**.
+In the same **Edit** drawer, **Auto-apply** lists the kinds of fixes, grouped by product — for example **Titles and descriptions**, **Internal links**, **Blocked searches** or **Review replies**. Turn a group on, click **Done**, then **Save**, and Ryze applies new fixes of that kind without asking, up to 20 a day for the workspace. Use **What should Ryze skip?** to rule things out, for example "Never touch the homepage." A card applied this way shows **Approved automatically** in its **Timeline**.
 
 ## Proposals from automations
 
-An [automation](/agent/schedules) that finds a change worth making — a budget, bid, targeting, keyword, creative or content change — files it as a card here too. The agent can't read replies to the result email, so don't answer it with "approve" or new instructions: open **Home → Needs you** or the **Inbox** and click **Approve** or **Reject** on the card. To give the agent new instructions, start a new chat or edit the automation.
+An [automation](/agent/schedules) that finds a change worth making — a budget, bid, targeting, keyword, creative or content change — files it as a card here too. The agent can't read replies to the result email, so don't answer it with "approve" or new instructions: open **Home → Needs you** (**View all** shows every card) and click **Approve** or **Reject** on the card. To give the agent new instructions, start a new chat or edit the automation.
 
 ## How proposals are found
 
