@@ -286,6 +286,14 @@
               },
               "seo/preferences",
               "seo/ai-visibility",
+              {
+                "group": "Agentfront",
+                "pages": [
+                  "seo/agentfront",
+                  "seo/agentfront-setup",
+                  "seo/agentfront-manage"
+                ]
+              },
               "seo/conversions",
               "chrome-extension",
               "seo/faq"
