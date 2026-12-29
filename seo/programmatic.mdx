@@ -18,20 +18,20 @@ Find them under **Content Plan** in the SEO sidebar.
 
 ## At the top of Content Plan
 
-Above the article list, Ryze shows cards for anything that needs your attention:
+Above the article list, Ryze shows where your articles go and what needs your attention:
 
 <Frame>
-  <img src="/images/seo-content-plan.png" alt="Content Plan list view with the drafts-to-approve, publishing destination and recommendations cards above the article tabs" />
+  <img src="/images/seo-content-plan.png" alt="Content Plan with the blog address button and the Auto-publish switch under the title, the Needs you list, and the week with its tabs" />
 </Frame>
 
-- **Where articles go live** — the platform your articles publish to, with **Open blog**, **Change destination**, **Connect custom domain** and **Turn on auto-publish**. If nothing is connected yet, you see **Connect your blog** instead: articles are being written, but they have nowhere to go.
-- **N drafts to approve** — shown when **Publishing mode** is **Manual**. Nothing goes live until you approve the drafts.
-- **Recommendations** — **Add brand reference images** and **Add writing instructions**. Both open [SEO → Preferences](/seo/preferences) on the **Content** tab.
-- **Problems** — **N articles didn't publish** (open them on the **Failed** tab to see why and publish again) and **N articles published with warnings** (on the **Published with issues** tab: the article is live, but the sitemap, page status or image needs a look).
+- **Where articles go live** — the button with your blog's address. Its menu has **Open blog**, **Change destination** and, on a free Ryze subdomain, **Connect custom domain**. If nothing is connected yet, you see a notice with **Connect blog** instead: articles are being written, but they have nowhere to go.
+- **Auto-publish** — the same setting as **Publishing mode** in [SEO → Preferences](/seo/preferences#publishing). On: articles go live on their dates. Off: each written article waits for your approval.
+- **Needs you** — drafts to approve, with **Publish now**, and articles that failed or were published with issues, with **Review**.
+- **90 articles waiting** — once 90 written articles wait for your approval, a notice says that no new ones are planned until you publish some. **Publish 3 a day** turns **Auto-publish** on: the waiting articles that have a date go out 3 each weekday, and new ones publish without your approval.
 
 ## Article types
 
-Each month's topics are split across seven article types. The type is shown as **Archetype** on the article page:
+Each month's topics are split across seven article types. The type is shown as **Type** on the article page:
 
 - **Best-N listicle** — about a quarter of the plan
 - **Alternatives**
@@ -66,7 +66,7 @@ You don't need to start anything. Ryze writes each planned article automatically
 Want a draft sooner? Click **Generate now** on a planned article — in the list or on its page. The draft is ready in a few minutes, and the article's status changes to **Draft** (or **Needs you** in Manual mode).
 
 <Frame>
-  <img src="/images/seo-content-plan-generate.png" alt="A planned article with Generate now" />
+  <img src="/images/seo-content-plan-generate.png" alt="The Upcoming tab with a Generate now button on each planned article" />
 </Frame>
 
 Every article includes:
@@ -80,9 +80,9 @@ Every article includes:
 
 Click an article to open it:
 
-- **Article score** — a score out of 100 based on 9 checks: **Optimal content structure**, **Internal links**, **External links**, **Statistics data points**, **Image alt texts**, **Semantic keywords**, **FAQ section**, **Optimized meta tags** and **JSON-LD schema**.
-- **Details** — **Status**, **Archetype** (the article type), **Primary keyword** and, once published, **Live URL**. The meta title and meta description are edited under **Search engine listing** on the same page.
-- **Search Performance** — published articles show impressions, clicks, CTR and average position from Search Console. In the list, the **Impressions** and **Trend** columns show the same; click **Refresh** at the top of Content Plan to update them.
+- **Article score** — a score out of 100 based on 8 checks: **Optimal content structure**, **Internal links**, **External links**, **Statistics data points**, **Image alt texts**, **Semantic keywords**, **FAQ section** and **Optimized meta tags**.
+- **Details** under the title — the status, the platform, the date, **Type** (the article type) and, once published, **Live URL**. The meta title and meta description are edited under **Search engine listing** on the same page.
+- **Search Performance** — published articles show impressions, clicks, CTR and average position from Search Console. In the list, each published article shows its impressions, clicks and the change over 30 days; click **Refresh** at the top of Content Plan to update them.
 - **Improve This Article** (on written drafts and published articles) and **Improve Articles** (at the top of Content Plan, for the whole plan) open the agent. It reviews the articles and asks you before changing anything.
 
 ## Edit an article
@@ -93,10 +93,10 @@ Click an article to open it. There is no separate edit page and no **Edit / Resc
 - **Cover** — **Replace**, **Remove** or **Regenerate** (describe what should change and the AI reworks the image).
 - A visual editor for the body: headings, lists, tables, links, and Ryze blocks from the **/** menu — **TL;DR**, **Stats**, **FAQ**, **Quote**, **Products** (pick products from your store) and **CTA**.
 
-
 <Frame>
-  <img src="/images/seo-edit-article.png" alt="Article edit page with the Details card, the featured image with Regenerate and Replace, and the / menu open in the editor" />
+  <img src="/images/seo-edit-article.png" alt="The article page with the cover, the article score, the content editor with Save and Discard, and the Search engine listing fields" />
 </Frame>
+
 **Save** and **Discard** appear once you change something — click **Save** when you're done. You can also just ask the agent in chat to make a change.
 
 To delete an article that isn't published yet, open it, choose **Delete** from the **⋯** menu and confirm.
@@ -154,7 +154,7 @@ There's no switch that pauses the content plan. To stay in control:
 On a written article that isn't live yet (**Draft** or **Needs you**), click **Publish now**. A dialog lets you choose where this one article goes live — your workspace default is preselected. Ryze pushes it to your connected store or CMS and, once live, resubmits your sitemap in Google Search Console (this needs Search Console connected; Ryze finds your sitemap through robots.txt and submits the one that lists the article, and skips a page that is set to noindex or doesn't open) and about 30 minutes later checks that the page opens. The article moves to **Published** with a link to the live page.
 
 <Frame>
-  <img src="/images/seo-publish-now.png" alt="A drafted article with the Publish now button" />
+  <img src="/images/seo-publish-now.png" alt="An article waiting for approval with the Publish now button at the top right" />
 </Frame>
 
 <Frame>
@@ -185,7 +185,7 @@ Ryze also publishes to [HubSpot](/integrations/hubspot), [HighLevel](/integratio
 
 ### Choose the publish target
 
-With several platforms connected, pick which one receives your articles in **SEO → Preferences → Publishing → Publish to**. The gear icon (**Settings**) at the top of Content Plan opens the same page.
+With several platforms connected, pick which one receives your articles in **SEO → Preferences → Publishing → Publish to**. The settings icon (**Preferences**) at the top of Content Plan opens the same page.
 
 <Frame>
   <img src="/images/seo-preferences-publishing.png" alt="The Publish to selector and the Override blog URL field in SEO Preferences" />
@@ -197,7 +197,7 @@ With several platforms connected, pick which one receives your articles in **SEO
 ### Manual vs automatic
 
 - **Manual** — you click **Publish now** on each draft.
-- **Automatic** (the default) — Ryze publishes drafts on schedule, by their assigned date, at a steady daily pace rather than all at once. Change a draft's date on its edit page.
+- **Automatic** (the default) — Ryze publishes drafts on schedule, by their assigned date, at a steady daily pace rather than all at once. Change a draft's date on its article page.
 
 <Note>
 If a publish fails, Ryze retries it up to 3 times; after that the article is marked **Failed** with the error — open it and click **Retry**. If your platform is busy, publishing is postponed to the next nightly run.
