@@ -18,7 +18,7 @@ You pay for the AI's thinking, not its plumbing. Every time the model reasons �
 
 An AI step costs **1 credit** on Ryze's main model. Simple, well-defined replies run on a lighter model at **0.5 credits** a step; deep work — audits, "why did sales drop", budget and strategy plans — runs on the strongest model at **1.5 credits** a step.
 
-There is no model to pick. Ryze chooses the model for each reply, and the coin icon under the reply shows what it cost.
+There is no model to pick. Ryze chooses the model for each reply, and the **…** menu next to the reply shows what it cost.
 
 A simple reply is one step. When the AI pulls data or edits a campaign, it takes an extra step per round of tool results it reads — most tool calls are free.
 
@@ -43,7 +43,7 @@ Everything else the agent calls is free: Google Ads, Meta, GA4, Search Console, 
 - **"Generate 3 ad creatives for our spring launch."** → three creatives (7.5), a few steps, and 1.5 for each photo the agent generates. **Usually 12–18 credits.**
 
 <Frame>
-  <img src="/images/credits-used-breakdown.png" alt="Hovering the coin icon under an AI reply shows how many credits it used" />
+  <img src="/images/credits-used-breakdown.png" alt="The … menu open next to an AI reply: Copy, and 3 credits used" />
 </Frame>
 
 ## Agent runs
@@ -60,7 +60,7 @@ Ad creatives, UGC videos and web search run inside the Ryze app, not through the
 
 ## See the cost of any reply
 
-Hover the coin icon under any AI message to see exactly what it cost.
+Hover over an AI reply and click **…** next to it: the last line of the menu shows exactly what it cost, for example **3 credits used**. On a phone, press and hold the reply.
 
 ## What you're not charged for
 
@@ -84,13 +84,13 @@ Click it to see:
 - **Connect to Claude** — run the AI on your Claude subscription instead of paying Ryze credits for AI steps (see [Through Claude or ChatGPT](#through-claude-or-chatgpt))
 
 <Frame>
-  <img src="/images/credits-popover.png" alt="The credits counter in the top bar opened: credits remaining, next top-up, Buy credits and Connect to Claude" />
+  <img src="/images/credits-popover.png" alt="The credits counter in the top bar opened: credits remaining, plan credits with their reset date, Buy credits and Connect to Claude" />
 </Frame>
 
 ## When credits run out
 
 - The chat shows **Out of credits** with **Buy credits**, or **Add your key** to chat on your own [Anthropic key](/integrations/anthropic).
-- If the workspace hit its monthly cap, the chat shows **Workspace credit cap reached**. The organization owner can raise the cap in **Organization Settings → Usage → Credit caps**.
+- If the workspace hit its monthly cap, the chat shows **Workspace credit cap reached**. The organization owner can raise the cap in **Organization Settings → Usage → Limits**, under **Credit caps**.
 - [Automations](/agent/schedules) don't run — each skipped run shows as **Failed** in the automation's **Runs** — until you top up.
 - Approvals research pauses until your balance is above zero.
 
@@ -100,18 +100,23 @@ Only the organization owner sees **Organization Settings** (Usage, Billing). If 
 
 Open **Organization Settings → Usage** to see consumption across your whole organization.
 
-The Usage page shows:
+The **Credits** tab shows:
 
-- **Credit balance** — what you have left.
-- **Spent this period** — used since your billing period started.
+- **Credits left** — what you have left.
+- **Used this period** — used since your billing period started.
+- **MCP calls included** — how many of your plan's MCP calls you've used this month.
+- **From your plan** — how many plan credits are left and when they reset.
+- **Auto top-up** — turn on **Add credits automatically when the balance runs low** to add a credit pack when the balance drops below a number you set, with a monthly limit.
 - **Credits by day** — daily consumption trend.
-- **By workspace and by user** — who and what is spending.
+- **Workspaces** and **Users** — who and what is spending.
+
+The **Limits** tab has:
+
 - **Credit caps** — a monthly credit limit per workspace, counted from your billing day. Leave it empty for no limit.
 - **Low balance alert** — on paid plans, the owner gets an email when credits drop below a number you set (100 by default). Switch off **Low balance email** to stop it.
-- **Auto top-up** — adds a credit pack automatically when the balance drops below a number you set, with a monthly limit.
 
 <Frame>
-  <img src="/images/usage.png" alt="Usage page with credit balance, credits spent this period, credits by day, breakdown by workspace and user, and credit caps" />
+  <img src="/images/usage.png" alt="Credits tab of the Usage page: credits left, credits used this period, MCP calls, plan credits, the auto top-up switch, credits by day, and a breakdown by workspace and user" />
 </Frame>
 
 ## Running low? Top up
@@ -130,7 +135,7 @@ Buy credit packs anytime from **Organization Settings → Billing**. Credits you
 
 ## Good to know
 
-- A reply that pulls data does more thinking, so it costs more — hover the coin icon to see the breakdown.
+- A reply that pulls data does more thinking, so it costs more — open the **…** menu next to the reply to see the cost.
 - Plan credits reset on your billing date: unused ones from the period that ends are removed and the new allowance is added. Monthly plans reset every month, annual plans once a year. Your plan's credits are spent first, then the ones you bought, which never expire. Plan credits added before November 13, 2026 don't expire. Credits that come with a free trial are plan credits too, so they reset at your first renewal.
 - Cancelling doesn't remove credits: whatever is left on your balance when the plan ends stays on your organization. Credits can be used while a plan is active, so you can use them again when you resubscribe.
 - The Usage page breaks consumption down by workspace and by user, so you can see who's spending.
