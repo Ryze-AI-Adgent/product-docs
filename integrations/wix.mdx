@@ -16,13 +16,13 @@ description: "Connect your Wix site with the Ryze app or an API key, and publish
 The video shows the **API key** way. The **Wix app** way is described below.
 </Note>
 
-Once your site is connected, Ryze can publish articles to your Wix blog and edit the site's content and products.
+Ryze writes SEO articles and publishes them to your Wix blog. There are two ways to connect a site: install the Ryze app for Wix, or paste an API key and a Site ID.
 
 ## The connect window
 
 When you click **Connect** on the Wix card, the window has two tabs:
 
-- **Wix app** (default): choose your site in Wix and approve access. No API key needed. Only the site owner can connect this way.
+- **Wix app** (default): install Ryze AI on your site and approve access. No API key needed. Only the site owner can connect this way.
 - **API key**: a key you create in your Wix account plus your **Site ID**.
 
 A workspace holds one Wix connection. To switch from one way to the other while the connection works, disconnect Wix first. If you use Ryze on your agency's own domain, the window offers only the API key.
@@ -41,18 +41,38 @@ Your site needs the **Wix Blog** app installed — that's where Ryze publishes. 
     On the **Wix app** tab, click **Continue**.
   </Step>
   <Step title="Choose your site and approve">
-    In Wix, pick the site and approve access. You come back to **Integrations** with the site connected.
+    In Wix, pick the site and approve access. The **Ryze AI** page opens in the dashboard of that site.
+  </Step>
+  <Step title="Open Ryze and pick the workspace">
+    Click **Open Ryze**, choose the workspace and click **Connect Wix**. You land on **Integrations** with the site connected.
   </Step>
   <Step title="Check the author">
-    Ryze uses the author of your newest blog post. To show another name on published articles, pick it in **Author**.
+    Ryze uses the author of your newest blog post. To show another name on new articles, pick it in **Author**.
   </Step>
 </Steps>
 
-You can also start from Wix: in your Wix dashboard open **Manage Apps → Ryze AI**, click **Open Ryze**, sign in, choose the workspace and click **Connect Wix**.
+If the app is already installed on your site, you can also start from Wix: in the dashboard of your site open **Manage Apps → Ryze AI**, click **Open Ryze**, sign in or create an account, choose the workspace and click **Connect Wix**.
 
-### Disconnect the Wix app
+### What the app can access
 
-**Disconnect** in Ryze disconnects only that workspace. The app stays on your Wix site until you delete it there, under **Manage Apps**.
+Wix shows the list of permissions before you install. Ryze asks for these:
+
+- **Site name and address**: to show which site is connected.
+- **Blog posts and drafts**, read and change: to publish an article, update the same post later, or take it down.
+- **Site members**, read: to let you choose the author of your articles. The Ryze assistant can also read member profiles, including login emails, when you ask it to.
+- **Media**, change: to upload the cover image of an article.
+- **Content collections and their items**, read and change: to edit them when you ask the Ryze assistant.
+
+The app does not ask for access to your store products, orders or contacts.
+
+### Disconnect or remove the app
+
+There are two separate steps:
+
+- **Disconnect in Ryze.** Open **Integrations → Wix** and disconnect. This disconnects only that workspace. The app stays on your Wix site.
+- **Delete the app in Wix.** In the dashboard of your site open **Manage Apps**, find **Ryze AI** and delete it. Wix tells Ryze, and Ryze turns the connection off in every workspace that uses this installation.
+
+Ryze does not delete articles it has already published. To connect again after a disconnect in Ryze, the site owner opens **Manage Apps → Ryze AI** in Wix, clicks **Open Ryze** and then **Connect Wix**. If the app was deleted in Wix, install it again first. If the site moves to another owner, the new owner connects it again.
 
 ## Connect with an API key
 
@@ -120,7 +140,7 @@ Republishing an article updates the same Wix post. If that post was deleted in W
 
 **Wix app**
 
-- **"Only an owner of this Wix site can connect it…"**: ask the site owner to open Ryze from Wix. Co-owners and collaborators can't connect the site. If it is already connected, ask to be added to its Ryze workspace.
+- **"Only the owner of this Wix site can connect it…"**: ask the site owner to open Ryze from Wix. Co-owners and collaborators can't connect the site. If it is already connected, ask to be added to its Ryze workspace.
 - **"This workspace already has a Wix connection…"**: pick another workspace, or disconnect Wix on the **Integrations** page first.
 - **"Ryze can't publish yet: this site has no blog author…"**: add **Wix Blog** if it is missing, publish one post or add a blog writer in Wix, then pick the **Author** in Ryze.
 - **"This link from Wix has expired…"**: connect Wix again, or reload the Ryze page in your Wix dashboard.
