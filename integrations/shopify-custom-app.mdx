@@ -54,7 +54,7 @@ The agent setup works in the Ryze app only, not from Slack. The manual steps bel
     <Frame><img src="/images/shopify-step-2.png" alt="The Develop apps button" /></Frame>
   </Step>
   <Step title="Open the Dev Dashboard">
-    Click **Build apps in Dev Dashboard**.
+    Click **Build apps in Dev Dashboard**. If your store already has older custom apps, the link is called **Open Dev Dashboard**.
     <Frame><img src="/images/shopify-step-3.png" alt="Build apps in Dev Dashboard" /></Frame>
   </Step>
   <Step title="Create an app">
@@ -104,11 +104,24 @@ The agent setup works in the Ryze app only, not from Slack. The manual steps bel
 
     After the install Shopify opens the app's own URL. If you left the default App URL, you see a page called **Example Domain**. That is normal: close it and go on.
   </Step>
+  <Step title="Let Shopify share orders and customers">
+    Shopify counts orders as customer data and doesn't share them until you allow it. In the app, open **Settings → Protected customer data access** and click **Manage**. Select customer data, name, email and phone, then click **Request access**. For your own store's app Shopify grants this right away. If you don't want to share contact details, select only customer data.
+  </Step>
+  <Step title="Leave the IP allowlist off">
+    If the app's settings show **Enforce IP allowlist**, leave it off. Ryze doesn't use fixed IP addresses: they belong to our hosting providers and can change, so an allowlist can block Ryze later.
+  </Step>
 </Steps>
 
-## Step 3 — Copy your credentials
+## Step 3 — Allow customer data and copy your credentials
 
 <Steps>
+  <Step title="Turn on protected customer data access">
+    In the app, open **Settings** and find **Protected customer data access** under **Access requests**. Click **Manage**, select customer data, name, email and phone, then click **Request access**. For your own store's app Shopify grants this right away, without a review. If it says **Included by default**, there is nothing to do.
+
+    <Warning>
+      Don't skip this step, even if you don't plan to use customer emails. Shopify counts orders as customer data: without this access it refuses Ryze both your orders and your customers. If your orders already reached Ryze before you switched to a custom app, they stop. If you don't want to share contact details, select only customer data.
+    </Warning>
+  </Step>
   <Step title="Open Settings → Credentials">
     In the app, open **Settings**. Copy the **Client ID**, then reveal and copy the **Secret** (this is your Client secret).
     <Frame><img src="/images/shopify-step-10.png" alt="Copy the Client ID and Secret" /></Frame>
@@ -138,7 +151,7 @@ To revoke access later, uninstall the app in your Shopify admin. To rotate the s
 - **"Shopify refuses custom-app credentials for this store: the app and the store must belong to the same organization in the Dev Dashboard…"** — the app was created in another organization. Create it again from the organization that owns the store, then connect again. Or use the **Shopify app** tab.
 - **"Shopify has no store at …"** — the domain is wrong. Copy the `.myshopify.com` address from **Settings → Domains** in your Shopify admin and try again.
 
-- **Ryze says the app is "not approved to access the Customer object"** — open the app in the Dev Dashboard, go to **Settings → Protected customer data access → Manage**, and request customer data, name, email and phone. For your own store's app Shopify grants this right away, without a review.
+- **Ryze says the app is "not approved to access the Customer object" or "the Order object"** — open the app in the Dev Dashboard, go to **Settings → Protected customer data access → Manage**, select customer data, name, email and phone, and click **Request access**. For your own store's app Shopify grants this right away, without a review.
 
 More fixes: [Shopify not connecting](/troubleshooting/shopify-not-connecting).
 

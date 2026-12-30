@@ -1,0 +1,71 @@
+---
+title: "Agentfront: AI visits, copied pages, turning it off and fixing problems"
+sidebarTitle: "Visits, pages & settings"
+description: "See which AI assistants visited your site, check what they read, turn Agentfront off or remove it, and fix the most common problems."
+---
+
+Once Agentfront is on, its page has three tabs: **Overview**, **What AI reads** and **Domain**. **Preview** opens the text copy of your site.
+
+## See who visited
+
+**Overview** shows the visits of **ChatGPT**, **Claude** and **Perplexity** for the last 7, 14, 28 or 90 days. Below them, **See which AI agents visited your website** lists the latest visits of all assistants with the page and the time. Click a row to open the text that page gives.
+
+<Frame caption="Overview: visits by assistant and the state of your copy">
+  <img src="/images/agentfront/overview.png" alt="Agentfront Overview with ChatGPT, Claude and Perplexity visits, the list of recent visits and the AI copy card" />
+</Frame>
+
+- A visit means an assistant or its crawler opened the text copy of a page. It isn't always a person asking about you, and it doesn't show what they asked. Ryze recognizes visitors by the name they send.
+- These aren't the visits on the main [AI Visibility](/seo/ai-visibility) page. Those are people who came to your site from an assistant.
+- On Shopify, only visits to your `agents.` address are counted, once its DNS record is in.
+- You don't need to install the Ryze Pixel on your site for this.
+
+## Check what AI reads
+
+**What AI reads** lists your pages. **See the text** opens the copy of a page, and **Can AI read it?** shows its state:
+
+| State | Meaning |
+|---|---|
+| **Yes** | The text is saved |
+| **In line** | Ryze hasn't read the page yet |
+| **No** | Ryze couldn't read the page. The reason is in the **What AI reads** column |
+
+<Frame caption="What AI reads: every page with its text and state">
+  <img src="/images/agentfront/pages.png" alt="What AI reads tab: pages with address, See the text link, last updated date and the Yes or No state" />
+</Frame>
+
+Ryze reads your pages again every week while you have an active plan, so a new price or a new page can take up to a week to appear in the copy. On Shopify, the text version in your theme shows your store's current data.
+
+A page you delete or close can stay in the copy until the next weekly read, in some cases up to 21 days. To stop it right away, turn Agentfront off.
+
+## Domain
+
+**Domain** shows whether Agentfront is on, your `agents.` address, how many pages are ready and the platform it's connected through. While a DNS record is missing, the record and **Check status** are here too.
+
+<Frame caption="Domain: the address, who gets what, and Turn off">
+  <img src="/images/agentfront/domain.png" alt="Domain tab: Agentfront is on, the agents address is Live, AI assistants On with Turn off, people Not changed" />
+</Frame>
+
+## Turn it off or remove it
+
+<Warning>
+Turn Agentfront off **before** you cancel your plan, change the workspace's domain or delete the workspace, and delete its DNS records. Otherwise the rule and the records can stay on your site.
+</Warning>
+
+- **Turn off**: open **Domain** and click **Turn off**. Assistants stop getting the copy, and the agent takes its rule off your site and deletes the DNS records it can reach. Your copy stays in Ryze: to switch it on again, click **Reconnect**, then **Let Ryze connect it**. On WordPress the snippet stays, switched off, until you click **Remove**, and the Code Snippets plugin stays installed. On Shopify you can delete the saved theme copy yourself.
+- **Remove**: after you turn it off, open the menu in **Domain** and click **Remove**. This also deletes the copy from Ryze.
+
+If Ryze no longer has access to your site or domain, the agent tells you what is left and where to delete it. Delete the DNS record too: Ryze can't finish **Remove** while it still points to Ryze.
+
+## Fix a problem
+
+| What you see | What to do |
+|---|---|
+| **Still connecting...** | The DNS record isn't visible yet. Compare it with the one on the page and click **Check status**. Ryze also keeps checking by itself |
+| **Not connected yet** | The page says why. Fix that and click **Try again**, or click **Ask Ryze** |
+| **Ryze could not read your site** | A bot check or firewall is probably stopping Ryze, or the site has no sitemap. Allow requests whose user agent contains `RyzeBot`, or add a sitemap, then click **Try again** |
+| **A cache at your host mixes up people and AI assistants...** | Your host's cache can't tell the two apart, so use the `agents.` address alone: click **Reconnect** if you see it, then **Change**, **Other** and **Let Ryze connect it** |
+| **People get the text meant for AI...** | Clear your site's cache in the hosting panel or cache plugin right away, then ask the agent to check again. Don't connect it the same way again: click **Reconnect** if you see it, then **Change**, **Other** and **Let Ryze connect it** to use the `agents.` address alone |
+| **AI assistants still got your normal page with the snippet on...** | A page cache usually answers first. Click **Change**, then **Other**, or **Cloudflare** if your site runs through it, then **Let Ryze connect it** |
+| **This address is used by Agentfront in another Ryze workspace** | The same site is set up in two workspaces. Remove Agentfront in the other one first |
+
+You can also ask in the chat, for example: *"Check my Agentfront and tell me in plain words what to fix."*

@@ -12,7 +12,7 @@ import { RunInRyze } from "/snippets/run-in-ryze.jsx";
 
 ## Short answer
 
-Most Meta accounts don't need more audiences. They need to know which ones actually bring buyers, and to stop their own ad sets from chasing the same people. Connect Meta Ads, start the **Create audience plan** playbook and Ryze ranks your lookalike sources, proposes interest stacks to test against broad, sets the exclusions and builds the test **paused** once you approve.
+Most Meta accounts don't need more audiences. They need to know which ones actually bring buyers, and to stop their own ad sets from chasing the same people. Connect Meta Ads, ask for an audience plan and Ryze ranks your lookalike sources, proposes interest stacks to test against broad, sets the exclusions and builds the test **paused** once you approve.
 
 <CardGroup cols={3}>
   <Card title="1. Plan" icon="users">
@@ -45,14 +45,10 @@ Most Meta accounts don't need more audiences. They need to know which ones actua
   <Step title="Ask before anything is created">
     Open **Workspace Settings → Agent** and set **Before the agent acts** to **Ask before changes** (the default is **Don't ask**). The agent then reads freely but asks before it creates an audience or an ad set. See [Tool approvals](/agent/chat#tool-approvals).
   </Step>
-  <Step title="Start Create audience plan">
-    On **Home** (or in a **New chat**), click **Launch a campaign** under the message box. In **Campaign playbooks to start from**, click **Create audience plan** — its prompt goes into the message box. Edit it if you like, then send.
+  <Step title="Ask for an audience plan">
+    On **Home**, send this in the message box. Add your country or a daily budget if you want the plan to stay inside them.
 
-    <Frame caption="Home → Launch a campaign: Create audience plan is the last playbook">
-      <img src="/images/how-to/audiences-home.png" alt="Campaign playbooks to start from, with the Create audience plan card for Meta Ads" />
-    </Frame>
-
-    Starting a new account from zero instead? **Create Meta prospecting campaign** on the same shelf plans broad vs interest stacks vs lookalikes and builds the whole cold-traffic campaign paused.
+    <RunInRyze label="Get the audience plan" prompt="Build a Meta audience plan from my pixel and customer data: rank my lookalike source audiences by quality, propose interest stacks worth testing against broad, define the exclusions every campaign should carry, and give me the test order with budget per test." />
   </Step>
   <Step title="Review the plan">
     The agent reads your ad sets' targeting and results, your custom audiences and their sizes, and your store orders. Then it lays out:

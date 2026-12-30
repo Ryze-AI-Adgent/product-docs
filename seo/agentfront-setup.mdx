@@ -1,0 +1,76 @@
+---
+title: "Set up Agentfront on Cloudflare, Vercel, WordPress, Shopify or any other site"
+sidebarTitle: "Set up Agentfront"
+description: "Turn on Agentfront step by step: pick where your site runs, let Ryze connect it, and add the DNS record for your agents address."
+---
+
+You press one button and the Ryze agent does the work on your site. What you need to have ready depends on where the site runs.
+
+## What you need
+
+| Your site runs on | What to connect |
+|---|---|
+| **Cloudflare** | [Cloudflare](/integrations/cloudflare) with an API token that includes both **Workers** permissions. The site's traffic must go through Cloudflare (orange cloud) |
+| **Vercel** | [Vercel](/integrations/vercel) with an access token for the team that owns the project |
+| **WordPress** (self-hosted) | [WordPress](/integrations/wordpress), connected on the **Self-hosted site** tab with an administrator account, because Ryze needs access to plugins |
+| **Shopify** | A [Shopify custom app](/integrations/shopify-custom-app) with theme access. The Ryze app from the Shopify App Store isn't enough |
+| **Another platform**, or you don't know | Access to your domain's DNS settings |
+
+You also need the **Domain** set in **Workspace Settings → Workspace**, and a role in the workspace that can edit.
+
+## Turn it on
+
+<Steps>
+  <Step title="Start the copy">
+    Open **AI Visibility → Agentfront** and click **Set up Agentfront**. Ryze starts copying your pages in the background, so you can go on.
+  </Step>
+  <Step title="Choose where your site runs">
+    Pick **Cloudflare**, **Vercel**, **WordPress** or **Shopify**. For anything else, or if you aren't sure, pick **Other** or **I don't know**. Ryze skips this question when it already knows the answer, and **Change** brings it back.
+
+    With **Other** and **I don't know**, only the `agents.` address gets the text, and assistants don't go there by themselves. If you aren't sure where your site runs, ask the agent in the chat first.
+
+    <Frame caption="Where does your site run?">
+      <img src="/images/agentfront/platform.png" alt="Agentfront asks where the site runs: Cloudflare, Vercel, WordPress, Shopify, Other, I don't know" />
+    </Frame>
+  </Step>
+  <Step title="Connect it">
+    Click **Let Ryze connect it**. The agent opens in the chat, checks your site and sets everything up. If the platform isn't connected to Ryze yet, click **Paste a key** first, or **Connect Custom App** for Shopify. If the agent asks you to approve a change, click **Approve**.
+
+    On WordPress, this click is also your OK to install the free Code Snippets plugin if it's missing. Very rarely a new plugin breaks a site, so Ryze checks yours right after.
+  </Step>
+  <Step title="Add the DNS record">
+    Your `agents.` address needs one or two DNS records. If your domain provider is connected to Ryze, the agent adds them for you. If not, it gives you the **Type**, **Name** and **Value** to paste into your domain provider's settings. If the provider has a proxy or CDN switch, leave it off for this record.
+
+    <Frame caption="Waiting for the DNS record">
+      <img src="/images/agentfront/dns.png" alt="Agentfront waiting for DNS: the CNAME record for agents.emberandoak.com with Check status" />
+    </Frame>
+
+    Click **Check status** after you add it. It usually takes a few minutes and can take up to an hour. On Cloudflare, Vercel, WordPress and Shopify, you'll find the record and the button in the **Domain** tab once Agentfront is on.
+  </Step>
+  <Step title="Done">
+    When Ryze sees that assistants get the text, the page switches to **Overview** by itself. You can close the page while it connects. If it takes longer than an hour, reload the page.
+  </Step>
+</Steps>
+
+On Cloudflare, Vercel, WordPress and Shopify, Agentfront can go live before the DNS record is in. There the record only adds the extra `agents.` address. On any other platform the record is what turns Agentfront on.
+
+## What Ryze adds to your site
+
+| Platform | What is added |
+|---|---|
+| **Cloudflare** | A Worker and its route on your domain. If the Worker or Ryze doesn't answer, visitors and assistants get your normal site |
+| **Vercel** | One routing rule in your project, named **Ryze AI Website**. No redeploy is needed. If Ryze has an error, assistants can get that error. People aren't affected |
+| **WordPress** | One snippet, named **Ryze AI Website**, in the free **Code Snippets** plugin. Ryze installs the plugin if it's missing and checks your site right after |
+| **Shopify** | Text versions of your product, collection, page and blog templates in your live theme, with a small link to them. Ryze saves an unpublished copy of the theme first |
+| **Any platform** | The DNS records of the `agents.` address |
+
+The agent asks before it goes beyond this, for example before it replaces a rule or a DNS record that isn't from Ryze.
+
+## Good to know
+
+- **WordPress with LiteSpeed Cache:** the agent asks for your OK to add the AI assistants to the cache plugin's list of visitors that aren't cached. Without it, use the `agents.` address alone: **Change**, then **Other**, then **Let Ryze connect it**.
+- **WordPress.com:** plugins like this aren't available, so pick **Other**.
+- **Shopify, new theme:** after you publish a new theme or add new sections, open the **Domain** tab, click **Reconnect** (it's in the menu next to **Preview** while Agentfront is on), then **Let Ryze connect it**.
+- **Shopify, older themes:** a theme whose page templates are `.liquid` files can't get a text version. Use the `agents.` address alone: click **Change**, then **Other**, then **Let Ryze connect it**.
+
+Something didn't connect? See [Fix a problem](/seo/agentfront-manage#fix-a-problem).

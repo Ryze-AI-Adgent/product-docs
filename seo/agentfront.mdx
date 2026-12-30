@@ -1,0 +1,58 @@
+---
+title: "Agentfront: a plain text copy of your site for AI assistants"
+sidebarTitle: "What Agentfront is"
+description: "Agentfront keeps a plain text copy of your website and gives it to ChatGPT, Claude, Perplexity and other AI assistants, while people and Google keep seeing your normal site."
+---
+
+Agentfront is a Ryze tool that turns the pages of your website into plain text for AI assistants. A web page is built for people: menus, scripts, pop-ups, images. An assistant needs the words, prices and facts. Agentfront gives it those, and people keep seeing your normal site.
+
+Open **AI Visibility → Agentfront** in the sidebar.
+
+<Frame caption="Agentfront before it is set up">
+  <img src="/images/agentfront/start.png" alt="Agentfront start screen: A website ChatGPT, Claude and Perplexity can read, with the Set up Agentfront and How it works buttons" />
+</Frame>
+
+## How it works
+
+1. **Ryze copies your pages.** It reads your sitemap and saves the text of each page, up to 2,000 pages per site. Titles, descriptions and prices from your structured data are kept.
+2. **The copy gets its own address.** Every site gets `agents.yourdomain.com`, where anyone can open the text version once its DNS record is in.
+3. **AI assistants get the text.** How they reach it depends on where your site runs, see the table below.
+4. **Ryze keeps it current.** It reads your pages again every week and checks every day that the copy still reaches assistants.
+5. **You see the visits.** Agentfront shows which assistant opened which page, and when.
+
+## Where AI assistants get the copy
+
+| Your site runs on | What an AI assistant gets | What changes for people |
+|---|---|---|
+| **Cloudflare**, **Vercel**, **WordPress** (self-hosted) | The text at your usual address, for example `yourdomain.com/pricing` | Nothing |
+| **Shopify** | The normal page, plus a link to its text version on product, collection, page and blog pages. The homepage doesn't get one | A small **Text version of this page** link they can see |
+| **Anything else**: Wix, Squarespace, Webflow, Framer, WordPress.com | The text at `agents.yourdomain.com` only. An assistant that opens your usual address still gets the normal page | Nothing |
+
+## Which assistants
+
+Agentfront recognizes the named crawlers and readers of OpenAI (ChatGPT), Anthropic (Claude), Perplexity, Meta, Mistral, DuckDuckGo, Amazon and Common Crawl.
+
+Google, Bing, Apple and link previews always get your normal page. This means Gemini and Google AI Overviews keep reading your normal page too. The `agents.` address is closed to search indexing and points to your normal page as the original, so it isn't meant to compete with your site in Google.
+
+## What to expect
+
+- **It helps assistants read your site.** It doesn't guarantee that they will name or recommend you. For that, work on your content and follow [AI Visibility](/seo/ai-visibility).
+- **It doesn't open closed doors.** If robots.txt, Cloudflare or your host blocks AI crawlers, fix that first: [make your site readable for AI](/how-to/site-readable-for-ai-search).
+- **Only public pages are copied.** Pages that need a login aren't. Text that a script loads later, such as reviews from a widget, may be missing, so check a few pages with **See the text**.
+
+## Plans
+
+Agentfront is part of **AI Visibility**. It comes with **SEO Starter**, **Traffic Printer** and the **Agentic** package. See [Plans & pricing](/plans/overview#channel-packages).
+
+On a free Cloudflare account there is one limit to know: Cloudflare allows 100,000 Worker requests a day. Every request to your site counts, images included, and other Workers in the same account share the limit. Past it your site keeps working, and assistants get the normal page until midnight UTC. Sites with more traffic need Cloudflare's paid Workers plan.
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="Set up Agentfront" icon="plug" href="/seo/agentfront-setup">
+    Connect it on Cloudflare, Vercel, WordPress, Shopify or any other site.
+  </Card>
+  <Card title="Visits, pages and settings" icon="chart-line" href="/seo/agentfront-manage">
+    See who visited, what AI reads, and how to turn it off.
+  </Card>
+</CardGroup>
