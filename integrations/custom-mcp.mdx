@@ -59,18 +59,6 @@ Public servers you can try right now, no sign-in needed:
 | Microsoft Learn | `https://learn.microsoft.com/api/mcp` | Search Microsoft's official documentation |
 | Hugging Face | `https://hf.co/mcp` | Search AI models and datasets |
 
-## Example: Lovable
-
-Lovable's MCP server lets the Ryze agent work on a Lovable project for you: read its files, send build instructions to Lovable's own agent, and publish.
-
-1. Connect with the URL `https://mcp.lovable.dev` and leave **Advanced settings** empty.
-2. Approve **Ryze AI** on the Lovable sign-in page. You land back in Ryze with the server's tools listed (`list_projects`, `read_file`, `send_message`, `deploy_project` and more).
-3. In chat, try "List my Lovable projects" or "Ask Lovable to add a pricing section to my landing page".
-
-<Note>
-`send_message` and `create_project` hand work to Lovable's agent and consume **your Lovable credits**. Set **Before the agent acts** to **Ask before changes** if you want to approve each call first. Changes go live only after `deploy_project`.
-</Note>
-
 ## Troubleshooting
 
 **"Must be a public https:// MCP server URL."** The URL is plain HTTP, points at localhost or a private address, or isn't a valid URL. Use the server's public HTTPS endpoint.
@@ -80,6 +68,8 @@ Lovable's MCP server lets the Ryze agent work on a Lovable project for you: read
 **"This server does not support automatic client registration."** Open the server's developer settings, create an OAuth client with redirect URL `https://reports.get-ryze.ai/api/auth/mcp-server/callback`, and enter its Client ID and Secret under **Advanced settings**.
 
 **"This MCP server only accepts OAuth clients it has registered in advance, and Ryze is not on its list yet."** The server allows neither automatic client registration nor an unregistered client. Ask the server's vendor to register Ryze as an MCP client with the redirect URL `https://reports.get-ryze.ai/api/auth/mcp-server/callback`, then enter the Client ID and Secret they give you under **Advanced settings**.
+
+**Lovable shows "Authorization failed: Client not supported."** Lovable's MCP server (`https://mcp.lovable.dev`) does not accept Ryze yet, and trying again or changing the account does not help. To publish articles to a Lovable site, use the [Lovable integration](/integrations/lovable) instead.
 
 **"This connection attempt expired — try connecting again."** More than an hour passed on the server's sign-in page. Start again and click **Add**.
 
