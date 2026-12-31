@@ -10,7 +10,7 @@ Ryze connects to Google Ads, Meta, LinkedIn, Microsoft Ads, TikTok, Snapchat, Re
 </Accordion>
 
 <Accordion title="Is it safe to let Ryze create or change campaigns?">
-Yes — you decide what needs your sign-off. In the Ryze chat, **Before the agent acts** in **Workspace Settings → Agent** controls it: **Ask every time** (every tool that touches your data needs approval), **Ask before changes** (reads run freely, changes need approval) or **Don't ask** (the agent runs every tool on its own). It's set to **Don't ask** by default — switch it if you want to sign off on changes. In Claude, set write and delete tools to **Needs approval** — see [Permissions & Approvals](/claude/permissions).
+Yes — you decide what needs your sign-off. In the Ryze chat, **Before the agent acts** in **Workspace Settings → Agent** controls it: **Ask every time** (every tool that touches your data needs approval), **Ask before changes** (reads run freely, changes need approval) or **Don't ask** (the agent runs every tool on its own). It's set to **Don't ask** by default — switch it if you want to sign off on changes. In Claude, set write and delete tools to **Always ask** — see [Permissions & Approvals](/claude/permissions).
 </Accordion>
 
 <Accordion title="How do I generate ad creatives?">
@@ -26,7 +26,7 @@ Yes. Use **Automations** in the sidebar: the agent runs the task daily, weekly, 
 </Accordion>
 
 <Accordion title="Does Ryze create and change campaigns itself, or only give advice?">
-It acts directly in your connected accounts through the official APIs — creating campaigns, adjusting budgets, bids, keywords and creatives. In chat, changes follow your **Before the agent acts** setting (**Workspace Settings → Agent**) (or "Needs approval" in Claude). Improvements the agent finds on its own come to your [Inbox](/agent/approvals) for sign-off, and [Managed Campaigns](/paid-ads/managed-campaigns) act on their own inside the mandate you set. New campaigns then go through the platform's own review (about a business day on Google).
+It acts directly in your connected accounts through the official APIs — creating campaigns, adjusting budgets, bids, keywords and creatives. In chat, changes follow your **Before the agent acts** setting (**Workspace Settings → Agent**) (in Claude, the tool permissions you set there). Improvements the agent finds on its own come to your [Inbox](/agent/approvals) for sign-off, and [Managed Campaigns](/paid-ads/managed-campaigns) act on their own inside the mandate you set. New campaigns then go through the platform's own review (about a business day on Google).
 </Accordion>
 
 <Accordion title="Can I use my own images, upload a CSV, or share a file with the agent?">
@@ -38,7 +38,7 @@ Deck reports download as PDF, can be sent by email, and can be shared by link; D
 </Accordion>
 
 <Accordion title="Can I give Ryze read-only access?">
-Ryze isn't read-only by design, but you control changes: keep **Before the agent acts** on **Ask every time** or **Ask before changes** (or write and delete tools on **Needs approval** in Claude), and reject anything you don't want in your Inbox. If you need a hard guarantee, connect a Google or Meta login that only has read access.
+Ryze isn't read-only by design, but you control changes: keep **Before the agent acts** on **Ask every time** or **Ask before changes** (or write and delete tools on **Always ask** in Claude), and reject anything you don't want in your Inbox. If you need a hard guarantee, connect a Google or Meta login that only has read access.
 </Accordion>
 
 <Accordion title="Will Ryze change my existing campaigns?">
