@@ -3,7 +3,7 @@ title: "Permissions & Approvals"
 description: "Control exactly what Claude can do with your connected accounts."
 ---
 
-Claude can only touch your data through the tools Ryze exposes. You decide which ones run automatically and which need your approval — right inside Claude's connector settings.
+Claude can only touch your data through the tools Ryze exposes. In Claude's connector settings you choose which tools run on their own, which ones Claude asks about first, and which are blocked.
 
 ## Read vs write tools
 
@@ -21,11 +21,13 @@ Ryze tools come in two kinds:
 In Claude, open **Customize → Connectors → Ryze AI** ([claude.ai/customize/connectors](https://claude.ai/customize/connectors)). Under **Tool permissions** you can:
 
 - Leave **read-only tools** on automatic — they just run.
-- Set **write / delete tools** to **Needs approval**, so Claude asks before it changes anything.
+- Set **write / delete tools** to **Always ask**, so Claude asks before each change.
+- If you don't see **Always ask**, choose **Needs approval** and keep Claude in **Manual** mode.
+- Set tools you never want to run to **Blocked**.
 
-<Tip>
-Keep write and delete tools on **Needs approval**. You'll see exactly what Claude wants to do, and you approve it with one click — nothing happens to your live campaigns without your say-so.
-</Tip>
+<Warning>
+The connector doesn't ask you to confirm: a change runs as soon as Claude sends it. In **Auto** mode, where new chats usually start on Pro, Max, Ultra and Team plans, a tool set to **Needs approval** can run without asking you. See [how Claude asks for permission](https://claude.com/docs/cowork/safety).
+</Warning>
 
 ## Disconnecting
 
