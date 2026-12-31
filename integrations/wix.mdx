@@ -98,11 +98,11 @@ You need two values, an **API key** and your **Site ID**. Here's how to get each
     <Frame><img src="/images/wix-step-2.png" alt="The Generate API Key page with API Keys selected in the sidebar" /></Frame>
   </Step>
   <Step title="Grant permissions">
-    Under **Permissions**, tick **All permissions** — the simplest option that's guaranteed to work. (The minimum Ryze needs to connect and publish is **Blog**, **Media**, **Members**, and **Site** read, but All permissions saves you picking them one by one. The hint in the Ryze connect window also lists **Data** and **Stores**: grant them if you want the agent to read or edit other Wix data, such as store products or collections, when you ask. They aren't needed to publish.)
+    Under **Permissions**, tick **All permissions** — the simplest option that's guaranteed to work. (The minimum Ryze needs to connect and publish is **Wix Blog**, **Manage Site Media**, **Wix Contacts & Members**, and **Site** read, but All permissions saves you picking them one by one. The hint in the Ryze connect window also lists **Wix Data** and **Wix Stores**: grant them if you want the agent to read or edit other Wix data, such as store products or collections, when you ask. They aren't needed to publish.)
     <Frame><img src="/images/wix-step-3.png" alt="Selecting All permissions for the API key" /></Frame>
   </Step>
   <Step title="Generate and copy the key">
-    Click **Generate Key**. Wix creates the key and copies the token to your clipboard automatically — paste it somewhere safe, you'll need it in Ryze.
+    Click **Generate Key**. Wix emails you a code to confirm. Then it creates the key and copies the token to your clipboard automatically — paste it somewhere safe, you'll need it in Ryze.
     <Frame><img src="/images/wix-step-4.png" alt="The generated API key, copied to clipboard" /></Frame>
   </Step>
 </Steps>
@@ -153,7 +153,7 @@ Republishing an article updates the same Wix post. If that post was deleted in W
 **API key**
 
 - **API key or Site ID rejected** — double-check both values, and confirm the key has access to this site (use **All sites** or include this site under **Specific sites**).
-- **"Wix rejected the request for this site."** — check three things: the Site ID, that the Wix Blog app is installed on the site, and that the API key has the **Blog** permission and is allowed on this site.
+- **"Wix rejected the request for this site."** — check three things: the Site ID, that the Wix Blog app is installed on the site, and that the API key has the **Wix Blog** permission and is allowed on this site.
 - **"No Wix Blog found on this site. Add the Wix Blog app to your site in the Wix editor, then reconnect."** — add the **Wix Blog** app to the site, then connect again.
 - **Wix answered "Entity not found": usually the API key was deleted or no longer covers this site…** — generate a new API key with **All permissions** that covers this site, and reconnect Wix on the **Integrations** page.
 - **Missing permissions** — regenerate the key with **All permissions** selected and reconnect.
