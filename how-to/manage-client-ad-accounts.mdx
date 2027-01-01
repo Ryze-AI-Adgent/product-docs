@@ -12,7 +12,7 @@ import { RunInRyze } from "/snippets/run-in-ryze.jsx";
 
 ## Short answer
 
-Create one workspace per client, connect your Google Ads manager account (MCC) and your Meta login once, and copy those connections into every new client workspace. In each workspace, set **Agent default accounts** to that client's ad accounts, so the agent never touches another client's campaigns. Then switch clients from the menu at the top-left, check each one with **All my ad accounts on one page**, or ask about all of them at once from Claude.
+Create one workspace per client, connect your Google Ads manager account (MCC) and your Meta login once, and copy those connections into every new client workspace. In each workspace, set **Agent default accounts** to that client's ad accounts, so the agent works on them unless you name another one. Then switch clients from the menu at the top-left, check each one with **All my ad accounts on one page**, or ask about all of them at once from Claude.
 
 <CardGroup cols={3}>
   <Card title="1. Separate" icon="building">
@@ -26,6 +26,10 @@ Create one workspace per client, connect your Google Ads manager account (MCC) a
   </Card>
 </CardGroup>
 
+<Warning>
+**Do your clients log in to their own workspace?** Don't copy your MCC or agency Meta login there. **Agent default accounts** is a default, not a lock: the agent can still open every account the connected login can reach. Connect a login that can open only that client's accounts instead. See [Can my clients log in and see only their own account?](#faq)
+</Warning>
+
 ## What you need
 
 | Connect or set up | Why | Required |
@@ -37,7 +41,7 @@ Create one workspace per client, connect your Google Ads manager account (MCC) a
 
 ## Why this setup
 
-An agency loses most of its time switching context: finding the right account, checking that nothing broke overnight, and making sure a change lands in the right client. In Ryze, the workspace is the wall between clients, and the default accounts tell the agent which account inside that wall is "this client".
+An agency loses most of its time switching context: finding the right account, checking that nothing broke overnight, and making sure a change lands in the right client. In Ryze, each client gets a workspace, and the default accounts tell the agent which of the connected accounts is "this client".
 
 ## Steps
 
@@ -46,7 +50,7 @@ An agency loses most of its time switching context: finding the right account, c
     In your own workspace, open **Integrations**, pick **Advertising** and connect **Google Ads** with the Google login that has your MCC, then **Meta Ads** with the login that manages your clients' ad accounts. Ryze lists the accounts that login can reach, including the client accounts under your manager account. To add a second Google or Meta login, click **View** on the card and then **Add one more account**. See [Connect multiple accounts](/integrations/multiple-accounts).
   </Step>
   <Step title="Create a workspace for each client and copy the connections">
-    Click the workspace name at the top-left and choose **Create new workspace**. Enter the client's **Name** and **Domain**, pick **Location**, **Language** and **Industry**, and tick **Copy integrations from** your agency workspace. Click **Create workspace**. The new workspace starts with the same Google Ads and Meta Ads connections, so you don't sign in again.
+    Click the workspace name at the top-left and choose **Create new workspace**. Enter the client's **Name** and **Domain**, pick **Location**, **Language** and **Industry**, and tick **Copy integrations from** your agency workspace. Click **Create workspace**. The new workspace starts with the same Google Ads and Meta Ads connections, so you don't sign in again. Leave this box off for a workspace your client will log in to.
 
     <Frame caption="Create workspace with Copy integrations ticked">
       <img src="/images/how-to/client-accounts-create.png" alt="Create workspace dialog for Acme Store with Copy integrations from Fernhill Digital ticked" />
@@ -88,13 +92,13 @@ An agency loses most of its time switching context: finding the right account, c
 
 ## Approvals and Autopilot
 
-Because every client has its own workspace, every proposal lands in that client's **Home → Needs you**, and every automation runs on that client's accounts only. Before you let the agent change campaigns, set **Before the agent acts** to **Ask before changes** in **Workspace Settings → Agent**: reads run freely, every change waits for you. See [Inbox and approvals](/agent/approvals).
+Because every client has its own workspace, every proposal lands in that client's **Home → Needs you**, and every automation runs on that client's default accounts. Before you let the agent change campaigns, set **Before the agent acts** to **Ask before changes** in **Workspace Settings → Agent**: reads run freely, every change waits for you. See [Inbox and approvals](/agent/approvals).
 
 For checks between client calls, click the main button on a template card in each client's workspace: **Every day** on **Keep ad spend on budget** and **Every month** on **Account health audit**. Each becomes an [automation](/agent/schedules) for that client, with the result sent by email or Slack. Runs use credits like any agent work, see [Credits](/agent/credits).
 
 ## What you get
 
-- Every client in its own workspace, so their numbers, chats and automations never mix
+- Every client in its own workspace, with its own chats, automations and reports
 - One Google and one Meta sign-in for the whole agency, copied into each client
 - An agent that works on the right client account without you naming it every time
 - A per-client snapshot on demand and daily budget checks on autopilot
@@ -111,7 +115,7 @@ For checks between client calls, click the main button on a template card in eac
 
 <AccordionGroup>
   <Accordion title="How do I manage multiple Google Ads accounts in Ryze?">
-    Connect the Google login that has your manager account (MCC) once. Ryze lists every client account under it. Give each client a workspace, copy the connection into it and tick that client's account under **Agent default accounts**.
+    Connect the Google login that has your manager account (MCC) once. Ryze lists every client account under it. Give each client a workspace, copy the connection into it and tick that client's account under **Agent default accounts**. If the client logs in to that workspace, connect a login limited to their account instead of copying yours.
   </Accordion>
   <Accordion title="Can I manage multiple Meta ad accounts from one Business Manager?">
     Yes. Connect **Meta Ads** with the Facebook login that has access to the clients' ad accounts. The accounts it can reach show up under **Agent default accounts**, and you tick the right one in each client's workspace.
@@ -123,7 +127,7 @@ For checks between client calls, click the main button on a template card in eac
     You create ad accounts in Meta Business Manager, not in Ryze. Once the account exists and your login has access to it, connect **Meta Ads** in Ryze and it appears in the list.
   </Accordion>
   <Accordion title="Can my clients log in and see only their own account?">
-    Yes. Invite them to their own workspace. They see only that workspace. On Agency you can give them the **Read** role, so they can look and chat without changing anything. See [Roles](/workspaces/invite-teammates#roles) and [Client Access](/white-label/access).
+    Yes, if the workspace is connected with a login that can open only their accounts. Use the client's own Google and Meta logins, or a separate login with access to that client's ad accounts only. If you copied your MCC or agency Meta login into the workspace, remove it first under **Integrations**: the agent there can reach your other clients' accounts. Then invite the client. They see only their own workspace. On Agency you can give them the **Read** role, so they can look and chat without changing anything. See [Roles](/workspaces/invite-teammates#roles) and [Client Access](/white-label/access).
   </Accordion>
 </AccordionGroup>
 
