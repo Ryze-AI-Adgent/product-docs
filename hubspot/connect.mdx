@@ -1,0 +1,138 @@
+---
+title: "Use Ryze AI in Breeze Assistant and HubSpot agents"
+sidebarTitle: "HubSpot"
+noindex: true
+description: "Install the Ryze AI app for Breeze in HubSpot, sign in to Ryze, and ask Breeze Assistant or an agent about your ads, analytics and search data."
+---
+
+The **Ryze AI for Google Ads, Meta Ads, SEO & GEO** app lets Breeze Assistant and your HubSpot agents work with the accounts you've linked to Ryze: Google Ads, Meta Ads, Microsoft Ads, TikTok Ads, LinkedIn Ads, Google Analytics 4, Search Console, Google Drive, Shopify and WordPress.
+
+<Note>
+Already installed the app but not signed in to Ryze? Go to [Connect in Breeze Assistant](#connect-in-breeze-assistant).
+</Note>
+
+To let Ryze work with your HubSpot contacts, deals and blog, use the **Ryze AI** app instead. See [Connect HubSpot](/integrations/hubspot).
+
+## Before you start
+
+- **A Ryze account with an active plan or trial.** No account yet? You can create one while you connect. Start the trial in Ryze under **Organization Settings → Billing**.
+- **Permission to install apps in HubSpot.** You need to be a Super Admin or have **App Marketplace access**. If you have neither, click **Request to install** on the app's page in the HubSpot Marketplace.
+- **Breeze Assistant turned on.** It's on by default. A Super Admin controls it in HubSpot under **settings icon → AI → Access**.
+- **For agents only:** a Starter, Professional or Enterprise subscription to a hub, or Smart CRM Professional or Enterprise, plus **Agent Builder** permissions. Some agents use HubSpot Credits.
+
+## Install the app
+
+<Steps>
+  <Step title="Find the app">
+    In HubSpot, click the **marketplace icon** in the top bar and choose **HubSpot Marketplace**. Search for `Ryze AI` and open **Ryze AI for Google Ads, Meta Ads, SEO & GEO**. The app called just **Ryze AI** is a different one.
+  </Step>
+  <Step title="Install it">
+    Click **Install**. Review what the app asks for, then click **Connect app**.
+  </Step>
+</Steps>
+
+If you weren't asked to sign in to Ryze during the install, connect it in Breeze Assistant or in an agent.
+
+## Connect in Breeze Assistant
+
+<Steps>
+  <Step title="Open Connectors">
+    In HubSpot, click **Breeze Assistant** in the top bar. Click **+**, then **Connectors → Add connector**.
+  </Step>
+  <Step title="Find Ryze AI">
+    Find Ryze AI and click **Connect**. A Ryze window opens.
+  </Step>
+  <Step title="Sign in and choose a workspace">
+    Sign in to Ryze or create an account. When Ryze asks **Let an app in HubSpot use Ryze?**, choose a workspace under **Workspaces** and click **Connect**. If you didn't start this yourself, close the window.
+
+    One workspace is easiest. If you choose several, name the workspace in your prompts.
+  </Step>
+</Steps>
+
+Back in HubSpot, close the connectors window and ask a question that only reads data:
+
+> Show my Google Ads spend and conversions by campaign for the last 30 days.
+
+If the answer has your campaigns in it, the connection works. If Google Ads isn't linked to Ryze yet, ask Breeze to connect it. Ryze gives you a one-time link.
+
+## Connect in an agent
+
+<Steps>
+  <Step title="Open the agent">
+    In HubSpot, go to **More → Agents → Agent Hub**. If you don't see **More**, go to **Agents → Agent Hub**. On the **Agents** tab, hover over an agent and click **Edit**.
+  </Step>
+  <Step title="Add Ryze AI">
+    On the right, under **Connectors**, click **Add connectors**. Search for `Ryze`, hover over Ryze AI and click **Connect and add**. If it's already connected, pick it from the list. If your editor has no **Connectors** section, click **Add action** and open the **Connectors** tab.
+  </Step>
+  <Step title="Sign in and choose a workspace">
+    In the Ryze window, sign in, choose a workspace and click **Connect**.
+  </Step>
+  <Step title="Test it">
+    Save the agent. Click **Test** at the top, then **Run agent**.
+  </Step>
+</Steps>
+
+If you connected Ryze AI in an agent first, it's available in Breeze Assistant too.
+
+## Use it safely
+
+Some Ryze tools change live accounts, and some of those changes spend money. Whether Breeze Assistant asks you first depends on the permission set for each tool in HubSpot. Keep write tools on **Ask permission**, and read what it is about to do before you approve it. Ryze does not add its own confirmation step.
+
+| Where | What the tools can change |
+| --- | --- |
+| Google Ads, Microsoft Ads | Status of campaigns, ad groups, ads and keywords. Daily budgets and keyword bids. Keywords and negative keywords. In Google Ads also search ads, asset groups and Google's recommendations. |
+| Meta Ads, TikTok Ads, LinkedIn Ads | Status and budgets. They can also delete campaigns. |
+| Search Console | Submit or remove sitemaps. |
+| Shopify | SEO titles and descriptions, product descriptions and blog articles. |
+| WordPress | Create, edit, publish or trash posts and pages. |
+| Google Drive | Create Docs and Sheets, and add or replace their content. |
+| Ryze | Launch or change [managed campaigns](/paid-ads/managed-campaigns), approve or reject suggestions, and create, change or delete schedules. |
+
+<Warning>
+Deleting a campaign can't be undone. Neither can archiving one in Meta Ads. Pause it instead if you might need it again.
+</Warning>
+
+To choose what each tool may do:
+
+1. In HubSpot, click the **settings icon** and go to **Integrations → Connected Apps**.
+2. Click **Ryze AI for Google Ads, Meta Ads, SEO & GEO** and open the **Settings** tab.
+3. For each tool, choose **Always allow**, **Ask permission** or **Never allow**. Keep write tools on **Ask permission**: with **Always allow**, a change to a live campaign or budget runs without waiting for you.
+
+## Access to your HubSpot data
+
+The app asks HubSpot for one basic permission, `oauth`. It doesn't read or change your contacts, companies, deals or other CRM records.
+
+If your Ryze workspace is also connected to HubSpot through the **Ryze AI** app, that connection is separate and has its own permissions. Schedules and the suggestions you approve run in Ryze and can use every platform connected to the workspace, including that one.
+
+[Privacy policy](https://www.get-ryze.ai/mcp-privacy)
+
+## Disconnect or uninstall
+
+**Disconnect Ryze AI.** If you can't find Ryze AI under **Manage connectors** in Breeze Assistant, disconnect it in **Agent Hub**. Create an agent or edit one, then click **Add connectors** under **Connectors**. Hover over Ryze AI, click **View details**, then **Disconnect**, and confirm. You don't need to publish or run the agent.
+
+Disconnecting removes Ryze AI from Breeze Assistant and your agents in this HubSpot account. To also end HubSpot's access on the Ryze side, email [support@get-ryze.ai](mailto:support@get-ryze.ai) from the address you use to sign in to Ryze and tell us the assistant is HubSpot. We'll close it within one business day. Your Ryze subscription and data won't change.
+
+**Uninstall the app.** Click the **settings icon** and go to **Integrations → Connected Apps**. Next to **Ryze AI for Google Ads, Meta Ads, SEO & GEO**, click **Actions → Uninstall**, type `uninstall` and click **Uninstall**.
+
+Neither one undoes finished work or stops anything in Ryze:
+
+- Changes in your ad accounts stay, and active campaigns keep spending.
+- Schedules and managed campaigns keep running until you stop them in Ryze.
+- Your accounts stay linked to Ryze. Disconnect them in Ryze under **Integrations**.
+- Your Ryze plan stays active. See [Manage your subscription](/billing/manage-subscription).
+
+## Troubleshooting
+
+- **Ryze AI isn't in the list of connectors.** Connect it in [an agent](#connect-in-an-agent) first, then refresh HubSpot. You don't need to publish or run the agent. Still missing? Check that **Ryze AI for Google Ads, Meta Ads, SEO & GEO** is under **Integrations → Connected Apps**. If a colleague installed it, find it under **Other apps installed by users in my organization** and use the **Actions** menu to install it for yourself.
+- **"The install is not confirmed."** Open **Integrations → Connected Apps** in HubSpot. If **Ryze AI for Google Ads, Meta Ads, SEO & GEO** is there, it is installed. If not, install it again.
+- **"This request expired."** The Ryze window was open too long. Go back to HubSpot and connect again.
+- **"Select at least one workspace."** Choose a workspace under **Workspaces** before you click **Connect**.
+- **"This action needs an active Ryze AI plan on this workspace."** Start a trial or fix your payment in Ryze under **Organization Settings → Billing**.
+- **"This Ryze AI workspace has no credits left for this month."** The workspace owner can check usage in Ryze under **Organization Settings → Usage**.
+- **A platform isn't connected.** Open the link Ryze gives you, or connect the platform in Ryze under **Integrations**. The link works once and for 24 hours.
+- **"This connection covers 2 workspaces."** Name the workspace in your prompt, for example "in the Acme workspace".
+- **A budget can't be changed.** Ryze doesn't change Google Ads or Microsoft Ads budgets shared between campaigns, or lifetime budgets in Meta Ads. Change those in the ad platform. If a Meta campaign's budget is set on its ad sets, ask to change the ad set's daily budget.
+- **"Ryze access for this connection was revoked or expired."** [Disconnect Ryze AI](#disconnect-or-uninstall) in HubSpot and connect it again.
+- **A new Ryze tool is missing.** Reconnect Ryze AI in HubSpot to refresh the list of tools.
+
+Still stuck? Email [support@get-ryze.ai](mailto:support@get-ryze.ai), or see HubSpot's help on [connecting apps to Breeze Assistant](https://knowledge.hubspot.com/integrations/connect-apps-to-breeze-assistant).
