@@ -1,6 +1,6 @@
 ---
 title: "Connect Webflow"
-description: "Connect your Webflow site with a site token so Ryze can publish articles straight into a CMS collection."
+description: "Connect your Webflow site with a site token, or with the Ryze app for Webflow, so Ryze can publish articles straight into a CMS collection."
 ---
 
 <video
@@ -12,7 +12,7 @@ description: "Connect your Webflow site with a site token so Ryze can publish ar
   title="How to connect your CMS with an API key"
 />
 
-Webflow connects with a **site API token** — a token you generate in your site's settings that lets Ryze write to your CMS without sharing your login. Once connected, programmatic articles publish straight into the Webflow collection you choose, with fields mapped automatically.
+Webflow connects with a **site API token** — a token you generate in your site's settings that lets Ryze write to your CMS without sharing your login — or with the [Ryze app for Webflow](#connect-with-the-ryze-app-for-webflow). Once connected, programmatic articles publish straight into the Webflow collection you choose, with fields mapped automatically.
 
 ## Step 1 — Generate a site token in Webflow
 
@@ -67,6 +67,42 @@ Ryze maps your collection's fields automatically — title, slug, body, and the 
 **Collections with extra required fields.** Ryze fills title, slug, body, excerpt, date, the featured image, and the meta title and meta description if the collection has such fields. If a mapped plain-text field has a character limit in Webflow (for example a meta description), Ryze trims the text at a word boundary to fit. If your collection has *other* required fields (for example a `tag` or `category` field), Ryze fills them automatically with a value it finds on your existing items — a valid option, reference, plain text, or date. If a required field has no usable value to copy (or is an image, file, or multi-reference), Ryze tells you exactly which field to make optional or give a default, at setup time, instead of failing on every publish.
 </Note>
 
+
+## Connect with the Ryze app for Webflow
+
+<Note>
+Webflow reviews the app before it opens to everyone. Until Ryze AI is listed in the Webflow Marketplace, connect with a site token as described below.
+</Note>
+
+With the app you approve access on a Webflow screen, and there is no token to copy. A workspace holds one Webflow connection: to switch while the connection works, disconnect Webflow first. If you use Ryze on your agency's own domain, connect with a site token.
+
+<Steps>
+  <Step title="Start the install">
+    Open the [Ryze install page](https://reports.get-ryze.ai/webflow-install), or install Ryze AI from the Webflow Marketplace. Sign in to Ryze, choose the workspace and click **Continue to Webflow**.
+  </Step>
+  <Step title="Approve access in Webflow">
+    Choose your site and click **Authorize App**. Webflow sends you back to Ryze. If you click **Cancel**, nothing is connected and you can try again.
+  </Step>
+  <Step title="Choose the site and collection">
+    Pick the **site** and the **CMS collection** where articles should go, then click **Save**. The collection needs a **Rich Text** field for the article body.
+  </Step>
+</Steps>
+
+### What the app can access
+
+- **Sites**, read and write: to list your site, and to publish it after a page SEO change you asked for.
+- **CMS**, read and write: to map the fields of your collection, and to create, update and remove articles.
+- **Pages**, read and write: to change page titles, meta descriptions and Open Graph text when you ask the Ryze agent.
+- **Assets**, read and write: to upload the featured image of an article, and to change image alt text when you ask the Ryze agent.
+
+The app does not ask for Custom Code access and adds no scripts to your site. Articles go to the primary language of your site only.
+
+### Disconnect or remove the app
+
+- **Disconnect in Ryze.** Open **Integrations**, click **View** on the **Webflow** card and disconnect. Ryze deletes the token and revokes the access at Webflow.
+- **Remove the app in Webflow.** The access ends at once. Ryze finds out the next time it calls Webflow, then erases the token and shows **Reconnect needed** on the card.
+
+Published articles stay in your collection.
 
 ## Troubleshooting
 
